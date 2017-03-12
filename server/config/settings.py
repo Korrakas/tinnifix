@@ -26,7 +26,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['korrakas.pythonanywhere.com', 'localhost', 'tinnifix.immersivetherapy.fr']
+ALLOWED_HOSTS = ['korrakas.pythonanywhere.com', 'localhost', 'tinnifix.immersivetherapy.fr', '127.0.0.1']
 
 
 # Application definition
@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'deliver',
 ]
 
 MIDDLEWARE = [

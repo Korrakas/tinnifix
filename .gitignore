@@ -205,3 +205,4 @@ Temporary Items
 *.sqlite3
 **/migrations/
 
+/static/
