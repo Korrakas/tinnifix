@@ -1,0 +1,15 @@
+{
+  "name": "MVP2",
+  "authors": [
+    "Lilian Delaveau <[removed-contact]>"
+  ],
+  "description": "MVP2",
+  "main": "",
+  "license": "",
+  "homepage": "",
+  "ignore": [],
+  "dependencies": {
+    "angular": "*",
+    "bootstrap": "*"
+  }
+}
