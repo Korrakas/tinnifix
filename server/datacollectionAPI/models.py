@@ -1,3 +1,26 @@
 from django.db import models
 
-# Create your models here.
+
+class Connexion(models.Model):
+    ip = models.IPAddressField()
+    datetime = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return str(self.ip)
+
+
+class Patient(models.Model):
+    email = models.EmailField()
+    connexions = models.ManyToManyField(Connexion)
+
+    def __str__(self):
+        return str(self.email)
+
+
+class TinnitusAssessment(models.Model):
+    patient = models.ForeignKey(Patient)
+
+    type = models.CharField(max_length=20)  # TODO : un choices avec tonal/hissing
+    frequence = models.IntegerField()
+    loudness = models.IntegerField()
+    annoyance = models.IntegerField()
