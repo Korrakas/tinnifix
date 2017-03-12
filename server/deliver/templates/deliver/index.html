@@ -1,0 +1,67 @@
+{% load static from staticfiles %}
+<!DOCTYPE html>
+<html lang="fr" ng-app="acoufixApp">
+<head>
+    <meta charset="UTF-8">
+    <base href="/">
+    <title>TinniFix !</title>
+
+    {% for CSSPATH in external_css %}
+    <link rel="stylesheet" href="{% static CSSPATH %}"/>
+    {% endfor%}
+
+    {% for CSSPATH in custom_css %}
+    <link rel="stylesheet" href="{% static CSSPATH %}"/>
+    {% endfor%}
+
+    {% for JSPATH in external_js %}
+    <script type="text/javascript" src="{% static JSPATH %}"></script>
+    {% endfor%}
+
+    {% for JSPATH in custom_js %}
+    <script type="text/javascript" src="{% static JSPATH %}"></script>
+    {% endfor%}
+
+    <style>
+        .navbar-default {
+            max-height: 20px;
+            color: black;
+            background-image: linear-gradient(top left, #000000 0%, #00b3ee 100%);
+        }
+    </style>
+</head>
+<body>
+<script>
+    var csrftoken = '{{ csrf_token }}';
+</script>
+<div class="container">
+    <!-- Rajouter ici un controleur de navbar -->
+    <nav class="navbar navbar-default navbar-fixed-top">
+        <div class="container mynav">
+            <ul class="nav navbar-nav ">
+                <li><a ui-sref="home">Accueil</a></li>
+                <li><a ui-sref="ecoute">Thérapie</a></li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a ui-sref="identification">Se connecter</a></li>
+                <!-- <li><a ui-sref="sign-up">S'enregistrer</a></li> -->
+            </ul>
+        </div>
+    </nav>
+    <div class="contenu ">
+
+        <ui-view></ui-view>
+
+    </div>
+
+</div>
+<div style="margin: 40px;"></div>
+<footer>
+    <div class="center-block">
+        <a href="mailto:[removed-contact]">
+            Vous voulez nous aider à améliorer ce site ? Cliquez ici !
+        </a>
+    </div>
+</footer>
+</body>
+</html>
