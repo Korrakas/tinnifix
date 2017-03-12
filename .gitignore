@@ -202,4 +202,6 @@ Temporary Items
 .apdisk
 
 /bower_components/
-/server/db.sqlite3
+*.sqlite3
+**/migrations/
+
