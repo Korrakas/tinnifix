@@ -7,7 +7,6 @@ def index(request):
     external_js = ["angular/angular.min.js",
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
-                   "angular-soundmanager2/dist/angular-soundmanager2.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "components-font-awesome/css/font-awesome.min.css"

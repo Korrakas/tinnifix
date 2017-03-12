@@ -21,16 +21,9 @@
     {% for JSPATH in custom_js %}
     <script type="text/javascript" src="{% static JSPATH %}"></script>
     {% endfor%}
-
-    <style>
-        .navbar-default {
-            max-height: 20px;
-            color: black;
-            background-image: linear-gradient(top left, #000000 0%, #00b3ee 100%);
-        }
-    </style>
 </head>
 <body>
+
 <script>
     var csrftoken = '{{ csrf_token }}';
 </script>
