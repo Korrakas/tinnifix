@@ -1,0 +1,30 @@
+body {
+    font-family: "Hurme", serif;
+    background-color: floralwhite;
+}
+
+.contenu {
+    margin-top: 80px;
+    padding: 5px;
+}
+
+.jumbotron {
+    background: rgb(245, 165, 132);
+    background: rgba(245, 165, 132, 0.5);
+}
+
+.jumbotron .btn {
+    background-color: #5f2262;
+    border: #5F2262;
+}
+
+footer {
+    font-size: .8em;
+    margin-top: 40px;
+    background-color: white;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    //padding-top: 50px;
+    height: 50px;
+}
