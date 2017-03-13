@@ -2,7 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 
 from .models import Patient, Event, Connexion
-
+from.serializers import ConnexionSerializer
 
 # Create your views here.
 
@@ -10,12 +10,14 @@ class ConnexionView(APIView):
     def post(self, request):
         data = request.data
         con = Connexion.objects.create(ip=data['ip'])
-
-        return Response("\nDone\n")
+        print(con)
+        conseri = ConnexionSerializer(con)
+        return Response(conseri.data)
 
 class PatientView(APIView):
     def post(self, request):
-        data = request.data
+        print(request.data)
+        data = request.data # A priori avec de la déserialisation on peut faire plus vite.
         try:
             patient = Patient.objects.get(email=data['email'])
         except:

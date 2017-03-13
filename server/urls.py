@@ -16,10 +16,10 @@ Including another URLconf
 from django.conf.urls import url
 from django.contrib import admin
 import deliver.views
-import datacollectionAPI.views as v
+import datacollectionAPI.views
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    url(r'^t/', v.PatientView.as_view()),
+    url(r'^testview/', datacollectionAPI.views.ConnexionView.as_view()),
     url(r'^$', deliver.views.index)
 ]
