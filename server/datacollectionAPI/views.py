@@ -23,5 +23,5 @@ class PatientView(APIView):
 
         Event.objects.create(patient=patient, action="se connecte")
 
-        return Response(3) # utile si on cleane les données, etc. Ou pour transmettre le dernier résultat ?
+        return Response() # utile si on cleane les données, etc. Ou pour transmettre le dernier résultat ?
 
