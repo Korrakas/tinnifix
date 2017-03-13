@@ -10,8 +10,8 @@ class ConnexionView(APIView):
     def post(self, request):
         data = request.data
         connexion = Connexion.objects.create(ip=data['ip'])
-        connexion_serialied = ConnexionSerializer(connexion)
-        return Response(connexion_serialied.data)
+        connexion_serialized = ConnexionSerializer(connexion)
+        return Response(connexion_serialized.data)
 
 class PatientView(APIView):
     def post(self, request):
