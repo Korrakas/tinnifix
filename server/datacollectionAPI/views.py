@@ -18,7 +18,7 @@ class PatientView(APIView):
     def post(self, request):
         print(request.data)
         data = request.data # A priori avec de la déserialisation on peut faire plus vite.
-        try:
+        try: # TODO : linker le patient à sa connexion.
             patient = Patient.objects.get(email=data['email'])
         except:
             patient = Patient.objects.create(email=data['email'])
