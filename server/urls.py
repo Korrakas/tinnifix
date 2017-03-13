@@ -20,6 +20,6 @@ import datacollectionAPI.views
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    url(r'^testview/', datacollectionAPI.views.ConnexionView.as_view()),
+    url(r'^testview/', datacollectionAPI.views.TinnitusAssessmentView.as_view()),
     url(r'^$', deliver.views.index)
 ]
