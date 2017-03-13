@@ -13,13 +13,13 @@ Including another URLconf
     1. Import the include() function: from django.conf.urls import url, include
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
-from django.conf.urls import url
-from django.contrib import admin
+import dataAPI
 import deliver.views
-import datacollectionAPI.views
+from django.conf.urls import url, include
+from django.contrib import admin
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    url(r'^testview/', datacollectionAPI.views.TinnitusAssessmentView.as_view()),
+    url(r'^data-api/', include(dataAPI.urls)),
     url(r'^$', deliver.views.index)
 ]
