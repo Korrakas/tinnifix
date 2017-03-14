@@ -2,13 +2,7 @@ var mainApp = angular.module('mainApp', ['ui.router']);
 
 mainApp.factory('DataService', function ($http) {
     var Service = {};
-    var user = {};
-
-    Service.checkConnexion = function() {
-        if(!user.connexion){
-            firstConnexion();
-        }
-    };
+    var user = {"connexion": null, "patient":null};
 
     firstConnexion = function () {
         var json_ip = 'http://ipv4.myexternalip.com/json';
@@ -21,7 +15,7 @@ mainApp.factory('DataService', function ($http) {
                 url: '/data-api/connexion/',
                 data: user,
                 contentType: 'application/json'
-            }).then(function(result){
+            }).then(function (result) {
                 user.connexion = result.data;
             });
         }, function (e) {
@@ -32,6 +26,21 @@ mainApp.factory('DataService', function ($http) {
                 contentType: 'application/json'
             });
         });
+    };
+
+    Service.checkConnexion = function () {
+        if (user.connexion == null) {
+            firstConnexion();
+        }
+    };
+
+    Service.connectePatient = function (data) {
+        user.patient = {};
+        user.patient.email = data.email;
+    };
+
+    Service.isIdentified = function () {
+        return !(user.patient == null)
     };
 
     return Service;
@@ -49,11 +58,6 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'testController'
         })
-        .state('ecoute', {
-            url: '/ecoute',
-            templateUrl: prefixURL + 'ecoute.html',
-            controller: 'ecouteController'
-        })
         .state('identification', {
             url: '/identification',
             templateUrl: prefixURL + 'identification.html',
@@ -63,4 +67,18 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
 
 mainApp.controller('testController', function ($scope, $http, DataService) {
     DataService.checkConnexion();
+});
+
+mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
+
+    if(DataService.isIdentified()){
+        $state.go('home');
+    }
+
+    $scope.submitForm = function () {
+        DataService.connectePatient($scope.patient);
+        $state.go('home');
+    }
+
+
 });
