@@ -8,10 +8,12 @@ def index(request):
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
                    "jquery/dist/jquery.js",
-                   "bootstrap/dist/js/bootstrap.js"
+                   "bootstrap/dist/js/bootstrap.js",
+                   "seiyria-bootstrap-slider/dist/bootstrap-slider.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
-                    "components-font-awesome/css/font-awesome.min.css"
+                    "components-font-awesome/css/font-awesome.min.css",
+                    "seiyria-bootstrap-slider/dist/css/bootstrap-slider.css"
                     ]
     custom_js = ["js/app.js",
                  "js/controllers.js",
