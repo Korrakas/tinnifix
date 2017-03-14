@@ -11,7 +11,9 @@ def index(request):
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "components-font-awesome/css/font-awesome.min.css"
                     ]
-    custom_js = ["app.js",
+    custom_js = ["js/app.js",
+                 "js/controllers.js",
+                 "js/services.js"
 
                  ]
     custom_css = ["css/style.css",
