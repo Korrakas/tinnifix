@@ -47,6 +47,7 @@ class TinnitusAssessmentView(APIView):
         patient_data = request.data['patient']
 
         # Données du modèle
+        type = assessment_data['type']
         loudness = assessment_data['loudness']
         frequence = assessment_data['frequence']
         annoyance = assessment_data['annoyance']
@@ -55,7 +56,7 @@ class TinnitusAssessmentView(APIView):
         patient = Patient.objects.get(id=patient_data['id'])
 
         # on crée l'assessment en BDD, en incluant le lien vers le patient.
-        assessment = TinnitusAssessment.objects.create(loudness=loudness, frequence=frequence, annoyance=annoyance,
+        assessment = TinnitusAssessment.objects.create(type=type, loudness=loudness, frequence=frequence, annoyance=annoyance,
                                                        patient=patient)
 
         # Ajout de l'évenement "assessment"

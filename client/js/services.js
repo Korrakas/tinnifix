@@ -74,9 +74,8 @@ mainApp.factory('DataService', function ($http) {
         postAPIPatient();
     };
 
-    Service.enregistreAssessment = function (data) {
-        user.assessment = {"loudness":3, "frequence":3, "annoyance":4, "email":"d@d.fr"};
-        // TODO : à faire ici.
+    Service.enregistreAssessment = function (assessment_data) {
+        user.assessment = assessment_data;
         postAPIAssessment();
 
     };
