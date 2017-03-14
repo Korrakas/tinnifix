@@ -48,7 +48,7 @@ mainApp.factory('DataService', function ($http) {
         });
     };
 
-    postAPIPatient = function (endpoint) {
+    postAPIPatient = function () {
         $http({
             method: 'POST',
             url: '/data-api/patient/',
@@ -58,6 +58,20 @@ mainApp.factory('DataService', function ($http) {
             user.patient = result.data;
         }, function (e) {
             user.patient = 'error';
+
+        });
+    };
+
+    postAPIEvent = function () {
+        $http({
+            method: 'POST',
+            url: '/data-api/event/',
+            data: user,
+            contentType: 'application/json'
+        }).then(function (result) {
+            user.event = result.data;
+        }, function (e) {
+            user.event = 'error';
 
         });
     };
@@ -79,6 +93,12 @@ mainApp.factory('DataService', function ($http) {
         postAPIAssessment();
 
     };
+
+    Service.ajouteEvent = function (event_data) {
+        user.event = event_data;
+        postAPIEvent();
+
+    }
 
     Service.getUser = function () {
         return user;
