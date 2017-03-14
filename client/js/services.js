@@ -81,6 +81,9 @@ mainApp.factory('DataService', function ($http) {
 
     };
 
+    Service.getUser = function () {
+        return user;
+    };
 
 
     Service.isIdentified = function () {
