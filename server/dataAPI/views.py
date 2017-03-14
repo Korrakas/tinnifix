@@ -2,7 +2,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Patient, Event, Connexion, TinnitusAssessment
-from .serializers import ConnexionSerializer
+from .serializers import ConnexionSerializer, PatientSerializer
 
 
 class ConnexionView(APIView):
@@ -15,7 +15,8 @@ class ConnexionView(APIView):
 
 class PatientView(APIView):
     def post(self, request):
-        email = request.data['email']
+        patient = request.data['patient']
+        email = patient['email']
 
         connexion_data = request.data['connexion']
         connexion = Connexion.objects.get(id=connexion_data['id'])
@@ -28,7 +29,9 @@ class PatientView(APIView):
         patient.connexions.add(connexion)
         Event.objects.create(patient=patient, action="se connecte")
 
-        return Response()  # utile si on cleane les données, etc. Ou pour transmettre le dernier résultat ?
+        patient_serialized = PatientSerializer(patient).data
+
+        return Response(patient_serialized)  # utile si on cleane les données, etc. Ou pour transmettre le dernier résultat ?
 
 
 class TinnitusAssessmentView(APIView):
