@@ -1,13 +1,19 @@
 var mainApp = angular.module('mainApp', ['ui.router']);
 
-mainApp.factory('DataG', function ($http) {
+mainApp.factory('DataService', function ($http) {
     var user_email = '';
     var Service = {};
 
-    Service.unregisteredConnexion = function () {
+    Service.firstConnexion = function () {
         var json = 'http://ipv4.myexternalip.com/json';
         $http.get(json).then(function (result) {
-            console.log(result.data.ip)
+            ip = result.data.ip;
+            $http({
+                method: 'POST',
+                url: '/data-api/connexion/',
+                data: {'ip': ip},
+                contentType: 'application/json'
+            });
         }, function (e) {
             alert("error");
         });
@@ -25,7 +31,8 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
     $stateProvider
         .state('home', {
             url: '/',
-            templateUrl: prefixURL + 'home.html'
+            templateUrl: prefixURL + 'home.html',
+            controller: 'testController'
         })
         .state('ecoute', {
             url: '/ecoute',
@@ -37,4 +44,8 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'identification.html',
             controller: 'identificationController'
         });
+});
+
+mainApp.controller('testController', function ($scope, $http, DataService) {
+    DataService.firstConnexion();
 });
