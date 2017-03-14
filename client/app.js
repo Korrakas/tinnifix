@@ -1,8 +1,8 @@
 var mainApp = angular.module('mainApp', ['ui.router']);
 
 mainApp.factory('DataService', function ($http) {
-    var user_email = '';
     var Service = {};
+    var user = {};
 
     Service.firstConnexion = function () {
         var json_ip = 'http://ipv4.myexternalip.com/json';
@@ -14,7 +14,7 @@ mainApp.factory('DataService', function ($http) {
                 data: {'ip': ip},
                 contentType: 'application/json'
             }).then(function(result){
-                console.log(result.data);
+                user.connexion = result.data;
             });
         }, function (e) {
             $http({
