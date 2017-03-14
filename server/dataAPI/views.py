@@ -7,8 +7,8 @@ from .serializers import ConnexionSerializer
 
 class ConnexionView(APIView):
     def post(self, request):
-        data = request.data
-        connexion = Connexion.objects.create(ip=data['ip'])
+        connexion_data = request.data['connexion']
+        connexion = Connexion.objects.create(ip=connexion_data['ip'])
         connexion_serialized = ConnexionSerializer(connexion).data
         return Response(connexion_serialized)
 
@@ -16,13 +16,16 @@ class ConnexionView(APIView):
 class PatientView(APIView):
     def post(self, request):
         email = request.data['email']
-        connexion = request.data['connexion']
+
+        connexion_data = request.data['connexion']
+        connexion = Connexion.objects.get(id=connexion_data['id'])
 
         try:  # TODO : linker le patient à sa connexion.
             patient = Patient.objects.get(email=email)
         except:
             patient = Patient.objects.create(email=email)
 
+        patient.connexions.add(connexion)
         Event.objects.create(patient=patient, action="se connecte")
 
         return Response()  # utile si on cleane les données, etc. Ou pour transmettre le dernier résultat ?

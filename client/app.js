@@ -4,14 +4,22 @@ mainApp.factory('DataService', function ($http) {
     var Service = {};
     var user = {};
 
-    Service.firstConnexion = function () {
+    Service.checkConnexion = function() {
+        if(!user.connexion){
+            firstConnexion();
+        }
+    };
+
+    firstConnexion = function () {
         var json_ip = 'http://ipv4.myexternalip.com/json';
         $http.get(json_ip).then(function (result) {
-            ip = result.data.ip;
+            user.connexion = {};
+            user.connexion.ip = result.data.ip;
+            console.log(user);
             $http({
                 method: 'POST',
                 url: '/data-api/connexion/',
-                data: {'ip': ip},
+                data: user,
                 contentType: 'application/json'
             }).then(function(result){
                 user.connexion = result.data;
@@ -54,5 +62,5 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
 });
 
 mainApp.controller('testController', function ($scope, $http, DataService) {
-    DataService.firstConnexion();
+    DataService.checkConnexion();
 });
