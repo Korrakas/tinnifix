@@ -17,21 +17,3 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             controller: 'identificationController'
         });
 });
-
-mainApp.controller('testController', function ($scope, $http, DataService) {
-    DataService.checkConnexion();
-});
-
-mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
-
-    if(DataService.isIdentified()){
-        $state.go('home');
-    }
-
-    $scope.submitForm = function () {
-        DataService.connectePatient($scope.patient);
-        $state.go('home');
-    }
-
-
-});
