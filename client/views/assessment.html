@@ -1,22 +1,39 @@
 
 <div class="col-sm-4 col-sm-offset-4 well">
+
     <form name="userForm" ng-submit="submitForm()">
         <div>
-            <label for="loudness">Loudness :</label>
-            <input id="loudness" class="form-control" ng-model="assessment_data.loudness">
+            <label data-toggle="collapse" for="loudness">Loudness :</label>
+            <input type="range" max="10" min="0" step="1" ng-model="assessment_data.loudness">
         </div>
         <div>
             <label for="freq">freq :</label>
-            <input id="freq" class="form-control" ng-model="assessment_data.frequence">
+            <input type="range" max="20000" min="2000" step="250" id="freq" class="form-control"
+                   ng-model="assessment_data.frequence">
         </div>
         <div>
             <label for="annoy">annoy :</label>
-            <input id="annoy" class="form-control" ng-model="assessment_data.annoyance">
+            <input type="range" max="20000" min="2000" step="250" id="annoy" class="form-control"
+                   ng-model="assessment_data.annoyance">
         </div>
         <div>
             <label for="type">type :</label>
             <input id="type" class="form-control" ng-model="assessment_data.type">
         </div>
+
+        <input id="ex1" data-slider-id='ex1Slider' type="text" data-slider-min="0" data-slider-max="20"
+               data-slider-step="1" data-slider-value="14"/>
+
         <button type="submit" class="btn btn-primary center-block">Accéder au masquage</button>
     </form>
+
 </div>
+
+<script>
+    // With JQuery
+    $('#ex1').slider({
+        formatter: function (value) {
+            return 'Current value: ' + value;
+        }
+    });
+</script>
