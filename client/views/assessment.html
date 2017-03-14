@@ -1,0 +1,22 @@
+
+<div class="col-sm-4 col-sm-offset-4 well">
+    <form name="userForm" ng-submit="submitForm()">
+        <div>
+            <label for="loudness">Loudness :</label>
+            <input id="loudness" class="form-control" ng-model="assessment_data.loudness">
+        </div>
+        <div>
+            <label for="freq">freq :</label>
+            <input id="freq" class="form-control" ng-model="assessment_data.frequence">
+        </div>
+        <div>
+            <label for="annoy">annoy :</label>
+            <input id="annoy" class="form-control" ng-model="assessment_data.annoyance">
+        </div>
+        <div>
+            <label for="type">type :</label>
+            <input id="type" class="form-control" ng-model="assessment_data.type">
+        </div>
+        <button type="submit" class="btn btn-primary center-block">Accéder au masquage</button>
+    </form>
+</div>

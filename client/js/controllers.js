@@ -7,11 +7,12 @@ var mainApp = angular.module('mainApp');
 
 mainApp.controller('testController', function ($scope, $http, DataService) {
     DataService.checkConnexion();
+    $scope.dump = DataService.getUser();
 });
 
 mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
 
-    if(DataService.isIdentified()){
+    if (DataService.isIdentified()) {
         $state.go('home');
     }
 
@@ -21,4 +22,10 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
     }
 
 
+});
+
+mainApp.controller('assessmentController', function ($scope, DataService) {
+   $scope.submitForm = function () {
+       DataService.enregistreAssessment($scope.assessment_data);
+   }
 });

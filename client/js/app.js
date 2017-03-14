@@ -15,5 +15,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/identification',
             templateUrl: prefixURL + 'identification.html',
             controller: 'identificationController'
+        })
+        .state('assessment', {
+            url: '/assessment',
+            templateUrl: prefixURL + 'assessment.html',
+            controller: 'assessmentController'
         });
 });
