@@ -34,6 +34,20 @@ mainApp.factory('DataService', function ($http) {
         });
     };
 
+    postAPIAssessment = function () {
+        $http({
+            method: 'POST',
+            url: '/data-api/tinnitusassessment/',
+            data: user,
+            contentType: 'application/json'
+        }).then(function (result) {
+            user.assessment = result.data;
+        }, function (e) {
+            user.assessment = 'error';
+
+        });
+    };
+
     postAPIPatient = function (endpoint) {
         $http({
             method: 'POST',
@@ -58,6 +72,13 @@ mainApp.factory('DataService', function ($http) {
         user.patient = {"email": data.email};
         console.log(user);
         postAPIPatient();
+    };
+
+    Service.enregistreAssessment = function (data) {
+        user.assessment = {"loudness":3, "frequence":3, "annoyance":4, "email":"d@d.fr"};
+        // TODO : à faire ici.
+        postAPIAssessment();
+
     };
 
 
