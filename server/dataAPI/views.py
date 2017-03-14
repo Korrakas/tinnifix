@@ -5,8 +5,6 @@ from .models import Patient, Event, Connexion, TinnitusAssessment
 from .serializers import ConnexionSerializer
 
 
-# Create your views here.
-
 class ConnexionView(APIView):
     def post(self, request):
         data = request.data
@@ -50,6 +48,6 @@ class EventView(APIView):
         patient = Patient.objects.get(email=request.data['email'])
         action = request.data['action']
 
-        event = Event.objects.create(patient=patient, action=action) # à sérialiser pour renvoyer ?
+        event = Event.objects.create(patient=patient, action=action)  # à sérialiser pour renvoyer ?
 
         return Response()
