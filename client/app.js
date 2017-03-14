@@ -5,17 +5,24 @@ mainApp.factory('DataService', function ($http) {
     var Service = {};
 
     Service.firstConnexion = function () {
-        var json = 'http://ipv4.myexternalip.com/json';
-        $http.get(json).then(function (result) {
+        var json_ip = 'http://ipv4.myexternalip.com/json';
+        $http.get(json_ip).then(function (result) {
             ip = result.data.ip;
             $http({
                 method: 'POST',
                 url: '/data-api/connexion/',
                 data: {'ip': ip},
                 contentType: 'application/json'
+            }).then(function(result){
+                console.log(result.data);
             });
         }, function (e) {
-            alert("error");
+            $http({
+                method: 'POST',
+                url: '/data-api/connexion/',
+                data: {'ip': 'anonymous'},
+                contentType: 'application/json'
+            });
         });
     };
 
