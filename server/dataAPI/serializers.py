@@ -1,5 +1,7 @@
 from rest_framework import serializers
+
 from .models import *
+
 
 class ConnexionSerializer(serializers.ModelSerializer):
     class Meta:
@@ -7,19 +9,19 @@ class ConnexionSerializer(serializers.ModelSerializer):
         fields = ("id", "ip", "datetime")
 
 
-class PatientSerializer(serializers.ModelSerializer): # TODO : à finir
+class PatientSerializer(serializers.ModelSerializer):  # TODO : à finir
     class Meta:
         model = Patient
         fields = ("email", "id", "created")
 
 
-class TinnitusAssessmentSerializer(serializers.ModelSerializer): # TODO : à finir
+class TinnitusAssessmentSerializer(serializers.ModelSerializer):  # TODO : à finir
     class Meta:
         model = TinnitusAssessment
         fields = ("type",)
 
 
-class EventSerializer(serializers.ModelSerializer): # TODO : à finir
+class EventSerializer(serializers.ModelSerializer):  # TODO : à finir
     class Meta:
         model = Event
         fields = ("action",)
