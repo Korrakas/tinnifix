@@ -20,5 +20,15 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/assessment',
             templateUrl: prefixURL + 'assessment.html',
             controller: 'assessmentController'
-        });
+        })
+        .state('assessment.tinnitus', {
+            url: '/test',
+            templateUrl: prefixURL + 'assessment.tinnitus.html',
+            controller: 'tinnitusAssessmentController'
+        })
+        .state('assessment.2', {
+            url:'/2',
+            templateUrl: prefixURL + 'assessment.2.html'//,
+            //controller:
+        })
 });

@@ -89,6 +89,8 @@ mainApp.factory('DataService', function ($http) {
     };
 
     Service.enregistreAssessment = function (assessment_data) {
+        console.log("Service envoi");
+        console.log(assessment_data);
         user.assessment = assessment_data;
         postAPIAssessment();
 
@@ -111,4 +113,22 @@ mainApp.factory('DataService', function ($http) {
 
     return Service;
 
+});
+
+mainApp.factory('ExtendedFormService', function(){
+    var Service = {};
+    var local_data = {};
+
+    Service.push_data = function (data) {
+        for (var key in data){
+            local_data[key] = data[key];
+        }
+        console.log(local_data);
+    };
+
+    Service.get_data = function () {
+        return local_data;
+    };
+
+    return Service;
 });
