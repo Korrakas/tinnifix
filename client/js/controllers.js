@@ -13,6 +13,7 @@ mainApp.controller('testController', function ($scope, $http, DataService) {
 mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
 
     if (DataService.isIdentified()) {
+        window.alert('Vous êtes déjà identifié, ' + DataService.getUser().patient.email);
         $state.go('home');
     }
 
@@ -26,38 +27,54 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 
 mainApp.controller('assessmentController', function ($state, $scope, DataService, ExtendedFormService) {
     $scope.submitForm = function () {
-        console.log("Soumission");
         assessment_data = ExtendedFormService.get_data();
         DataService.enregistreAssessment(assessment_data);
+        $state.go('home'); // Pour l'instant.
     };
 
     $state.go('assessment.tinnitus');
 
 });
 
-mainApp.controller('tinnitusAssessmentController', function ($scope, $state, ExtendedFormService) {
+mainApp.controller('tinnitusAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope) {
     var contexteAudio = new (window.AudioContext || window.webkitAudioContext)();
 
-// create Oscillator node
+    // Définition de l'oscillateur
     var oscillator = contexteAudio.createOscillator();
+
+    oscillator.start();
+    oscillator.type = 'sine';
+    oscillator.paused = true; // paramètre personnalisé qu'on crée à la volée.
+
+    // Définition du gain + sortie de ligne.
     var gainNode = contexteAudio.createGain();
 
-    oscillator.connect(gainNode);
-    gainNode.connect(contexteAudio.destination);
     gainNode.gain.value = 0.05;
-    oscillator.type = 'sine';
-    oscillator.frequency.value = 440;
-    //$scope.assessment_data.frequence;
-    // valeur en hertz
+    gainNode.connect(contexteAudio.destination);
 
-    //oscillator.start();
     $scope.changeFreq = function () {
         oscillator.frequency.value = $scope.assessment_data.frequence;
+    };
+
+    $scope.playPause = function () {
+        if (oscillator.paused) {
+            oscillator.connect(gainNode);
+            oscillator.paused = false;
+        }
+        else {
+            oscillator.paused = true;
+            oscillator.disconnect();
+        }
     };
 
     $scope.nextPage = function () {
         ExtendedFormService.push_data($scope.assessment_data);
         $state.transitionTo('assessment.2');
-    }
+    };
+
+    $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
+        function () {
+            oscillator.stop(); // Le stop est définitif.
+        });
 
 });

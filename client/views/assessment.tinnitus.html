@@ -20,6 +20,7 @@
     <label for="freq">freq :</label>
     <input type="range" max="20000" min="2000" step="250" id="freq" class="form-control"
            ng-model="assessment_data.frequence" ng-change="changeFreq()">
+    <button type="button" ng-click="playPause()"></button>
     <p>{{assessment_data.frequence}}</p>
 </div>
 <div>
@@ -28,5 +29,6 @@
            ng-model="assessment_data.annoyance">
     <p>{{assessment_data.annoyance}}</p>
 </div>
-<button type="button" ng-click="nextPage()"></button>
+<button ng-click="nextPage()" type="button" class="btn btn-primary center-block">Page suivante</button>
+
 
