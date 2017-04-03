@@ -100,7 +100,7 @@ mainApp.factory('DataService', function ($http) {
         user.event = event_data;
         postAPIEvent();
 
-    }
+    };
 
     Service.getUser = function () {
         return user;

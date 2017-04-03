@@ -1,7 +1,9 @@
 Installation
 ------------
-pip install -r requirements.txt <br>
-bower install<br>
-server/manage.py makemigrations<br>
-server/manage.py migrate<br>
-server/manage.py collectstatic<br>
+<pre><code>
+pip install -r requirements.txt
+bower install
+server/manage.py makemigrations
+server/manage.py migrate
+server/manage.py collectstatic
+</code></pre>
