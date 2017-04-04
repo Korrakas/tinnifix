@@ -1,6 +1,6 @@
 var mainApp = angular.module('mainApp', ['ui.router']);
 
-mainApp.config(function ($stateProvider, $urlRouterProvider) {
+mainApp.config(function ($stateProvider, $urlRouterProvider, $locationProvider) {
     var STATIC_URL = '/static/';
     var VIEWS_FOLDER = 'views/';
     var prefixURL = STATIC_URL + VIEWS_FOLDER;
@@ -30,6 +30,6 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url:'/2',
             templateUrl: prefixURL + 'assessment.2.html'//,
             //controller:
-        })
+        });
+    $locationProvider.html5Mode(true);
 });
-
