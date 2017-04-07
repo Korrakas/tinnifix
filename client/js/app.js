@@ -9,7 +9,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('home', {
             url: '/',
             templateUrl: prefixURL + 'home.html',
-            controller: 'testController'
+            controller: 'HomeController'
         })
         .state('identification', {
             url: '/identification',
@@ -21,15 +21,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'assessment.html',
             controller: 'assessmentController'
         })
-        .state('assessment.tinnitus', {
-            url: '/test',
-            templateUrl: prefixURL + 'assessment.tinnitus.html',
-            controller: 'tinnitusAssessmentController'
+        .state('assessment.Step1', {
+            url: '/step1',
+            templateUrl: prefixURL + 'assessment.Step1.html',
+            controller: 'StepsAssessmentController'
         })
-        .state('assessment.2', {
-            url:'/2',
-            templateUrl: prefixURL + 'assessment.2.html'//,
-            //controller:
+        .state('assessment.Step2', {
+            url: '/step2',
+            templateUrl: prefixURL + 'assessment.Step2.html',
+            controller: 'StepsAssessmentController'
+        })
+        .state('assessment.EndDiagnostic', {
+            url:'/validation',
+            templateUrl: prefixURL + 'assessment.EndDiagnostic.html'
         })
 });
 

@@ -5,7 +5,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.controller('testController', function ($scope, $http, DataService) {
+mainApp.controller('HomeController', function ($scope, $http, DataService) {
     DataService.checkConnexion();
     $scope.dump = DataService.getUser();
 });
@@ -32,11 +32,13 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
         $state.go('home'); // Pour l'instant.
     };
 
-    $state.go('assessment.tinnitus');
+    $state.go('assessment.Step1');
+
+    $scope.showOther = false;
 
 });
 
-mainApp.controller('tinnitusAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope) {
     var contexteAudio = new (window.AudioContext || window.webkitAudioContext)();
 
     // Définition de l'oscillateur
@@ -49,12 +51,16 @@ mainApp.controller('tinnitusAssessmentController', function ($scope, $state, Ext
     // Définition du gain + sortie de ligne.
     var gainNode = contexteAudio.createGain();
 
-    gainNode.gain.value = 0.05;
+    gainNode.gain.value = 0.1;
     gainNode.connect(contexteAudio.destination);
 
     $scope.changeFreq = function () {
         oscillator.frequency.value = $scope.assessment_data.frequence;
     };
+
+    $scope.changeVolume = function () {
+        gainNode.gain.value = $scope.assessment_data.volume / 10;
+    }
 
     $scope.playPause = function () {
         if (oscillator.paused) {
@@ -69,7 +75,12 @@ mainApp.controller('tinnitusAssessmentController', function ($scope, $state, Ext
 
     $scope.nextPage = function () {
         ExtendedFormService.push_data($scope.assessment_data);
-        $state.transitionTo('assessment.2');
+        $state.transitionTo('assessment.Step2');
+    };
+
+    $scope.validation = function () {
+        ExtendedFormService.push_data($scope.assessment_data);
+        $state.transitionTo('assessment.EndDiagnostic');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
