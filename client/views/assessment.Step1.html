@@ -42,14 +42,16 @@
     </div>
 </div>
 <div>
-    <label for="freq">Fréquence (linéaire) : {{assessment_data.frequence}}</label>
+    <label for="freq">Fréquence (logarithmique) : {{logFreq()}}</label>
     <input type="range" max="20000" min="200" id="freq" class="form-control" ng-model="assessment_data.frequence" ng-change="changeFreq()">
 </div>
 <div>
     <label for="gain">Volume : {{assessment_data.volume}}</label> <!-- Penser à set la valeur de départ de data.volume -->
-    <input type="range" max="100" min="0" id="gain" class="form-control" ng-model="assessment_data.volume" ng-change="changeVolume()">
+    <input type="range" max="100" min="0" id="gain" class="form-control" ng-model="assessment_data.volume" ng-change="changeVolume( )">
 </div>
-    <button type="button" ng-click="playPause()" class="btn btn-primary" data-toggle="button" id="playbutton">Play</button>
+<toggle ng-model="toggleValue" ng-change="">Test</toggle>
+
+    <input type="checkbox" checked data-toggle="toggle" ng-click="playPause()" id="playbutton">Play</button>
 <button ng-click="nextPage()" type="button" class="btn btn-primary center-block">Step 2</button>
 
 

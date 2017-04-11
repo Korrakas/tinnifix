@@ -13,6 +13,7 @@
     "angular-ui-router": "^0.4.2",
     "angular-resource": "^1.6.3",
     "components-font-awesome": "^4.7.0",
-    "seiyria-bootstrap-slider": "^9.7.2"
+    "seiyria-bootstrap-slider": "^9.7.2",
+    "angular-bootstrap-toggle": "^0.1.2"
   }
 }

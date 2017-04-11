@@ -21,6 +21,9 @@
     {% for JSPATH in custom_js %}
     <script type="text/javascript" src="{% static JSPATH %}"></script>
     {% endfor%}
+
+<link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
 </head>
 <body>
 
@@ -34,7 +37,7 @@
             <ul class="nav navbar-nav ">
                 <li><a ui-sref="home">Accueil</a></li>
                 <li><a ui-sref="home">Thérapie</a></li>
-                <li><a ui-sref="assessment">Assessment</a></li>
+                <li><a ui-sref="assessment.Step1">Assessment</a></li>
             </ul>
             <ul class="nav navbar-nav navbar-right">
                 <li><a ui-sref="identification">Se connecter</a></li>
