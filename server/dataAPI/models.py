@@ -22,9 +22,26 @@ class TinnitusAssessment(models.Model):
     patient = models.ForeignKey(Patient)
 
     type = models.CharField(max_length=20)  # TODO : un choices avec tonal/hissing
+    typeOther = models.CharField(max_length=20)
+    side = models.CharField(max_length=20)
+    temp = models.CharField(max_length=20)
+    hypac = models.CharField(max_length=20)
     frequence = models.IntegerField()
-    loudness = models.IntegerField()
-    annoyance = models.IntegerField()
+    volume = models.IntegerField()
+    qualFocus = models.CharField(max_length=20)
+    qualSleep = models.CharField(max_length=20)
+    qualSlack = models.CharField(max_length=20)
+    qualWork = models.CharField(max_length=20)
+    qualSport = models.CharField(max_length=20)
+    qualEat = models.CharField(max_length=20)
+    qualSocial = models.CharField(max_length=20)
+    qualOther = models.CharField(max_length=20)
+    qualOtherArea = models.CharField(max_length=20)
+
+    cons = models.IntegerField()
+    gene = models.IntegerField()
+    evalVol = models.IntegerField()
+    evalImpact = models.IntegerField()
 
 class Event(models.Model):
     patient = models.ForeignKey(Patient)
