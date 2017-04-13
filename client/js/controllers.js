@@ -100,8 +100,11 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
+        $scope.submitForm();
         $state.transitionTo('SoundPage');
     };
+
+
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
         function () {
@@ -112,6 +115,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
     var audio = new Audio('static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3');
+    $scope.audioFile = 'static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3';
 
     $scope.playAudio = function () {
         audio.play();
