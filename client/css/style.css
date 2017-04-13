@@ -18,6 +18,15 @@ body {
     border: #5F2262;
 }
 
+.btn-primary:active,
+.btn-primary:focus {
+    background-color: red !important;
+}
+
+.btn-primary {
+    background-color: green !important;
+}
+
 footer {
     font-size: .8em;
     margin-top: 40px;

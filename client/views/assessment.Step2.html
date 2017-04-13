@@ -4,7 +4,7 @@
 
 <style>
 td {
-    padding: 2%;
+    padding: 2.5%;
     text-align: center;
 }
 table {
@@ -72,11 +72,11 @@ table {
 </div>
 <div>
     <label for="cons">Pourcentage du temps, le mois dernier, pendant lequel vous avez été conscient de votre acouphène : {{assessment_data.cons}}</label>
-    <input type="range" max="100" min="0" id="cons" class="form-control" ng-model="assessment_data.cons">
+    <input type="range" max="100" min="0" step="5" id="cons" class="form-control" ng-model="assessment_data.cons">
 </div>
 <div>
     <label for="gene">Pourcentage du temps, le mois dernier, pendant lequel vous avez été irrité ou gêné par votre acouphène : {{assessment_data.gene}}</label>
-    <input type="range" max="100" min="0" id="gene" class="form-control" ng-model="assessment_data.gene">
+    <input type="range" max="100" min="0" step="5" id="gene" class="form-control" ng-model="assessment_data.gene">
 </div>
 <div>
     <label>Evaluez de 0 à 10...</label>
@@ -123,6 +123,6 @@ table {
     </table>
 </div>
 
-<button ng-click="validation()" type="button" class="btn btn-primary center-block">Terminer</button>
+<button ng-click="validation()" type="button" class="btn btn-primary center-block">Finir le diagnostic</button>
 
 

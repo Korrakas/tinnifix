@@ -54,9 +54,29 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     gainNode.gain.value = 0.1;
     gainNode.connect(contexteAudio.destination);
 
+    $scope.initValues = function () {
+        $scope.assessment_data = {};
+        $scope.assessment_data.frequence = 200;
+        $scope.assessment_data.volume = 20;
+        $scope.assessment_data.cons = 0;
+        $scope.assessment_data.gene = 0;
+    }
+
+    $scope.initValues();
+
     $scope.changeFreq = function () {
+        var min = 200;
+        var max = 20000;
+        var minv = Math.log(200);
+        var maxv = Math.log(20000);
+        var scale = (maxv - minv) / (max - min);
+        var res = Math.exp(minv + scale * ($scope.assessment_data.frequence - min));
         oscillator.frequency.value = $scope.assessment_data.frequence;
     };
+
+    $scope.logFreq = function () {
+        return Math.round(Math.exp(Math.log(200) + ((Math.log(20000) - Math.log(200)) / (20000 - 200)) * ($scope.assessment_data.frequence - 200)));
+    }
 
     $scope.changeVolume = function () {
         gainNode.gain.value = $scope.assessment_data.volume / 10;
@@ -80,7 +100,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
-        $state.transitionTo('assessment.EndDiagnostic');
+        $state.transitionTo('SoundPage');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
@@ -88,4 +108,16 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             oscillator.stop(); // Le stop est définitif.
         });
 
+});
+
+mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
+    var audio = new Audio('static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3');
+
+    $scope.playAudio = function () {
+        audio.play();
+    };
+
+    $rootScope.$on('$stateChangeStart', function () {
+        audio.stop();
+    });
 });
