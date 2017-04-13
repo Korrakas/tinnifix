@@ -100,7 +100,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
-        $state.transitionTo('assessment.EndDiagnostic');
+        $state.transitionTo('SoundPage');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
@@ -108,4 +108,16 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             oscillator.stop(); // Le stop est définitif.
         });
 
+});
+
+mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
+    var audio = new Audio('static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3');
+
+    $scope.playAudio = function () {
+        audio.play();
+    };
+
+    $rootScope.$on('$stateChangeStart', function () {
+        audio.stop();
+    });
 });
