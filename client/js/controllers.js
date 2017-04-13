@@ -29,7 +29,6 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
         DataService.enregistreAssessment(assessment_data);
-        $state.go('home'); // Pour l'instant.
     };
 
     $state.go('assessment.Step1');
@@ -104,8 +103,6 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         $state.transitionTo('SoundPage');
     };
 
-
-
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
         function () {
             oscillator.stop(); // Le stop est définitif.
@@ -114,14 +111,6 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 });
 
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
-    var audio = new Audio('static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3');
-    $scope.audioFile = 'static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3';
-
-    $scope.playAudio = function () {
-        audio.play();
-    };
-
-    $rootScope.$on('$stateChangeStart', function () {
-        audio.stop();
-    });
+    //$scope.audioFile = 'static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3';
+    $scope.audioFile = 'static/audio/User' + '1' + '.mp3'; // quand on est pas connectés
 });
