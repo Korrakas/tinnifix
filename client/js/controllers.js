@@ -111,6 +111,10 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 });
 
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
+    
+    // La première ligne va chercher l'ID du patient, donc requiert d'être connecté et d'avoir un fichier à son ID
+    // La deuxième va chercher le fichier par défaut
+
     //$scope.audioFile = 'static/audio/User' + DataService.getUser().patient.id.toString() + '.mp3';
-    $scope.audioFile = 'static/audio/User' + '1' + '.mp3'; // quand on est pas connectés
+    $scope.audioFile = 'static/audio/User' + '1' + '.mp3';
 });

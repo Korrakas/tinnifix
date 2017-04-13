@@ -2,16 +2,13 @@
 
 <div class="well">
     <p> [Zone de texte placeholder] </p>
-    <audio controls loop>
-        <source ng-src="{{audioFile}}" type="audio/mp3">
-    </audio>
-    <p> Top : player html simple</p>
-    <p> Bottom : player caché avec boutons d'actions</p>
-    <audio id="player" ng-src="{{audioFile}}"></audio>
+    <audio loop id="player" ng-src="{{audioFile}}"></audio>
     <div>
-  <button onclick="document.getElementById('player').play()">Play</button>
-  <button onclick="document.getElementById('player').pause()">Pause</button>
-  <button onclick="document.getElementById('player').volume += 0.1">Vol+ </button>
-  <button onclick="document.getElementById('player').volume -= 0.1">Vol- </button>
-</div>
+        <button onclick="document.getElementById('player').play()">Play</button>
+        <button onclick="document.getElementById('player').pause()">Pause</button>
+        <button onclick="document.getElementById('player').volume += 0.1">Vol+ </button>
+        <button onclick="document.getElementById('player').volume -= 0.1">Vol- </button>
+    </div>
+
+
 </div>
