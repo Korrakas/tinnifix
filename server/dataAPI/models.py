@@ -21,7 +21,7 @@ class Patient(models.Model):
 class TinnitusAssessment(models.Model):
     patient = models.ForeignKey(Patient)
 
-    type = models.CharField(max_length=20)  # TODO : un choices avec tonal/hissing
+    type = models.CharField(max_length=20, default='undefined')  # TODO : un choices avec tonal/hissing
     typeOther = models.CharField(max_length=20)
     side = models.CharField(max_length=20)
     temp = models.CharField(max_length=20)
