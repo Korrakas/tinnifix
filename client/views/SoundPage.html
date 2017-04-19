@@ -6,9 +6,11 @@
     <div>
         <button onclick="document.getElementById('player').play()">Play</button>
         <button onclick="document.getElementById('player').pause()">Pause</button>
-        <button onclick="document.getElementById('player').volume += 0.1">Vol+ </button>
-        <button onclick="document.getElementById('player').volume -= 0.1">Vol- </button>
     </div>
-
-
+<div>
+    <rzslider
+         rz-slider-model="slider.value"
+         rz-slider-options="slider.options"></rzslider>
+</div>
+    <!-- <input type="range" max="100" min="0" id="gain" class="form-control" ng-model="vlm" ng-change="vol()"> -->
 </div>
