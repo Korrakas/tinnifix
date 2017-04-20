@@ -115,6 +115,30 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         }
     };
 
+    $scope.evalvolslider = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            showTicks: true,
+            onChange: function () {
+                $scope.assessment_data.evalVol = $scope.evalvolslider.value;
+            }
+        }
+    };
+
+    $scope.evalimpactslider = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            showTicks: true,
+            onChange: function () {
+                $scope.assessment_data.evalImpact = $scope.evalimpactslider.value;
+            }
+        }
+    };
+
     $scope.playPause = function () {
         if (oscillator.paused) {
             oscillator.connect(gainNode);

@@ -78,47 +78,17 @@ table {
     <label>Pourcentage du temps, le mois dernier, pendant lequel vous avez été irrité ou gêné par votre acouphène : </label>
     <rzslider rz-slider-model="geneslider.value" rz-slider-options="geneslider.options"></rzslider>
 </div>
+
 <div>
     <label>Evaluez de 0 à 10...</label>
     <table>
         <tr>
-            <td></td>
-            <td>1</td>
-            <td>2</td>
-            <td>3</td>
-            <td>4</td>
-            <td>5</td>
-            <td>6</td>
-            <td>7</td>
-            <td>8</td>
-            <td>9</td>
-            <td>10</td>
-        </tr>
-        <tr>
             <td>Le volume de votre acouphène le mois dernier</td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="1"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="2"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="3"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="4"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="5"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="6"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="7"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="8"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="9"></td>
-            <td><input type="radio" ng-model="assessment_data.evalVol" value="10"></td>
+            <td width="250px"><rzslider rz-slider-model="evalvolslider.value" rz-slider-options="evalvolslider.options"></rzslider></td>
         </tr>
         <tr>
             <td>L'impact de votre acouphène sur votre vie quotidienne le mois dernier</td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="1"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="2"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="3"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="4"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="5"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="6"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="7"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="8"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="9"></td>
-            <td><input type="radio" ng-model="assessment_data.evalImpact" value="10"></td>
+            <td width="250px"><rzslider rz-slider-model="evalimpactslider.value" rz-slider-options="evalimpactslider.options"></rzslider></td>
         </tr>
     </table>
 </div>
