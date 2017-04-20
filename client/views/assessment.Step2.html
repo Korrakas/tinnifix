@@ -22,61 +22,61 @@ table {
         </tr>
         <tr>
             <td>Concentration</td>
-            <td><input type="radio" ng-model="assessment_data.qualFocus" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualFocus" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualFocus" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qfocus0" ng-model="assessment_data.qualFocus"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qfocus1" ng-model="assessment_data.qualFocus"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qfocus2" ng-model="assessment_data.qualFocus"></fui-radio></td>
         </tr>
         <tr>
             <td>Sommeil</td>
-            <td><input type="radio" ng-model="assessment_data.qualSleep" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSleep" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSleep" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qsleep0" ng-model="assessment_data.qualSleep"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qsleep1" ng-model="assessment_data.qualSleep"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qsleep2" ng-model="assessment_data.qualSleep"></fui-radio></td>
         </tr>
         <tr>
             <td>Activité relaxante</td>
-            <td><input type="radio" ng-model="assessment_data.qualSlack" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSlack" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSlack" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qslack0" ng-model="assessment_data.qualSlack"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qslack1" ng-model="assessment_data.qualSlack"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qslack2" ng-model="assessment_data.qualSlack"></fui-radio></td>
         </tr>
         <tr>
             <td>Travail</td>
-            <td><input type="radio" ng-model="assessment_data.qualWork" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualWork" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualWork" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qwork0" ng-model="assessment_data.qualWork"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qwork1" ng-model="assessment_data.qualWork"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qwork2" ng-model="assessment_data.qualWork"></fui-radio></td>
         </tr>
         <tr>
             <td>Faire du sport</td>
-            <td><input type="radio" ng-model="assessment_data.qualSport" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSport" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSport" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qsport0" ng-model="assessment_data.qualSport"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qsport1" ng-model="assessment_data.qualSport"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qsport2" ng-model="assessment_data.qualSport"></fui-radio></td>
         </tr>
         <tr>
             <td>Aller au restaurant</td>
-            <td><input type="radio" ng-model="assessment_data.qualEat" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualEat" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualEat" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qeat0" ng-model="assessment_data.qualEat"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qeat1" ng-model="assessment_data.qualEat"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qeat2" ng-model="assessment_data.qualEat"></fui-radio></td>
         </tr>
         <tr>
             <td>Activité sociale</td>
-            <td><input type="radio" ng-model="assessment_data.qualSocial" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSocial" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualSocial" value="bloc"></td>
+            <td><fui-radio ng-value="0" id="qsocial0" ng-model="assessment_data.qualSocial"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qsocial1" ng-model="assessment_data.qualSocial"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qsocial2" ng-model="assessment_data.qualSocial"></fui-radio></td>
         </tr>
         <tr>
-            <td><textarea class="form-control" rows="1" value="assessment_data.qualOtherArea" placeholder="Autre"></textarea></td>
-            <td><input type="radio" ng-model="assessment_data.qualOther" value="none"></td>
-            <td><input type="radio" ng-model="assessment_data.qualOther" value="mid"></td>
-            <td><input type="radio" ng-model="assessment_data.qualOther" value="bloc"></td>
+            <td><input type="text" placeholder="Autre..." class="form-control" rows="1" ng-model="assessment_data.qualOther"/></td>
+            <td><fui-radio ng-value="0" id="qother0" ng-model="assessment_data.qualOther"></fui-radio></td>
+            <td><fui-radio ng-value="1" id="qother1" ng-model="assessment_data.qualOther"></fui-radio></td>
+            <td><fui-radio ng-value="2" id="qother2" ng-model="assessment_data.qualOther"></fui-radio></td>
         </tr>
     </table>
 </div>
 <div>
-    <label for="cons">Pourcentage du temps, le mois dernier, pendant lequel vous avez été conscient de votre acouphène : {{assessment_data.cons}}</label>
-    <input type="range" max="100" min="0" step="5" id="cons" class="form-control" ng-model="assessment_data.cons">
+    <label>Pourcentage du temps, le mois dernier, pendant lequel vous avez été conscient de votre acouphène : </label>
+    <rzslider rz-slider-model="conslider.value" rz-slider-options="conslider.options"></rzslider>
 </div>
 <div>
-    <label for="gene">Pourcentage du temps, le mois dernier, pendant lequel vous avez été irrité ou gêné par votre acouphène : {{assessment_data.gene}}</label>
-    <input type="range" max="100" min="0" step="5" id="gene" class="form-control" ng-model="assessment_data.gene">
+    <label>Pourcentage du temps, le mois dernier, pendant lequel vous avez été irrité ou gêné par votre acouphène : </label>
+    <rzslider rz-slider-model="geneslider.value" rz-slider-options="geneslider.options"></rzslider>
 </div>
 <div>
     <label>Evaluez de 0 à 10...</label>

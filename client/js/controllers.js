@@ -66,12 +66,12 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     $scope.initValues();
 
     $scope.freqslider = {
-    value: 200,
-    options: {
-        floor: 200,
-        ceil: 20000,
-        logScale: true,
-        onChange: function () {
+        value: 200,
+        options: {
+            floor: 200,
+            ceil: 20000,
+            logScale: true,
+            onChange: function () {
                 $scope.assessment_data.frequence = $scope.freqslider.value;
                 oscillator.frequency.value = $scope.assessment_data.frequence;
             }
@@ -79,14 +79,38 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     };
 
     $scope.volslider = {
-    value: 5,
-    options: {
-        floor: 0,
-        ceil: 20,
-        showTicks: true,
-        onChange: function () {
+        value: 5,
+        options: {
+            floor: 0,
+            ceil: 20,
+            showTicks: true,
+            onChange: function () {
                 gainNode.gain.value = $scope.volslider.value / 20;
                 console.log(gainNode.gain.value);
+            }
+        }
+    };
+
+    $scope.conslider = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 100,
+            step: 5,
+            onChange: function () {
+                $scope.assessment_data.cons = $scope.conslider.value;
+            }
+        }
+    };
+
+    $scope.geneslider = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 100,
+            step: 5,
+            onChange: function () {
+                $scope.assessment_data.gene = $scope.geneslider.value;
             }
         }
     };
