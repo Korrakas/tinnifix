@@ -1,7 +1,15 @@
 body {
     font-family: "Hurme", serif;
-    background-color: floralwhite;
+    height: 100%;
 }
+
+body {
+		background-color: #935d8c;
+		background-image: url("images/overlay.png"), -moz-linear-gradient(135deg, #f5a584, #5f2262 25%, #5f2262 75%, #f5a584 );
+		background-image: url("images/overlay.png"), -webkit-linear-gradient(135deg, #f5a584, #5f2262 25%, #5f2262 75%, #f5a584 );
+		background-image: url("images/overlay.png"), -ms-linear-gradient(135deg, #f5a584, #5f2262 25%, #5f2262 75%, #f5a584 );
+		background-image: url("images/overlay.png"), linear-gradient(135deg, #f5a584, #5f2262 25%, #5f2262 75%, #f5a584 );
+	}
 
 .contenu {
     margin-top: 80px;
@@ -34,6 +42,5 @@ footer {
     position: fixed;
     bottom: 0;
     width: 100%;
-    //padding-top: 50px;
-    height: 50px;
+
 }
