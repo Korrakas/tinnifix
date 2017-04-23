@@ -42,7 +42,19 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     // Définition de l'oscillateur
     var oscillator = contexteAudio.createOscillator();
 
-    oscillator.start();
+    // Définition du BB
+    var bufferSize = 4096;
+    var whiteNoise = contexteAudio.createScriptProcessor(bufferSize, 1, 1);
+    whiteNoise.onaudioprocess = function (e) {
+        var output = e.outputBuffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+        }
+    };
+    oscillator = whiteNoise; // on écrase pour test.
+
+
+    //oscillator.start();
     oscillator.type = 'sine';
     oscillator.paused = true; // paramètre personnalisé qu'on crée à la volée.
 
@@ -52,6 +64,15 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     gainNode.gain.value = 0.1;
     gainNode.connect(contexteAudio.destination);
 
+    // Définition du filtre + sortie de ligne
+    var biquadFilter = contexteAudio.createBiquadFilter();
+
+    biquadFilter.connect(gainNode);
+    biquadFilter.type = "bandpass";
+    biquadFilter.frequency.value = 440;
+    biquadFilter.Q.value = 20;
+
+
     $scope.initValues = function () {
         $scope.assessment_data = {};
         $scope.assessment_data.frequence = 200;
@@ -60,8 +81,8 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         $scope.assessment_data.gene = 0;
 
         gainNode.gain.value = 0.5;
-        oscillator.frequency.value = 200;
-    }
+        //oscillator.frequency.value = 200;
+    };
 
     $scope.initValues();
 
@@ -73,10 +94,33 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             logScale: true,
             onChange: function () {
                 $scope.assessment_data.frequence = $scope.freqslider.value;
-                oscillator.frequency.value = $scope.assessment_data.frequence;
+                biquadFilter.frequency.value = $scope.assessment_data.frequence;
             }
         }
     };
+
+    $scope.bandeslider = {
+        value: 10,
+        options: {
+            floor: 10,
+            ceil: 2000,
+            onChange: function () {
+                biquadFilter.Q.value = $scope.bandeslider.value;
+            }
+        }
+    };
+
+    /*$scope.bandeslider = {
+        value: 10,
+        options: {
+            floor: 10,
+            ceil: 2000,
+            onChange: function () {
+                biquadFilter.Q.value = $scope.bandeslider.value;
+            }
+
+        }
+    };*/
 
     $scope.volslider = {
         value: 5,
@@ -141,7 +185,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $scope.playPause = function () {
         if (oscillator.paused) {
-            oscillator.connect(gainNode);
+            oscillator.connect(biquadFilter);
             oscillator.paused = false;
         }
         else {
@@ -177,12 +221,12 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService)
     $scope.audioFile = 'static/audio/User' + '1' + '.mp3';
 
     $scope.slider = {
-    value: 50,
-    options: {
-        floor: 0,
-        ceil: 100,
-        onChange: function () {
-            document.getElementById('player').volume = $scope.slider.value / 100;
+        value: 50,
+        options: {
+            floor: 0,
+            ceil: 100,
+            onChange: function () {
+                document.getElementById('player').volume = $scope.slider.value / 100;
             }
         }
     };
