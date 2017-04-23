@@ -1,6 +1,6 @@
 body {
     font-family: "Hurme", serif;
-    background-color: floralwhite;
+    background-color: white;
 }
 
 .contenu {
@@ -31,9 +31,6 @@ footer {
     font-size: .8em;
     margin-top: 40px;
     background-color: white;
-    position: fixed;
-    bottom: 0;
     width: 100%;
-    //padding-top: 50px;
-    height: 50px;
+
 }

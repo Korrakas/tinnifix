@@ -4,54 +4,51 @@
 <div>
     <div id="acType"> <!-- Choix du type de l'acouphène @data.type -->
         <label>Type d'acouphènes :</label>
-        <div class="radio">
-            <label><input type="radio" ng-model="assessment_data.type" value="tonal" ng-click="showOther=false">Tonal</label>
-        </div>
-        <div class="radio">
-            <label><input type="radio" ng-model="assessment_data.type" value="notonal" ng-click="showOther=false">Non Tonal</label>
-        </div>
-        <div class="radio">
-            <label><input type="radio" ng-model="assessment_data.type" value="other" ng-click="showOther=true">Autre</label>
-        </div>
+        <fui-radio ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false"> Tonal </fui-radio>
+        <fui-radio ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false"> Non Tonal </fui-radio>
+        <fui-radio ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true"> Autre </fui-radio>
         <div class="form-group" ng-show="showOther" ng-model="showOther">
-            <label>Précisez :
-            <textarea class="form-control" rows="1" ng-model="assessment_data.typeOther"></textarea></label> <!-- Variable à set par défaut à 0 -->
+            <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
         </div>
     </div>
 </div>
 <div>
     <div id="acSide"> <!-- Choix du côté de l'acouphène @data.side -->
         <label>Côté de l'acouphène :</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.side" value="right">Droite</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.side" value="left">Gauche</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.side" value="bothside">Les deux</label>
+        <fui-radio id="acSide0" ng-model="assessment_data.side" ng-value="0"> Droite </fui-radio>
+        <fui-radio id="acSide1" ng-model="assessment_data.side" ng-value="1"> Gauche </fui-radio>
+        <fui-radio id="acSide2" ng-model="assessment_data.side" ng-value="2"> Les deux </fui-radio>
     </div>
 </div>
 <div>
     <div id="acTemp"> <!-- Choix de la régularité de l'acouphène @data.temp -->
         <label>Est-ce ... :</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.temp" value="const">Constant</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.temp" value="ponct">Intermittent</label>
+        <fui-radio id="acTemp0" ng-model="assessment_data.temp" ng-value="0"> Constant </fui-radio>
+        <fui-radio id="acTemp1" ng-model="assessment_data.temp" ng-value="1"> Intermittent </fui-radio>
     </div>
 </div>
 <div>
-    <div id="acSide"> <!-- Hyperacousie @data.hypac -->
+    <div id="hypac"> <!-- Hyperacousie @data.hypac -->
         <label>Souffrez vous d'<a href="https://fr.wikipedia.org/wiki/Hyperacousie" target="_blank" class="btn btn-link">hyperacousie</a> ? :</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.hypac" value="yes">Oui</label>
-            <label class="radio-inline"><input type="radio" ng-model="assessment_data.hypac" value="no">Non</label>
+        <fui-radio id="hypac0" ng-model="assessment_data.hypac" ng-value="0"> Oui </fui-radio>
+        <fui-radio id="hypac1" ng-model="assessment_data.hypac" ng-value="1"> Non </fui-radio>
     </div>
 </div>
+<label> Test : </label>
+<toggle size="btn-sm" ng-model="toggleValue" ng-change="playPause()" on=" <i class='fa fa-pause'></i> Stop" off=" <i class='fa fa-play'></i> Play" offstyle="btn-success" onstyle="btn-danger"></toggle>
 <div>
-    <label for="freq">Fréquence (logarithmique) : {{logFreq()}}</label>
-    <input type="range" max="20000" min="200" id="freq" class="form-control" ng-model="assessment_data.frequence" ng-change="changeFreq()">
+    <label>Fréquence (logarithmique)</label>
+    <rzslider rz-slider-model="freqslider.value" rz-slider-options="freqslider.options"></rzslider>
 </div>
 <div>
-    <label for="gain">Volume : {{assessment_data.volume}}</label> <!-- Penser à set la valeur de départ de data.volume -->
-    <input type="range" max="100" min="0" id="gain" class="form-control" ng-model="assessment_data.volume" ng-change="changeVolume( )">
+    <label>Largeur de bande</label>
+    <rzslider rz-slider-model="bandeslider.value" rz-slider-options="bandeslider.options"></rzslider>
 </div>
-<toggle ng-model="toggleValue" ng-change="">Test</toggle>
+<div>
+    <label>Volume :</label> <!-- Penser à set la valeur de départ de data.volume -->
+    <rzslider rz-slider-model="volslider.value" rz-slider-options="volslider.options"></rzslider>
+</div>
 
-    <input type="checkbox" checked data-toggle="toggle" ng-click="playPause()" id="playbutton">Play</button>
 <button ng-click="nextPage()" type="button" class="btn btn-primary center-block">Step 2</button>
 
 

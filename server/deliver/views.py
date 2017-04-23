@@ -7,18 +7,33 @@ def index(request):
     external_js = ["angular/angular.min.js",
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
-                   "jquery/dist/jquery.js",
+                   "jquery/jquery.js",
                    "bootstrap/dist/js/bootstrap.js",
-                   "seiyria-bootstrap-slider/dist/bootstrap-slider.js"
+                   "bootstrap-switch/dist/js/bootstrap-switch.js",
+                   "seiyria-bootstrap-slider/dist/bootstrap-slider.js",
+                   "flat-ui/dist/js/flat-ui.js",
+                   "angularjs-slider/dist/rzslider.min.js",
+                   "fui-angular/fui-checkbox.js",
+                   "fui-angular/fui-radio.js",
+                   "fui-angular/fui-template.js",
+                   "fui-angular/fui-switch.js",
+                   "fui-angular/fui-tpls.js",
+                   "angular-bootstrap-switch/dist/angular-bootstrap-switch.js",
+                   "angular-bootstrap-switch/src/directives/bsSwitch.js",
+                   "angular-bootstrap-switch/common/module.js",
+                   "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
+                    "bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.css",
                     "components-font-awesome/css/font-awesome.min.css",
-                    "seiyria-bootstrap-slider/dist/css/bootstrap-slider.css"
+                    "seiyria-bootstrap-slider/dist/css/bootstrap-slider.css",
+                    "flat-ui/dist/css/flat-ui.css",
+                    "angularjs-slider/dist/rzslider.css",
+                    "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.css"
                     ]
     custom_js = ["js/app.js",
                  "js/controllers.js",
                  "js/services.js"
-
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",

@@ -14,6 +14,10 @@
     "angular-resource": "^1.6.3",
     "components-font-awesome": "^4.7.0",
     "seiyria-bootstrap-slider": "^9.7.2",
-    "angular-bootstrap-toggle": "^0.1.2"
+    "angular-bootstrap-toggle": "^0.1.2",
+    "flat-ui": "^2.3.0",
+    "angularjs-slider": "^6.1.1",
+    "fui-angular": "^0.1.5",
+    "angular-bootstrap-switch": "^0.5.2"
   }
 }
