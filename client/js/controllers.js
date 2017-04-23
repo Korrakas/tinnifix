@@ -102,8 +102,9 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     $scope.bandeslider = {
         value: 10,
         options: {
-            floor: 10,
+            floor: 1,
             ceil: 2000,
+            logScale: true,
             onChange: function () {
                 biquadFilter.Q.value = $scope.bandeslider.value;
             }
