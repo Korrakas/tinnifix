@@ -68,10 +68,6 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             ceil: 20000,
             logScale: true,
             showSelectionBar: true,
-            selectionBarGradient: {
-                from: 'white',
-                to: '#FC0'
-            },
             onChange: function () {
                 $scope.assessment_data.frequence = $scope.freqslider.value;
                 SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence);

@@ -17,6 +17,10 @@ td {
     padding-right: 30px;
 }
 
+:focus {
+    outline: none;
+}
+
 .container {
     height: 100%;
 }
@@ -27,10 +31,8 @@ td {
     padding-top: 0;
     border-style: none;
     border-radius: 1px;
-    /*background: rgba(250, 235, 215, 0.7);
-    box-shadow: 0 0 70px 45px rgba(250, 235, 215, 0.7);*/
-    background: rgba(255, 255, 255, 0.5);
-    /*box-shadow: 0 0 70px 45px rgba(255, 255, 255, 0.5);*/
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.7);
 }
 
 .checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .checkbox input[type="radio"].custom-radio:indeterminate + .icons:before, .radio input[type="radio"].custom-radio:indeterminate + .icons:before {
@@ -38,24 +40,28 @@ td {
 }
 .checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons, .checkbox input[type="radio"].custom-radio:indeterminate + .icons, .radio input[type="radio"].custom-radio:indeterminate + .icons {
     /* NON CHECKED */
-    color : antiquewhite;
+    color : white;
 }
 .radio input[type="radio"].custom-radio:checked + .icons .icon-checked { /* UNE FOIS CHECKE */
-    color : red;
+    color : rgba(142, 49, 123, 0.8);
 }
 .radio .icon-checked { /* ON HOVER */
-    color : red;
+    color : rgba(142, 49, 123, 0.8);
     transition : color .25s linear;
 }
 .radio input[type="radio"].custom-radio:checked + .icons {
-    color: red;
+    color: rgba(142, 49, 123, 0.8);
+}
+
+.form-group.focus .form-control, .form-control:focus, .form-group.focus .select2-search input[type="text"], .select2-search input[type="text"]:focus {
+    border-color: rgba(142, 49, 123, 0.8);
 }
 
 .glyphicon {
     color: white;
 }
 .glyphicon:hover {
-    color: red;
+    color: rgba(142, 49, 123, 0.8);
 }
 
 .jumbotron {
@@ -68,11 +74,11 @@ td {
 }
 
 .rzslider .rz-bar {
-    background: #ffe4d1;
+    background: white;
     height: 2px;
 }
 .rzslider .rz-selection {
-    background: orange;
+    background: rgba(142, 49, 123, 0.8);
 }
 .rzslider .rz-pointer {
     width: 8px;
@@ -92,7 +98,7 @@ td {
 }
 .rzslider .rz-limit {
     font-weight: bold;
-    color: orange;
+    color: rgba(142, 49, 123, 0.8);
 }
 .rzslider .rz-tick {
     width: 1px;
@@ -106,12 +112,19 @@ td {
     font-weight: bold;
 }
 .rzslider .rz-tick.rz-selected {
-    background: orange;
+    background: rgba(142, 49, 123, 0.8);
 }
 
 .btn {
     margin-bottom: 5px;
     margin-top: 5px;
+}
+
+.btn-success.active {
+    background-color: #27AE60;
+}
+.btn-danger {
+    background-color: #C0392B;
 }
 
 .btn-primary:active,
