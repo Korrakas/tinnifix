@@ -44,13 +44,11 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         $scope.assessment_data.volume = 20;
         $scope.assessment_data.cons = 0;
         $scope.assessment_data.gene = 0;
-
     };
 
     $scope.initValues();
 
     // Gestion du son
-    console.log('coucou');
     SoundGeneratorService.initChaineAudio();
     SoundGeneratorService.utiliseBandeSource(); // DEBUG : il faudra mettre un toggle.
 

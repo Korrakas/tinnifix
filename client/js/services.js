@@ -209,8 +209,6 @@ mainApp.factory('SoundGeneratorService', function () {
                 isPaused = true;
             }
         }
-        console.log('playpause called');
-        console.log(isPaused);
     };
 
     Service.setQBand = function (qvalue) {
