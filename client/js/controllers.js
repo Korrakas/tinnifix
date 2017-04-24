@@ -44,12 +44,13 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         $scope.assessment_data.volume = 20;
         $scope.assessment_data.cons = 0;
         $scope.assessment_data.gene = 0;
+
     };
 
     $scope.initValues();
 
     // Gestion du son
-    SoundGeneratorService.initChaineAudio();
+    SoundGeneratorService.initChaineAudio(gain_defaut=0.25);
     SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
     $scope.toggleSource = function (v) {
         SoundGeneratorService.stopItAll();
@@ -60,6 +61,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             SoundGeneratorService.utiliseBandeSource();
         }
     };
+
 
     $scope.freqslider = {
         value: 200,

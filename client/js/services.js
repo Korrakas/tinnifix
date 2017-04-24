@@ -150,9 +150,9 @@ mainApp.factory('SoundGeneratorService', function () {
 
     var isPaused = true;
 
-    Service.initChaineAudio = function () {
+    Service.initChaineAudio = function (gain_defaut) {
         gainNode = audioContext.createGain();
-        gainNode.gain.value = 0;
+        gainNode.gain.value = gain_defaut;
         gainNode.connect(audioContext.destination);
 
         console.log('init ok');
