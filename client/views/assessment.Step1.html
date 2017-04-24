@@ -4,8 +4,8 @@
 <div>
     <div id="acType"> <!-- Choix du type de l'acouphène @data.type -->
         <label>Type d'acouphènes :</label>
-        <fui-radio ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false"> Tonal </fui-radio>
-        <fui-radio ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false"> Non Tonal </fui-radio>
+        <fui-radio ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false; toggleSource(0)"> Tonal </fui-radio>
+        <fui-radio ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false; toggleSource(1)"> Non Tonal </fui-radio>
         <fui-radio ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true"> Autre </fui-radio>
         <div class="form-group" ng-show="showOther" ng-model="showOther">
             <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>

@@ -50,7 +50,14 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     // Gestion du son
     SoundGeneratorService.initChaineAudio();
-    SoundGeneratorService.utiliseBandeSource(); // DEBUG : il faudra mettre un toggle.
+    $scope.toggleSource = function (v) {
+        if (v === 0) {
+            SoundGeneratorService.utiliseOscillateurSource();
+        }
+        else {
+            SoundGeneratorService.utiliseBandeSource();
+        }
+    };
 
     $scope.freqslider = {
         value: 200,
