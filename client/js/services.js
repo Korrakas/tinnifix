@@ -115,12 +115,12 @@ mainApp.factory('DataService', function ($http) {
 
 });
 
-mainApp.factory('ExtendedFormService', function(){
+mainApp.factory('ExtendedFormService', function () {
     var Service = {};
     var local_data = {};
 
     Service.push_data = function (data) {
-        for (var key in data){
+        for (var key in data) {
             local_data[key] = data[key];
         }
         console.log(local_data);
@@ -131,4 +131,112 @@ mainApp.factory('ExtendedFormService', function(){
     };
 
     return Service;
+});
+
+mainApp.factory('SoundGeneratorService', function () {
+    var Service = {};
+
+    var audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    var oscillatorNode;
+
+    var bufferSize;
+    var whiteNoiseNode;
+    var biquadFilterNode;
+
+    var gainNode;
+
+    var isUsed = '';
+
+    var isPaused = true;
+
+    Service.initChaineAudio = function () {
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0;
+        gainNode.connect(audioContext.destination);
+
+        console.log('init ok');
+    };
+
+    Service.utiliseOscillateurSource = function () {
+        oscillatorNode = audioContext.createOscillator();
+        oscillatorNode.start();
+        //oscillatorNode.connect(gainNode);
+        isUsed = 'oscillator';
+    };
+
+    Service.utiliseBandeSource = function () {
+        bufferSize = 4096;
+        whiteNoiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
+        whiteNoiseNode.onaudioprocess = function (e) {
+            var output = e.outputBuffer.getChannelData(0);
+            for (var i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+        };
+        biquadFilterNode = audioContext.createBiquadFilter();
+
+        biquadFilterNode.type = "bandpass";
+        biquadFilterNode.frequency.value = 440;
+        biquadFilterNode.Q.value = 20;
+
+        whiteNoiseNode.connect(biquadFilterNode);
+        //biquadFilterNode.connect(gainNode);
+
+        isUsed = 'bande';
+
+        console.log('bande ok');
+    };
+
+    Service.playPause = function () {
+        if (isUsed === 'oscillator') {
+            if (isPaused) {
+                oscillatorNode.connect(gainNode);
+                isPaused = false;
+            }
+            else {
+                oscillatorNode.disconnect();
+                isPaused = true;
+            }
+        }
+        else {
+            if (isPaused) {
+                biquadFilterNode.connect(gainNode);
+                isPaused = false;
+            }
+            else {
+                biquadFilterNode.disconnect();
+                isPaused = true;
+            }
+        }
+        console.log('playpause called');
+        console.log(isPaused);
+    };
+
+    Service.setQBand = function (qvalue) {
+        biquadFilterNode.Q.value = qvalue;
+        // Ajouter la correction de gain
+    };
+
+    Service.setCentralFrequency = function (frequency) {
+        if (isUsed === 'oscillator') {
+            oscillatorNode.frequency.value = frequency;
+        }
+        else {
+            biquadFilterNode.frequency.value = frequency;
+        }
+    };
+
+    Service.setGain = function (gain) {
+        gainNode.gain.value = gain;
+    };
+
+    Service.stopItAll = function () {
+        oscillatorNode.disconnect();
+        biquadFilterNode.disconnect();
+    };
+
+    return Service;
+
+
 });
