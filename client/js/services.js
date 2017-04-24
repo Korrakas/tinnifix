@@ -230,8 +230,18 @@ mainApp.factory('SoundGeneratorService', function () {
     };
 
     Service.stopItAll = function () {
-        oscillatorNode.disconnect();
-        biquadFilterNode.disconnect();
+        try {
+            oscillatorNode.disconnect();
+        }
+        catch (e) {
+            console.log(e.message);
+        }
+        try {
+            biquadFilterNode.disconnect();
+        }
+        catch (e) {
+            console.log(e.message);
+        }
     };
 
     return Service;
