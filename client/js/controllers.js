@@ -109,6 +109,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             floor: 0,
             ceil: 100,
             step: 5,
+            showSelectionBar: true,
             onChange: function () {
                 $scope.assessment_data.cons = $scope.conslider.value;
             }
@@ -121,6 +122,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             floor: 0,
             ceil: 100,
             step: 5,
+            showSelectionBar: true,
             onChange: function () {
                 $scope.assessment_data.gene = $scope.geneslider.value;
             }

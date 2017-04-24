@@ -1,11 +1,10 @@
 body {
     font-family: "Hurme", serif;
-    background: red; /* For browsers that do not support gradients */
-    background: -webkit-linear-gradient(left top, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Safari 5.1 to 6.0 */
-    background: -o-linear-gradient(bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Opera 11.1 to 12.0 */
-    background: -moz-linear-gradient(bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Firefox 3.6 to 15 */
-    background: linear-gradient(to bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* Standard syntax */
-
+    background-color: #935d8c;
+    background-image: url("images/overlay.png"), -moz-linear-gradient(135deg, #f5a584, #5f2262 75%);
+    background-image: url("images/overlay.png"), -webkit-linear-gradient(135deg, #f5a584, #5f2262 75%);
+    background-image: url("images/overlay.png"), -ms-linear-gradient(135deg, #f5a584, #5f2262 75%);
+    background-image: url("images/overlay.png"), linear-gradient(135deg, #f5a584, #5f2262 75%);
     padding: 0;
     margin: 0;
     height: 100%;
@@ -27,12 +26,27 @@ body {
     /*box-shadow: 0 0 70px 45px rgba(255, 255, 255, 0.5);*/
 }
 
+.checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .checkbox input[type="radio"].custom-radio:indeterminate + .icons:before, .radio input[type="radio"].custom-radio:indeterminate + .icons:before {
+    color : transparent;
+}
+.checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons, .checkbox input[type="radio"].custom-radio:indeterminate + .icons, .radio input[type="radio"].custom-radio:indeterminate + .icons {
+    /* NON CHECKED */
+    color : antiquewhite;
+}
 .radio input[type="radio"].custom-radio:checked + .icons .icon-checked { /* UNE FOIS CHECKE */
     color : red;
 }
 .radio .icon-checked { /* ON HOVER */
     color : red;
     transition : color .25s linear;
+}
+.radio input[type="radio"].custom-radio:checked + .icons {
+    color: red;
+}
+
+#questionHypac {
+    height: 10px;
+    width: 10px;
 }
 
 .jumbotron {
