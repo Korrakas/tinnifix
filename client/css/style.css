@@ -10,6 +10,13 @@ body {
     height: 100%;
 }
 
+table {
+    padding: 5%;
+}
+td {
+    padding-right: 30px;
+}
+
 .container {
     height: 100%;
 }
@@ -44,9 +51,11 @@ body {
     color: red;
 }
 
-#questionHypac {
-    height: 10px;
-    width: 10px;
+.glyphicon {
+    color: white;
+}
+.glyphicon:hover {
+    color: red;
 }
 
 .jumbotron {
