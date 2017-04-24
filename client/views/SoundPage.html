@@ -1,16 +1,12 @@
 <h1>Titre</h1>
-
-<div class="well">
-    <p> [Zone de texte placeholder] </p>
-    <audio loop id="player" ng-src="{{audioFile}}"></audio>
-    <div>
-        <button onclick="document.getElementById('player').play()">Play</button>
-        <button onclick="document.getElementById('player').pause()">Pause</button>
-    </div>
+<p> [Zone de texte placeholder] </p>
+<audio loop id="player" ng-src="{{audioFile}}"></audio>
 <div>
-    <rzslider
-         rz-slider-model="slider.value"
-         rz-slider-options="slider.options"></rzslider>
+    <button onclick="document.getElementById('player').play()">Play</button>
+    <button onclick="document.getElementById('player').pause()">Pause</button>
 </div>
-    <!-- <input type="range" max="100" min="0" id="gain" class="form-control" ng-model="vlm" ng-change="vol()"> -->
+<div>
+    <rzslider rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
 </div>
+
+

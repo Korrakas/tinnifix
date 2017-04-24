@@ -92,6 +92,11 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             floor: 200,
             ceil: 20000,
             logScale: true,
+            showSelectionBar: true,
+            selectionBarGradient: {
+                from: 'white',
+                to: '#FC0'
+            },
             onChange: function () {
                 $scope.assessment_data.frequence = $scope.freqslider.value;
                 biquadFilter.frequency.value = $scope.assessment_data.frequence;
@@ -105,6 +110,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             floor: 1,
             ceil: 2000,
             logScale: true,
+            showSelectionBar: true,
             onChange: function () {
                 biquadFilter.Q.value = $scope.bandeslider.value;
             }
@@ -129,6 +135,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             floor: 0,
             ceil: 20,
             showTicks: true,
+            showTicksValues: 1,
             onChange: function () {
                 gainNode.gain.value = $scope.volslider.value / 20;
                 console.log(gainNode.gain.value);

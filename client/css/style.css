@@ -1,21 +1,94 @@
 body {
     font-family: "Hurme", serif;
-    background-color: white;
+    background: red; /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(left top, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(to bottom right, rgba(245, 165, 132, 255), rgba(95, 34, 98, 255)); /* Standard syntax */
+
+    padding: 0;
+    margin: 0;
+    height: 100%;
 }
 
-.contenu {
-    margin-top: 80px;
-    padding: 5px;
+.container {
+    height: 100%;
+}
+
+.well {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    padding-top: 0;
+    border-style: none;
+    border-radius: 1px;
+    /*background: rgba(250, 235, 215, 0.7);
+    box-shadow: 0 0 70px 45px rgba(250, 235, 215, 0.7);*/
+    background: rgba(255, 255, 255, 0.5);
+    /*box-shadow: 0 0 70px 45px rgba(255, 255, 255, 0.5);*/
+}
+
+.radio input[type="radio"].custom-radio:checked + .icons .icon-checked { /* UNE FOIS CHECKE */
+    color : red;
+}
+.radio .icon-checked { /* ON HOVER */
+    color : red;
+    transition : color .25s linear;
 }
 
 .jumbotron {
-    background: rgb(245, 165, 132);
-    background: rgba(245, 165, 132, 0.5);
+    background: black;
 }
 
 .jumbotron .btn {
     background-color: #5f2262;
     border: #5F2262;
+}
+
+.rzslider .rz-bar {
+    background: #ffe4d1;
+    height: 2px;
+}
+.rzslider .rz-selection {
+    background: orange;
+}
+.rzslider .rz-pointer {
+    width: 8px;
+    height: 16px;
+    top: auto; /* to remove the default positioning */
+    bottom: 0;
+    background-color: #333;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+.rzslider .rz-pointer:after {
+    display: none;
+}
+.rzslider .rz-bubble {
+    bottom: 14px;
+    font-weight: bold;
+}
+.rzslider .rz-limit {
+    font-weight: bold;
+    color: orange;
+}
+.rzslider .rz-tick {
+    width: 1px;
+    height: 10px;
+    margin-left: 4px;
+    border-radius: 0;
+    background: #ffe4d1;
+    top: -1px;
+}
+.rzslider .rz-tick-value {
+    font-weight: bold;
+}
+.rzslider .rz-tick.rz-selected {
+    background: orange;
+}
+
+.btn {
+    margin-bottom: 5px;
+    margin-top: 5px;
 }
 
 .btn-primary:active,
@@ -29,7 +102,6 @@ body {
 
 footer {
     font-size: .8em;
-    margin-top: 40px;
     background-color: white;
     width: 100%;
 
