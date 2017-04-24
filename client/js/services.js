@@ -184,8 +184,6 @@ mainApp.factory('SoundGeneratorService', function () {
         //biquadFilterNode.connect(gainNode);
 
         isUsed = 'bande';
-
-        console.log('bande ok');
     };
 
     Service.playPause = function () {
@@ -230,8 +228,18 @@ mainApp.factory('SoundGeneratorService', function () {
     };
 
     Service.stopItAll = function () {
-        oscillatorNode.disconnect();
-        biquadFilterNode.disconnect();
+        try {
+            oscillatorNode.disconnect();
+        }
+        catch (e) {
+            console.log(e.message);
+        }
+        try {
+            biquadFilterNode.disconnect();
+        }
+        catch (e) {
+            console.log(e.message);
+        }
     };
 
     return Service;

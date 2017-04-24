@@ -50,7 +50,9 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     // Gestion du son
     SoundGeneratorService.initChaineAudio();
+    SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
     $scope.toggleSource = function (v) {
+        SoundGeneratorService.stopItAll();
         if (v === 0) {
             SoundGeneratorService.utiliseOscillateurSource();
         }
