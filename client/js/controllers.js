@@ -36,42 +36,7 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
 
 });
 
-mainApp.controller('StepsAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope) {
-    var contexteAudio = new (window.AudioContext || window.webkitAudioContext)();
-
-    // Définition de l'oscillateur
-    var oscillator = contexteAudio.createOscillator();
-
-    // Définition du BB
-    var bufferSize = 4096;
-    var whiteNoise = contexteAudio.createScriptProcessor(bufferSize, 1, 1);
-    whiteNoise.onaudioprocess = function (e) {
-        var output = e.outputBuffer.getChannelData(0);
-        for (var i = 0; i < bufferSize; i++) {
-            output[i] = Math.random() * 2 - 1;
-        }
-    };
-    oscillator = whiteNoise; // on écrase pour test.
-
-
-    //oscillator.start();
-    oscillator.type = 'sine';
-    oscillator.paused = true; // paramètre personnalisé qu'on crée à la volée.
-
-    // Définition du gain + sortie de ligne.
-    var gainNode = contexteAudio.createGain();
-
-    gainNode.gain.value = 0.1;
-    gainNode.connect(contexteAudio.destination);
-
-    // Définition du filtre + sortie de ligne
-    var biquadFilter = contexteAudio.createBiquadFilter();
-
-    biquadFilter.connect(gainNode);
-    biquadFilter.type = "bandpass";
-    biquadFilter.frequency.value = 440;
-    biquadFilter.Q.value = 20;
-
+mainApp.controller('StepsAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope, SoundGeneratorService) {
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
@@ -80,11 +45,14 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         $scope.assessment_data.cons = 0;
         $scope.assessment_data.gene = 0;
 
-        gainNode.gain.value = 0.5;
-        //oscillator.frequency.value = 200;
     };
 
     $scope.initValues();
+
+    // Gestion du son
+    console.log('coucou');
+    SoundGeneratorService.initChaineAudio();
+    SoundGeneratorService.utiliseBandeSource(); // DEBUG : il faudra mettre un toggle.
 
     $scope.freqslider = {
         value: 200,
@@ -99,7 +67,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             },
             onChange: function () {
                 $scope.assessment_data.frequence = $scope.freqslider.value;
-                biquadFilter.frequency.value = $scope.assessment_data.frequence;
+                SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence);
             }
         }
     };
@@ -112,22 +80,10 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             logScale: true,
             showSelectionBar: true,
             onChange: function () {
-                biquadFilter.Q.value = $scope.bandeslider.value;
+                SoundGeneratorService.setQBand($scope.bandeslider.value)
             }
         }
     };
-
-    /*$scope.bandeslider = {
-        value: 10,
-        options: {
-            floor: 10,
-            ceil: 2000,
-            onChange: function () {
-                biquadFilter.Q.value = $scope.bandeslider.value;
-            }
-
-        }
-    };*/
 
     $scope.volslider = {
         value: 5,
@@ -137,8 +93,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             showTicks: true,
             showTicksValues: 1,
             onChange: function () {
-                gainNode.gain.value = $scope.volslider.value / 20;
-                console.log(gainNode.gain.value);
+                SoundGeneratorService.setGain($scope.volslider.value / 20);
             }
         }
     };
@@ -191,16 +146,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         }
     };
 
-    $scope.playPause = function () {
-        if (oscillator.paused) {
-            oscillator.connect(biquadFilter);
-            oscillator.paused = false;
-        }
-        else {
-            oscillator.paused = true;
-            oscillator.disconnect();
-        }
-    };
+    $scope.playPause = SoundGeneratorService.playPause;
 
     $scope.nextPage = function () {
         ExtendedFormService.push_data($scope.assessment_data);
@@ -215,7 +161,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
         function () {
-            oscillator.stop(); // Le stop est définitif.
+            SoundGeneratorService.stopItAll();
         });
 
 });
