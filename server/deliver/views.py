@@ -4,10 +4,10 @@ from django.shortcuts import render
 # Create your views here.
 
 def index(request):
-    external_js = ["angular/angular.min.js",
+    external_js = ["jquery/jquery.js",
+                   "angular/angular.min.js",
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
-                   "jquery/jquery.js",
                    "bootstrap/dist/js/bootstrap.js",
                    "bootstrap-switch/dist/js/bootstrap-switch.js",
                    "seiyria-bootstrap-slider/dist/bootstrap-slider.js",
