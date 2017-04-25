@@ -144,6 +144,7 @@ mainApp.factory('SoundGeneratorService', function () {
     var whiteNoiseNode;
     var biquadFilterNode;
 
+    var gain_correction = 1;
     var gainNode;
 
     var isUsed = '';
@@ -152,7 +153,7 @@ mainApp.factory('SoundGeneratorService', function () {
 
     Service.initChaineAudio = function (gain_defaut) {
         gainNode = audioContext.createGain();
-        gainNode.gain.value = gain_defaut;
+        gainNode.gain.value = gain_defaut * gain_correction;
         gainNode.connect(audioContext.destination);
 
         console.log('init ok');
@@ -211,6 +212,9 @@ mainApp.factory('SoundGeneratorService', function () {
 
     Service.setQBand = function (qvalue) {
         biquadFilterNode.Q.value = qvalue;
+        gain_correction = Math.sqrt(qvalue);
+        gainNode.gain.value = gain * gain_correction;
+
         // Ajouter la correction de gain
     };
 
@@ -224,7 +228,7 @@ mainApp.factory('SoundGeneratorService', function () {
     };
 
     Service.setGain = function (gain) {
-        gainNode.gain.value = gain;
+        gainNode.gain.value = gain * gain_correction;
     };
 
     Service.stopItAll = function () {
