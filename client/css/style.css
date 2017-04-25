@@ -101,11 +101,6 @@ canvas {
     box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.7);
 }
 
-.jumbotron .btn {
-    background-color: #5f2262;
-    border: #5F2262;
-}
-
 .rzslider .rz-bar {
     background: white;
     height: 2px;

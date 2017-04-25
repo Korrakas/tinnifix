@@ -26,7 +26,7 @@ mainApp.controller('aboutController', function () {
 mainApp.controller('NavbarController', function ($scope, DataService) {
     $scope.items = [
         {'name': 'home', "needAuthentication": false, 'display' : 'Accueil'},
-        {'name': 'SoundPage', "needAuthentication": true, 'display' : 'Ecoute'},
+        {'name': 'SoundPage.DefaultState', "needAuthentication": true, 'display' : 'Ecoute'},
         {'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
         {'name': 'identification', "needAuthentication": false, 'display' : 'Se connecter'},
         {'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
@@ -200,7 +200,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
         $scope.submitForm();
-        $state.transitionTo('SoundPage');
+        $state.transitionTo('SoundPage.DefaultState');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
@@ -234,12 +234,4 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
     };
     document.getElementById('player').volume = 0.5;
 
-    $scope.launchTetris = function () {
-        $state.transitionTo('SoundPage');
-        $state.transitionTo('SoundPage.Tetris');
-    }
-    $scope.launchSnake = function () {
-        $state.transitionTo('SoundPage');
-        $state.transitionTo('SoundPage.Snake');
-    }
 });
