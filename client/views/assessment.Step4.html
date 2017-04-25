@@ -1,0 +1,30 @@
+<p>
+[Zone de texte placeholder]
+</p>
+
+<div>
+    <label>Pourcentage du temps, le mois dernier, pendant lequel vous avez été conscient de votre acouphène : </label>
+    <rzslider rz-slider-model="conslider.value" rz-slider-options="conslider.options"></rzslider>
+</div>
+<div>
+    <label>Pourcentage du temps, le mois dernier, pendant lequel vous avez été irrité ou gêné par votre acouphène : </label>
+    <rzslider rz-slider-model="geneslider.value" rz-slider-options="geneslider.options"></rzslider>
+</div>
+
+<div>
+    <label>Evaluez de 0 à 10...</label>
+    <table>
+        <tr>
+            <td>Le volume de votre acouphène le mois dernier</td>
+            <td width="250px"><rzslider rz-slider-model="evalvolslider.value" rz-slider-options="evalvolslider.options"></rzslider></td>
+        </tr>
+        <tr>
+            <td>L'impact de votre acouphène sur votre vie quotidienne le mois dernier</td>
+            <td width="250px"><rzslider rz-slider-model="evalimpactslider.value" rz-slider-options="evalimpactslider.options"></rzslider></td>
+        </tr>
+    </table>
+</div>
+
+<button ng-click="validation()" type="button" class="btn btn-inverse btn-wide btn-embossed center-block">Finir le diagnostic</button>
+
+

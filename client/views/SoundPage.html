@@ -1,9 +1,9 @@
 <h1>Titre</h1>
 <p> [Zone de texte placeholder] </p>
 <audio loop id="player" ng-src="{{audioFile}}"></audio>
-<div>
-    <button onclick="document.getElementById('player').play()">Play</button>
-    <button onclick="document.getElementById('player').pause()">Pause</button>
+<div style="text-align: center">
+    <a type="button" class="btn btn-inverse btn-wide btn-embossed" onclick="document.getElementById('player').play()">Play</a>
+    <a type="button" class="btn btn-inverse btn-wide btn-embossed" onclick="document.getElementById('player').pause()">Pause</a>
 </div>
 <div>
     <rzslider rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>

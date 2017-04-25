@@ -31,6 +31,16 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'assessment.Step2.html',
             controller: 'StepsAssessmentController'
         })
+        .state('assessment.Step3', {
+            url: '/step3',
+            templateUrl: prefixURL + 'assessment.Step3.html',
+            controller: 'StepsAssessmentController'
+        })
+        .state('assessment.Step4', {
+            url: '/step4',
+            templateUrl: prefixURL + 'assessment.Step4.html',
+            controller: 'StepsAssessmentController'
+        })
         .state('SoundPage', {
             url:'/sound',
             templateUrl: prefixURL + 'SoundPage.html',

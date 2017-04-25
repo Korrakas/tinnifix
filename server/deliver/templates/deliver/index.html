@@ -31,6 +31,9 @@
 <script>
     var csrftoken = '{{ csrf_token }}';
 </script>
+
+<div id="navbar" style="position: fixed" ng-include src="'static/views/navbar.html'"></div>
+
 <div class="container">
     <!-- Rajouter ici un controleur de navbar -->
 
@@ -42,13 +45,6 @@
 
 </div>
 <footer>
-    <a ui-sref="assessment">assessz</a>
-    <br>
-    <a ui-sref="home">home</a>
-    <br>
-    <a ui-sref="SoundPage">ecoute</a>
-    <br>
-    <a ui-sref="identification">identification</a>
 </footer>
 </body>
 </html>

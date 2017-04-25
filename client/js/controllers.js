@@ -9,6 +9,24 @@ mainApp.controller('HomeController', function ($scope, $http, DataService) {
     $scope.dump = DataService.getUser();
 });
 
+mainApp.controller('NavbarController', function ($scope, DataService) {
+    $scope.items = [
+        {'name': 'home', "needAuthentication": false, 'display' : 'Accueil'},
+        {'name': 'SoundPage', "needAuthentication": true, 'display' : 'Ecoute'},
+        {'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
+        {'name': 'identification', "needAuthentication": false, 'display' : 'Se connecter'},
+        {'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
+        {'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'}
+    ];
+
+    $scope.condition = function(item) {
+        if (item.name == 'identification' && DataService.isIdentified())
+            return false;
+        else
+            return item.needAuthentication == false || (item.needAuthentication == true && DataService.isIdentified());
+    }
+});
+
 mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
 
     if (DataService.isIdentified()) {
@@ -25,15 +43,16 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 });
 
 mainApp.controller('assessmentController', function ($state, $scope, DataService, ExtendedFormService) {
+    if (!DataService.isIdentified()) {
+        window.alert('Vous devez vous identifier pour accéder à cette partie du site.');
+        return $state.go('home');
+    }
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
         DataService.enregistreAssessment(assessment_data);
     };
-
     $state.go('assessment.Step1');
-
     $scope.showOther = false;
-
 });
 
 mainApp.controller('StepsAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope, SoundGeneratorService) {
@@ -157,7 +176,12 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
     $scope.nextPage = function () {
         ExtendedFormService.push_data($scope.assessment_data);
-        $state.transitionTo('assessment.Step2');
+        if ($state.current.name == 'assessment.Step1')
+            $state.transitionTo('assessment.Step2');
+        else if ($state.current.name == 'assessment.Step2')
+            $state.transitionTo('assessment.Step3');
+        else if ($state.current.name == 'assessment.Step3')
+            $state.transitionTo('assessment.Step4');
     };
 
     $scope.validation = function () {
@@ -173,7 +197,12 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
 });
 
-mainApp.controller('SoundController', function ($rootScope, $scope, DataService) {
+mainApp.controller('SoundController', function ($rootScope, $scope, DataService, $state) {
+
+    if (!DataService.isIdentified()) {
+        window.alert('Vous devez vous identifier pour accéder à cette partie du site.');
+        return $state.go('home');
+    }
 
     // La première ligne va chercher l'ID du patient, donc requiert d'être connecté et d'avoir un fichier à son ID
     // La deuxième va chercher le fichier par défaut
