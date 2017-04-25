@@ -213,8 +213,6 @@ mainApp.factory('SoundGeneratorService', function () {
     Service.setQBand = function (qvalue) {
         biquadFilterNode.Q.value = qvalue;
         gain_correction = Math.sqrt(qvalue);
-        gainNode.gain.value = gain * gain_correction;
-
         // Ajouter la correction de gain
     };
 

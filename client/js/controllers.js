@@ -117,7 +117,8 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
             logScale: true,
             showSelectionBar: true,
             onChange: function () {
-                SoundGeneratorService.setQBand($scope.bandeslider.value)
+                SoundGeneratorService.setQBand($scope.bandeslider.value);
+                SoundGeneratorService.setGain($scope.volslider.value / 20);
             }
         }
     };
