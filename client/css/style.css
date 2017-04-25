@@ -30,6 +30,17 @@ a:hover, a:focus {
     color : rgba(142, 49, 123, 0.8);
 }
 
+canvas {
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15%;
+    display: block;
+    border-style: solid;
+    border-color: white;
+}
+
 :focus {
     outline: none;
 }

@@ -61,5 +61,15 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'SoundPage.html',
             controller: 'SoundController'
         })
+        .state('SoundPage.Snake', {
+            url: '/sound',
+            templateUrl: prefixURL + 'games/Snake.html',
+            controller: 'SoundController'
+        })
+        .state('SoundPage.Tetris', {
+            url: '/sound',
+            templateUrl: prefixURL + 'games/Tetris.html',
+            controller: 'SoundController'
+        });
 });
 

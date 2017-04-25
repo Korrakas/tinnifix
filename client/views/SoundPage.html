@@ -1,35 +1,25 @@
-<h1>Titre</h1>
-<p> [Zone de texte placeholder] </p>
-<audio loop id="player" ng-src="{{audioFile}}"></audio>
-<div style="text-align: center">
-    <a type="button" class="btn btn-inverse btn-wide btn-embossed" onclick="document.getElementById('player').play()">Play</a>
-    <a type="button" class="btn btn-inverse btn-wide btn-embossed" onclick="document.getElementById('player').pause()">Pause</a>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-4">
+            <h1 style="color: white; text-align: center">Titre</h1>
+            <p style="color: white; text-align: center"> [Zone de texte placeholder] </p>
+            <audio loop id="player" ng-src="{{audioFile}}"></audio>
+            <div style="text-align: center">
+                <a type="button" class="btn btn-inverse btn-md btn-embossed" onclick="document.getElementById('player').play()">Play</a>
+                <a type="button" class="btn btn-inverse btn-md btn-embossed" onclick="document.getElementById('player').pause()">Pause</a>
+            </div>
+            <div style="text-align: center">
+                <rzslider style="width: 90%" rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
+            </div>
+            <h1 style="color: white; text-align: center">Titre</h1>
+            <p style="color: white; text-align: center"> [Zone de texte placeholder] </p>
+            <div style="text-align: center">
+                <a type="button" class="btn btn-inverse btn-wide btn-embossed" ui-sref="SoundPage.Snake">Snake</a>
+                <a type="button" class="btn btn-inverse btn-wide btn-embossed" ui-sref="SoundPage.Tetris"">Tetris</a>
+            </div>
+        </div>
+        <div class="col-xs-6">
+            <div ui-view></div>
+        </div>
+    </div>
 </div>
-<div>
-    <rzslider rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
-</div>
-
-
-<style type="text/css">
-        margin: 25px auto;
-    #canvas_container {
-    }
-</style>
-
-
-<!-- canvas du tetris -->
-<audio id="clearsound" src="static/sound/pop.ogg" preload="auto"></audio>
-<canvas width='300' height='600'></canvas>
-<script src='static/game_js/tetris.js'></script>
-<script src='static/game_js/controller.js'></script>
-<script src='static/game_js/render.js'></script>
-
-<!-- canvas du snake-->
-<div id="canvas_container">
-</div>
-    <canvas></canvas>
-
-
-<script src="static/game_js/atom.js" type='text/javascript'></script>
-<script src="static/game_js/stake.js" type='text/javascript'></script>
-

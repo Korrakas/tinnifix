@@ -212,9 +212,9 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService, $state) {
 
-    if (!DataService.isIdentified()) {
+    /*if (!DataService.isIdentified()) {
         return $state.go('error');
-    }
+    }*/
 
     // La première ligne va chercher l'ID du patient, donc requiert d'être connecté et d'avoir un fichier à son ID
     // La deuxième va chercher le fichier par défaut
@@ -233,4 +233,13 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
         }
     };
     document.getElementById('player').volume = 0.5;
+
+    $scope.launchTetris = function () {
+        $state.transitionTo('SoundPage');
+        $state.transitionTo('SoundPage.Tetris');
+    }
+    $scope.launchSnake = function () {
+        $state.transitionTo('SoundPage');
+        $state.transitionTo('SoundPage.Snake');
+    }
 });

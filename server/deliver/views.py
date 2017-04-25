@@ -8,7 +8,7 @@ def index(request):
                    "angular/angular.min.js",
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
-                   "bootstrap/dist/js/bootstrap.js",
+                   "bootstrap/dist/js/bootstrap.min.js",
                    "bootstrap-switch/dist/js/bootstrap-switch.js",
                    "seiyria-bootstrap-slider/dist/bootstrap-slider.js",
                    "flat-ui/dist/js/flat-ui.js",
@@ -24,6 +24,7 @@ def index(request):
                    "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
+                    "bootstrap/dist/css/bootstrap-theme.min.css",
                     "bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.css",
                     "components-font-awesome/css/font-awesome.min.css",
                     "seiyria-bootstrap-slider/dist/css/bootstrap-slider.css",
