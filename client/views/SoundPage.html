@@ -9,17 +9,52 @@
     <rzslider rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
 </div>
 <div>
-    <audio id="clearsound" src="static/sound/pop.ogg" preload="auto"></audio>
-    <canvas width='300' height='600'></canvas>
-    <script src='static/js/tetris.js'></script>
-    <script src='static/js/controller.js'></script>
-    <script src='static/js/render.js'></script>
-</div>
-<style>
-    canvas {
-        display: block;
-        margin: auto;
-        border: 1px solid black;
-    }
-</style>
 
+    <style type="text/css">
+
+        body {
+            background-color: black;
+        }
+
+        #canvas_container {
+            margin: 25px auto;
+        }
+
+        #ludumdare29 {
+            width: 320px;
+            height: 512px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin: -256px 0 0 -160px;
+            border: 2px solid white;
+            font-family: 'Press Start 2P';
+        }
+
+        /* Apparently this forces the browser to load the font */
+        /* This works but NOT if set to display: none */
+        #loadfont {
+            font-family: 'Press Start 2P';
+            color: #333;
+        }
+    </style>
+
+
+    <div id="canvas_container">
+        <canvas></canvas>
+    </div>
+
+    <audio id="clearsound" src="sound/pop.ogg" preload="auto"></audio>
+        <canvas width='300' height='600'></canvas>
+        <script src='static/game_js/tetris.js'></script>
+        <script src='static/game_js/controller.js'></script>
+        <script src='static/game_js/render.js'></script>
+
+    <div id="ludumdare29"></div>
+    <div id="loadfont">I'm invisible!</div>
+
+    <script src="static/game_js/atom.js" type='text/javascript'></script>
+    <script src="static/game_js/stake.js" type='text/javascript'></script>
+
+
+</div>
