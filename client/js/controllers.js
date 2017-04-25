@@ -6,7 +6,21 @@ var mainApp = angular.module('mainApp');
 
 mainApp.controller('HomeController', function ($scope, $http, DataService) {
     DataService.checkConnexion();
+});
+
+mainApp.controller('settingsController', function ($scope, DataService, $state) {
+    if (!DataService.isIdentified()) {
+        return $state.go('error');
+    }
     $scope.dump = DataService.getUser();
+});
+
+mainApp.controller('errorController', function () {
+
+});
+
+mainApp.controller('aboutController', function () {
+
 });
 
 mainApp.controller('NavbarController', function ($scope, DataService) {
@@ -44,8 +58,7 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 
 mainApp.controller('assessmentController', function ($state, $scope, DataService, ExtendedFormService) {
     if (!DataService.isIdentified()) {
-        window.alert('Vous devez vous identifier pour accéder à cette partie du site.');
-        return $state.go('home');
+        return $state.go('error');
     }
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
@@ -200,8 +213,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService, $state) {
 
     if (!DataService.isIdentified()) {
-        window.alert('Vous devez vous identifier pour accéder à cette partie du site.');
-        return $state.go('home');
+        return $state.go('error');
     }
 
     // La première ligne va chercher l'ID du patient, donc requiert d'être connecté et d'avoir un fichier à son ID

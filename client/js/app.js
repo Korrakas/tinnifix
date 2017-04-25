@@ -11,10 +11,25 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
+        .state('error', {
+            url: '/error',
+            templateUrl: prefixURL + 'notfound.html',
+            controller: 'errorController'
+        })
         .state('identification', {
             url: '/identification',
             templateUrl: prefixURL + 'identification.html',
             controller: 'identificationController'
+        })
+        .state('settings', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.html',
+            controller: 'settingsController'
+        })
+        .state('about', {
+            url: '/about',
+            templateUrl: prefixURL + 'about.html',
+            controller: 'aboutController'
         })
         .state('assessment', {
             url: '/assessment',
