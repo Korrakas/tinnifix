@@ -52,7 +52,7 @@ def normalize(liste):
 from server.config import settings
 
 def launch_script(id, central_frequency):
-    path = settings.BASE_DIR+'/static/'
+    path = settings.BASE_DIR+'/static/audio/'
     filename_wav = path+'user'+id+'.wav'
     son = band_limited_noise(7/10*central_frequency, 9/10*central_frequency, nframes, framerate)
     son = normalize(son)
