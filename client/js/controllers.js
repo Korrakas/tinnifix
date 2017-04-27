@@ -76,7 +76,7 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
     $scope.showOther = false;
 });
 
-mainApp.controller('StepsAssessmentController', function ($scope, $state, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
