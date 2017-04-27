@@ -49,7 +49,7 @@ def normalize(liste):
     print(m)
     return np.asarray(liste) / m
 
-from server.config import settings
+from config import settings
 
 def launch_script(id, central_frequency):
     path = settings.BASE_DIR+'/static/audio/'

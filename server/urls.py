@@ -22,6 +22,6 @@ from django.contrib import admin
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^data-api/', include(dataAPI.urls)),
-    url(r'^ound-api/', include(soundAPI.urls)),
+    url(r'^sound-api/', include(soundAPI.urls)),
     url(r'^$', deliver.views.index)
 ]
