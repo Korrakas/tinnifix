@@ -7,6 +7,7 @@ from .soundgenscript import launch_script as generate
 
 class SoundGenerationView(APIView):
     def post(self, request):
+        print(request.data)
         id = request.data['id']
         freq = request.data['frequence']
         generate(id=id, central_frequency=freq)

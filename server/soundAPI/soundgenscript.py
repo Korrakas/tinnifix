@@ -53,10 +53,10 @@ from config import settings
 
 def launch_script(id, central_frequency):
     path = settings.BASE_DIR+'/static/audio/'
-    filename_wav = path+'user'+id+'.wav'
+    filename_wav = path+'user'+str(id)+'.wav'
     son = band_limited_noise(7/10*central_frequency, 9/10*central_frequency, nframes, framerate)
     son = normalize(son)
     generer_wav(filename_wav, son)
     song = AudioSegment.from_wav(filename_wav)
-    song.export(path+'user'+id+'.mp3', format='mp3')
+    song.export(path+'user'+str(id)+'.mp3', format='mp3')
 
