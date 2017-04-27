@@ -10,7 +10,7 @@ comptype = "NONE"
 compname = "not compressed"
 framerate = 44100.0  # nombre de samples par seconde
 amp_multiplier = (2 ** (sampwidth * 8)) / 3
-duration = 10
+duration = 60
 nframes = int(duration * framerate)
 
 
