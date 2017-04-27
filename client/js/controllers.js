@@ -201,6 +201,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         if ($state.current.name == 'assessment.Step1')
             $state.transitionTo('assessment.Step2');
         else if ($state.current.name == 'assessment.Step2') {
+            soundData = {id: DataService.user.id, frequence:$scope.freqslider.value};
             $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
                 console.log('gene ok')
             }, function (e) {
