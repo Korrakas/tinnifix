@@ -1,5 +1,5 @@
 import wave
-
+import os
 import numpy as np
 from pydub import AudioSegment
 
@@ -59,4 +59,6 @@ def launch_script(id, central_frequency):
     generer_wav(filename_wav, son)
     song = AudioSegment.from_wav(filename_wav)
     song.export(path+'user'+str(id)+'.mp3', format='mp3')
+
+    os.remove(filename_wav)
 
