@@ -1,7 +1,15 @@
 <div ng-controller="NavbarController" class="collapse navbar-collapse navbar-ex1-collapse" role="navigation">
-        <ul class="nav navbar-nav">
-            <li ng-repeat="item in items ">
-               <a ng-if="condition(item)" ui-sref="{{item.name}}">{{item.display}}</a>
-            </li>
-        </ul>
-    </div>
+    <ul class="nav navbar-nav">
+        <li ng-repeat="item in items ">
+            <a ng-if="condition(item)" ui-sref="{{item.name}}">{{item.display}}</a>
+        </li>
+    </ul>
+    <ul class="nav navbar-nav navbar-right">
+        <li>
+            <a>Notre site :</a>
+        </li>
+        <li>
+            <a href="https://immersivetherapy.net/" target="_blank"><img src="static/css/images/LogoSeul.png" style='height: 25px; width: 25px;' class="img-responsive"></a>
+        </li>
+    </ul>
+</div>
