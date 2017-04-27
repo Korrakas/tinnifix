@@ -14,6 +14,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
 import dataAPI.urls
+import soundAPI.urls
 import deliver.views
 from django.conf.urls import url, include
 from django.contrib import admin
@@ -21,5 +22,6 @@ from django.contrib import admin
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^data-api/', include(dataAPI.urls)),
+    url(r'^ound-api/', include(soundAPI.urls)),
     url(r'^$', deliver.views.index)
 ]

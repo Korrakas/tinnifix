@@ -36,12 +36,11 @@ def fftnoise(f):
     return np.fft.ifft(f).real
 
 
-def band_limited_noise(min_freq, max_freq, samples=1024, samplerate=1):
+def band_limited_noise(min_freq, max_freq, samples, samplerate):
     freqs = np.abs(np.fft.fftfreq(samples, 1 / samplerate))
     f = np.zeros(samples)
     idx = np.where(np.logical_and(freqs >= min_freq, freqs <= max_freq))[0]
     f[idx] = 1
-    print(f)
     return (fftnoise(f))
 
 
@@ -50,13 +49,14 @@ def normalize(liste):
     print(m)
     return np.asarray(liste) / m
 
-from matplotlib import pyplot as plt
+from server.config import settings
 
-def launch_script():
-    filename = '../test.wav'
-    central_frequency = 6000  # en Hz
-    son = band_limited_noise(7 / 10 * central_frequency, 9 / 10 * central_frequency)
-    generer_wav(filename, son)
-    #song = AudioSegment.from_wav(filename)
-    #song.export(filename + '.mp3', format='mp3')
-launch_script()
+def launch_script(id, central_frequency):
+    path = settings.BASE_DIR+'/static/'
+    filename_wav = path+'user'+id+'.wav'
+    son = band_limited_noise(7/10*central_frequency, 9/10*central_frequency, nframes, framerate)
+    son = normalize(son)
+    generer_wav(filename_wav, son)
+    song = AudioSegment.from_wav(filename_wav)
+    song.export(path+'user'+id+'.mp3', format='mp3')
+
