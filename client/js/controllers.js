@@ -4,8 +4,16 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.controller('HomeController', function ($scope, $http, DataService) {
+mainApp.controller('HomeController', function ($scope, $http, DataService, $state) {
     DataService.checkConnexion();
+
+    $scope.goToAssessment = function () {
+        if (DataService.isIdentified()) {
+            $state.go('assessment');
+        }
+        else
+            $state.go('identification');
+    }
 });
 
 mainApp.controller('settingsController', function ($scope, DataService, $state) {
@@ -50,7 +58,7 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 
     $scope.submitForm = function () {
         DataService.connectePatient($scope.patient);
-        $state.go('home');
+        $state.go('assessment');
     }
 
 
@@ -192,8 +200,14 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, Extend
         ExtendedFormService.push_data($scope.assessment_data);
         if ($state.current.name == 'assessment.Step1')
             $state.transitionTo('assessment.Step2');
-        else if ($state.current.name == 'assessment.Step2')
+        else if ($state.current.name == 'assessment.Step2') {
+            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
+                console.log('gene ok')
+            }, function (e) {
+                console.log('gene NKO');
+            });
             $state.transitionTo('assessment.Step3');
+        }
         else if ($state.current.name == 'assessment.Step3')
             $state.transitionTo('assessment.Step4');
     };

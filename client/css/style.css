@@ -5,7 +5,9 @@ html, body {
     background-image: url("images/overlay.png"), -webkit-linear-gradient(135deg, #f5a584, #5f2262 75%);
     background-image: url("images/overlay.png"), -ms-linear-gradient(135deg, #f5a584, #5f2262 75%);
     background-image: url("images/overlay.png"), linear-gradient(135deg, #f5a584, #5f2262 75%);
-    height: 100vh;
+    background-repeat: no-repeat;
+    height: 100%;
+    overflow-x: auto;
 }
 
 table {
@@ -24,7 +26,7 @@ header {
 }
 
 a {
-    color: white;
+    color: grey;
 }
 a:hover, a:focus {
     color : rgba(142, 49, 123, 0.8);
@@ -62,8 +64,9 @@ canvas {
 
 #navbar {
     width: 100%;
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.95);
+    z-index: 1;
 }
 
 .checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .checkbox input[type="radio"].custom-radio:indeterminate + .icons:before, .radio input[type="radio"].custom-radio:indeterminate + .icons:before {
