@@ -121,11 +121,10 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     };
 
     $scope.bandeslider = {
-        value: 10,
+        value: 1,
         options: {
             floor: 1,
             ceil: 2000,
-            logScale: true,
             showSelectionBar: true,
             translate : function (value) {
               if (value == 1)
