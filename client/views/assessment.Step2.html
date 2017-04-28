@@ -1,9 +1,9 @@
 <div>
     <div id="acType"> <!-- Choix du type de l'acouphène @data.type -->
         <label>Comment décririez-vous au mieux votre acouphène ?</label>
-        <fui-radio ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false; showBand=false; toggleSource(0)"> J'entend un sifflement. </fui-radio>
-        <fui-radio ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false; showBand=true; toggleSource(1)"> J'entend un bruit comme un chuintement. </fui-radio>
-        <fui-radio ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true"> Autre </fui-radio>
+        <fui-radio ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false; showBand=false; toggleSource(0); playPause()"> J'entend un sifflement. </fui-radio>
+        <fui-radio ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false; showBand=true; toggleSource(1); playPause()"> J'entend un bruit comme un chuintement. </fui-radio>
+        <fui-radio ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true; playPause()"> Autre </fui-radio>
         <div class="form-group" ng-show="showOther" ng-model="showOther">
             <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
         </div>
