@@ -100,7 +100,7 @@ Game = (function(_super) {
     this.noshow = true;
     atom.context.fillStyle = "#fff";
     atom.context.strokeStyle = '#000';
-    _ref = ["Game Over", this.tx / 2, this.ty / 2.4], mess = _ref[0], x = _ref[1], y = _ref[2];
+    _ref = ["Perdu !", this.tx / 2, this.ty / 2.4], mess = _ref[0], x = _ref[1], y = _ref[2];
     atom.context.font = "bold 30px monospace";
     atom.context.textAlign = "center";
     atom.context.fillText(mess, x, y);
@@ -136,7 +136,7 @@ Game = (function(_super) {
     atom.context.font = "30px monospace";
     atom.context.fillText("Instructions:", 2 * this.pixelsize, this.ty / 3);
     atom.context.font = "18px monospace";
-    atom.context.fillText("Servez-vous des touches fléchées pour changer de direction.", 2 * this.pixelsize, this.ty / 2.3);
+    atom.context.fillText("Servez-vous des touches fléchées pour\n changer de direction.", 2 * this.pixelsize, this.ty / 2.3);
     atom.context.fillText("Espace pour mettre en pause.", 2 * this.pixelsize, this.ty / 2.1);
     return atom.context.fillText("Pour commencer: Cliquez ici et appuyez sur Espace !!", 2 * this.pixelsize, this.ty / 1.7);
   };
