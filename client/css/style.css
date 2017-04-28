@@ -53,7 +53,8 @@ canvas {
 }
 
 .well {
-    margin-bottom: 0;
+    margin-top: 6%;
+    margin-bottom: 6%;
     padding-bottom: 0;
     padding-top: 0;
     border-style: none;
@@ -99,7 +100,7 @@ canvas {
 }
 
 .jumbotron {
-    margin-top: 5%;
+    margin-top: 6%;
     background: rgba(255, 255, 255, 0.7);
     box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.7);
 }

@@ -1,10 +1,13 @@
 
-<div class="col-sm-4 col-sm-offset-4 well">
+<div class="col-sm-8 col-sm-offset-2 well">
     <form name="userForm" ng-submit="submitForm()">
         <div>
-            <label for="email">Entrez votre adresse mail :</label>
+            <label for="email"><i> Tinnifix est en version beta! <br>
+                Pour recueillir votre avis, et voir comment nous pouvons améliorer votre expérience, nous vous invitons à laisser votre adresse mail : </i>
+            </label>
+
             <input id="email" type="email" name="email" class="form-control" ng-model="patient.email">
         </div>
-        <button type="submit" class="btn btn-inverse btn-md btn-embossed center-block">Accéder au masquage</button>
+        <button type="submit" class="btn btn-inverse btn-md btn-embossed center-block">Accéder au diagnostic</button>
     </form>
 </div>

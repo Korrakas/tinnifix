@@ -35,10 +35,10 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
     $scope.items = [
         {'name': 'home', "needAuthentication": false, 'display' : 'Accueil'},
         {'name': 'SoundPage.DefaultState', "needAuthentication": true, 'display' : 'Ecoute'},
-        {'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
+        //{'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
         {'name': 'identification', "needAuthentication": false, 'display' : 'Se connecter'},
-        {'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
-        {'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'}
+        //{'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
+        //{'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'}
     ];
 
     $scope.condition = function(item) {
@@ -74,6 +74,7 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
     };
     $state.go('assessment.Step1');
     $scope.showOther = false;
+    $scope.showBand = false;
 });
 
 mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
@@ -104,10 +105,10 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
 
 
     $scope.freqslider = {
-        value: 200,
+        value: 1000,
         options: {
-            floor: 200,
-            ceil: 20000,
+            floor: 1000,
+            ceil: 18000,
             logScale: true,
             showSelectionBar: true,
             onChange: function () {
@@ -124,6 +125,14 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
             ceil: 2000,
             logScale: true,
             showSelectionBar: true,
+            translate : function (value) {
+              if (value == 1)
+                  return 'Très bruité';
+              else if (value == 2000)
+                  return 'Peu bruité';
+              else
+                  return ' ';
+            },
             onChange: function () {
                 SoundGeneratorService.setQBand($scope.bandeslider.value);
                 SoundGeneratorService.setGain($scope.volslider.value / 20);
@@ -229,9 +238,9 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
 
 mainApp.controller('SoundController', function ($rootScope, $scope, DataService, $state) {
 
-    /*if (!DataService.isIdentified()) {
+    if (!DataService.isIdentified()) {
         return $state.go('error');
-    }*/
+    }
 
     // La première ligne va chercher l'ID du patient, donc requiert d'être connecté et d'avoir un fichier à son ID
     // La deuxième va chercher le fichier par défaut
