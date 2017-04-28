@@ -46,7 +46,6 @@ def band_limited_noise(min_freq, max_freq, samples, samplerate):
 
 def normalize(liste):
     m = max(abs(min(liste)), abs(max(liste)))
-    print(m)
     return np.asarray(liste) / m
 
 from config import settings
