@@ -136,9 +136,9 @@ Game = (function(_super) {
     atom.context.font = "30px monospace";
     atom.context.fillText("Instructions:", 2 * this.pixelsize, this.ty / 3);
     atom.context.font = "18px monospace";
-    atom.context.fillText("Use arrow keys to change direction.", 2 * this.pixelsize, this.ty / 2.3);
-    atom.context.fillText("Press space to start/pause.", 2 * this.pixelsize, this.ty / 2.1);
-    return atom.context.fillText("Pro-tip: Press space now!", 2 * this.pixelsize, this.ty / 1.7);
+    atom.context.fillText("Servez-vous des touches fléchées pour changer de direction.", 2 * this.pixelsize, this.ty / 2.3);
+    atom.context.fillText("Espace pour mettre en pause.", 2 * this.pixelsize, this.ty / 2.1);
+    return atom.context.fillText("Pour commencer: Cliquez ici et appuyez sur Espace !!", 2 * this.pixelsize, this.ty / 1.7);
   };
 
   Game.prototype.update = function(dt) {
