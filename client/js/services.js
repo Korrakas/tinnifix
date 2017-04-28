@@ -10,7 +10,7 @@ mainApp.factory('DataService', function ($http) {
 
     firstConnexion = function () {
         user.connexion = {};
-        var json_ip = 'http://ipv4.myexternalip.com/json';
+        var json_ip = 'https://ipv4.myexternalip.com/json';
         $http.get(json_ip).then(function (result) {
             user.connexion.ip = result.data.ip;
             postAPIConnexion();
