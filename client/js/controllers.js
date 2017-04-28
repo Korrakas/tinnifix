@@ -82,6 +82,8 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     $scope.initValues = function () {
         $scope.assessment_data = {};
         $scope.assessment_data.frequence = 200;
+        $scope.assessment_data.evalVol = 5;
+        $scope.assessment_data.evalImpact = 5;
         $scope.assessment_data.volume = 20;
         $scope.assessment_data.cons = 0;
         $scope.assessment_data.gene = 0;
