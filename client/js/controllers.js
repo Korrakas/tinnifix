@@ -49,6 +49,10 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
     }
 });
 
+mainApp.controller('registeringController', function ($scope) {
+
+});
+
 mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
 
     if (DataService.isIdentified()) {
@@ -60,8 +64,6 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
         DataService.connectePatient($scope.patient);
         $state.go('assessment');
     }
-
-
 });
 
 mainApp.controller('assessmentController', function ($state, $scope, DataService, ExtendedFormService) {
