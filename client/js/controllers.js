@@ -248,7 +248,7 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
 
     $scope.audioFile = 'static/audio/user' + DataService.getUser().patient.id.toString() + '.mp3';
     //$scope.audioFile = 'static/audio/User' + '1' + '.mp3';
-ser
+
     $scope.slider = {
         value: 50,
         options: {
