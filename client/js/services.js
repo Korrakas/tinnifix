@@ -116,6 +116,7 @@ mainApp.factory('DataService', function ($http) {
 });
 
 mainApp.factory('ExtendedFormService', function () {
+    "use strict";
     var Service = {};
     var local_data = {};
 
