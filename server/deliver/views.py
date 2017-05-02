@@ -36,13 +36,13 @@ def index(request):
                  "js/controllers.js",
                  "js/services.js",
                  "js/Chart.js",
-                 "js/jquery.countdown.js",
-                 "js/lodash.min.js"
+                 "js/jquery.supercal.js"
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",
                   "css/navbar.css",
                   "css/uikit.css",
-                  "css/countdown.css"
+                  "css/graph.css",
+                  "css/softuikit.css"
                   ]
     return render(request, 'deliver/index.html', locals())

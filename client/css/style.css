@@ -59,15 +59,13 @@ canvas {
     padding-bottom: 0;
     padding-top: 0;
     border-style: none;
-    border-radius: 1px;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.8);
 }
 
 #navbar {
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.8);
     z-index: 1;
 }
 
@@ -102,8 +100,8 @@ canvas {
 
 .jumbotron {
     margin-top: 6%;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 20px 12px rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.8);
 }
 
 .rzslider .rz-bar {
