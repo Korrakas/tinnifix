@@ -16,6 +16,10 @@ mainApp.controller('HomeController', function ($scope, $http, DataService, $stat
     }
 });
 
+mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
+    $scope.user_email = DataService.getUser().patient.email;
+});
+
 mainApp.controller('settingsController', function ($scope, DataService, $state) {
     if (!DataService.isIdentified()) {
         return $state.go('error');
@@ -34,22 +38,24 @@ mainApp.controller('aboutController', function () {
 mainApp.controller('NavbarController', function ($scope, DataService) {
     $scope.items = [
         {'name': 'home', "needAuthentication": false, 'display' : 'Accueil'},
+        {'name': 'dashboard', "needAuthentication": true, 'display' : 'Dashboard'},
         {'name': 'SoundPage.DefaultState', "needAuthentication": true, 'display' : 'Ecoute'},
         //{'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
         {'name': 'identification', "needAuthentication": false, 'display' : 'Se connecter'},
         //{'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
-        //{'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'}
+        //{'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'},
+        {'name': 'register', "needAuthentication": false, 'display' : "S'enregistrer"}
     ];
 
     $scope.condition = function(item) {
-        if (item.name == 'identification' && DataService.isIdentified())
+        if ((item.name == 'identification' && DataService.isIdentified()) || (item.name == 'register' && DataService.isIdentified()))
             return false;
         else
             return item.needAuthentication == false || (item.needAuthentication == true && DataService.isIdentified());
     }
 });
 
-mainApp.controller('registeringController', function ($scope) {
+mainApp.controller('registerController', function ($scope) {
 
 });
 

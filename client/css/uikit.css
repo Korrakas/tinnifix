@@ -4,9 +4,7 @@ Author URL: http://w3layouts.com
 License: Creative Commons Attribution 3.0 Unported
 License URL: http://creativecommons.org/licenses/by/3.0/
 */
-/* reset */
-/*html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,dl,dt,dd,ol,nav ul,nav li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline;}
-article, aside, details, figcaption, figure,footer, header, hgroup, menu, nav, section {display: block;}
+
 ol,ul{list-style:none;margin:0;padding:0;}
 blockquote,q{quotes:none;}
 blockquote:before,blockquote:after,q:before,q:after{content:'';content:none;}
@@ -26,14 +24,10 @@ a{text-decoration:none;}
 nav.vertical ul li{	display:block;}
 nav.horizontal ul li{	display: inline-block;}
 img{max-width:100%;}
-/*end reset*/
-body {
-	background:url('../images/bg.jpg');
-	background-size:100% 100%;
-}
+
 .wrap{
 	margin:0 auto;
-	width:70%;
+	width:100%;
 }
 /* start grids_of_3 */
 .grids_of_3{
@@ -169,6 +163,10 @@ body {
 	background: #B09471;
 	border-bottom: 1px solid #B09471;
 }
+.btn_style.bg5{
+	background: #5F2262;
+	border-bottom: 1px solid #371439;
+}
 .btn_style{
 	border-radius: 10px 10px 0 0;
 	-webkit-border-radius: 10px 10px 0 0;
@@ -196,19 +194,17 @@ body {
 	display: block;
 	color: #ffffff;
 	font-size: 1em;
-	text-transform: capitalize;
 	font-weight: 400;
 	margin-bottom: 10px;
 }
 .login_form span.top{
 	margin-top: 20px;
 }
-.login_form form input[type="text"]{
+.login_form form input[type="email"]{
 	font-weight: 400;
-	font-family: 'Open Sans', sans-serif;
 	padding: 20px 15px;
 	display: block;
-	width: 88%;
+	width: 100%;
 	background: rgba(255, 255, 255, 0.42);
 	outline: none;
 	color: #ffffff;
@@ -222,10 +218,9 @@ body {
 }
 .login_form form input[type="password"]{
 	font-weight: 400;
-	font-family: 'Open Sans', sans-serif;
 	padding: 20px 15px;
 	display: block;
-	width: 88%;
+	width: 100%;
 	background: rgba(255, 255, 255, 0.15);
 	outline: none;
 	color: #ffffff;
@@ -254,7 +249,6 @@ body {
 	display:inline-block;
 	color: #ffffff;
 	font-size: 1em;
-	text-transform: capitalize;
 	font-weight: 400;
 }
 .border{
@@ -318,7 +312,7 @@ body {
 }
 .grid_list{
 	position: absolute;
-	top: -130px;
+	top: -140px;
 	left: 30px;
 	display: inline-flex;
 }
@@ -343,19 +337,19 @@ body {
 	margin-left: 20px;	
 }
 .list_text h4 a{
+	margin-top: -20px;
 	display:block;
 	font-size: 1.2em;
 	color: #ffffff;
 	text-transform: capitalize;
 	font-weight: 600;
-	margin-top: 10px;
 	-webkit-transition: all 0.3s ease-in-out;
 	-moz-transition: all 0.3s ease-in-out;
 	-o-transition: all 0.3s ease-in-out;
 	transition: all 0.3s ease-in-out;
 }
 .list_text h4 a:hover{
-	color: #D4BCD4;
+	color: #E2B4E4;
 }
 .list_text span.new{
 	background: url('../images/loc.png')  no-repeat 0px 5px;
@@ -413,9 +407,9 @@ body {
 	display: block;
 	background: rgba(255, 255, 255, 0.42);
 	color: #ffffff;
-	padding: 20px;
+	padding: 10px;
 	text-transform: uppercase;
-	font-size: 1.5em;
+	font-size: 1em;
 	font-weight: 600;
 	border-radius: 10px;
 	-webkit-border-radius: 10px;
@@ -497,7 +491,6 @@ body {
 	margin: 30px auto;
 }
 .buttons button{
-	font-family: 'Open Sans', sans-serif;
 	cursor:pointer;
 	width:100%;
 	border:none;
@@ -545,6 +538,12 @@ button.bg4{
 }
 button.bg4:hover{
 	background: #54A26E;
+}
+button.bg5{
+	background: #5F2262;
+}
+button.bg5:hover{
+	background: #802E84;
 }
 /* start chart */
 .chart{

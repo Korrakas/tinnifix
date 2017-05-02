@@ -1,4 +1,5 @@
 <div class="jumbotron">
+    {{$scope.dump}}
     <img src="static/css/images/LogoSeul.png" style='display : block; margin : auto; height: 250px; width: 250px;' class="img-responsive">
   <h1 style="text-align: center">Tinnifix <sup><em>beta</em></sup></h1><br>
     <h5 style="text-align: center">Découvrez Tinnifix : <br>Votre plate-forme de traitement des acouphènes par thérapie sonore.</h5><br>
@@ -13,7 +14,9 @@
     </ul>
     </p>
     <div style="text-align: center">
-        <a class="btn btn-inverse btn-md btn-embossed" style="margin-bottom: 1%;" ng-click="goToAssessment()" role="button">Diagnostic</a></br>
-        <a class="btn btn-inverse btn-md btn-embossed" style="margin-top: 1%;" ui-sref="about" role="button">En savoir plus</a>
+            <div class="buttons">
+				<button class="bg5" ng-click="goToAssessment()">Faire un diagnostic</button>
+                <button class="bg5" ui-sref="about">En savoir plus</button>
+			</div>
     </div>
 </div>

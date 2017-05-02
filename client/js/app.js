@@ -11,6 +11,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
+        .state('dashboard', {
+            url: '/dashboard',
+            templateUrl: prefixURL + 'dashboard.html',
+            controller: 'boardController'
+        })
         .state('error', {
             url: '/error',
             templateUrl: prefixURL + 'notfound.html',
@@ -20,6 +25,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/identification',
             templateUrl: prefixURL + 'identification.html',
             controller: 'identificationController'
+        })
+        .state('register', {
+            url: '/register',
+            templateUrl: prefixURL + 'registering.html',
+            controller: 'registerController'
         })
         .state('settings', {
             url: '/settings',

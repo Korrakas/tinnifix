@@ -1,12 +1,28 @@
-<div class="col-sm-8 col-sm-offset-2 well">
-    <form name="userForm" ng-submit="submitForm()">
-        <label> L'inscription est rapide et ne nécéssite aucune confirmation ! </label>
-        <div>
-            <label for="email"> Votre adresse mail : </label>
-            <input id="email" type="email" name="email" class="form-control" ng-model="">
-            <label for="pwd"> Votre mot de passe : </label>
-            <input id="pwd" type="password" class="form-control" ng-model="">
-        </div>
-        <button type="submit" class="btn btn-inverse btn-md btn-embossed center-block">Accéder au diagnostic</button>
-    </form>
+<div class="col-sm-8 col-sm-offset-2">
+	<div class="btn_style bg5">
+		<h4>S'inscrire</h4>
+        <h4 style="text-transform: none">L'inscription est rapide et ne nécéssite aucune confirmation !</h4>
+	</div>
+	<div class="login_form" ng-submit="submitForm()">
+		<form>
+			<span>Adresse email</span>
+			<input id="register_email" type="email" name="email" class="form-control" ng-model="">
+			<span class="top">Mot de passe</span>
+			<input id="register_pwd" type="password" class="form-control" ng-model="">
+            <div class="buttons">
+                <button type="submit" class="bg5">S'enregistrer</button>
+            </div>
+		</form>
+		<ul class="login_b">
+			<li><i class="border"></i><p>Ou avec vos réseaux</p><i class="border"></i></li>
+		</ul>
+	</div>
+	<div class="soc_icons">
+		<ul>
+			<li><a class="icon_1" href="#"></a></li>
+			<li><a class="icon_2" href="#"></a></li>
+			<li><a class="icon_3" href="#"></a></li>
+			<li><a class="icon_4" href="#"></a></li>
+		</ul>
+	</div>
 </div>
