@@ -37,7 +37,6 @@ def index(request):
                  "js/services/DataService.js",
                  "js/services/ExtendedFormService.js",
                  "js/services/SoundGeneratorService.js",
-                 "js/services.js",
                  "js/Chart.js",
                  "js/jquery.supercal.js"
                  ]

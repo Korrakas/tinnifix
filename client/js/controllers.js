@@ -270,3 +270,7 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
     document.getElementById('player').volume = 0.5;
 
 });
+
+mainApp.controller('AuthTestController', function ($scope) {
+
+});

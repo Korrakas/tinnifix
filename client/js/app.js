@@ -82,6 +82,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('SoundPage.Tetris', {
             templateUrl: prefixURL + 'games/Tetris.html',
             controller: 'SoundController'
+        })
+        .state('AuthTest', {
+            url:'/auth-test',
+            templateUrl:prefixURL + 'auth_test.html',
+            controller: 'AuthTestController'
         });
 });
 
