@@ -17,7 +17,7 @@ mainApp.controller('HomeController', function ($scope, $http, DataService, $stat
 });
 
 mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
-    $scope.user_email = DataService.getUser().patient.email;
+    //$scope.user_email = DataService.getUser().patient.email;
 });
 
 mainApp.controller('settingsController', function ($scope, DataService, $state) {
