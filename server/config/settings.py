@@ -141,5 +141,5 @@ REST_FRAMEWORK = {
 
 
 #SSL
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+##if not DEBUG:
+##    SECURE_SSL_REDIRECT = True

@@ -34,10 +34,12 @@ def index(request):
                     ]
     custom_js = ["js/app.js",
                  "js/controllers.js",
-                 "js/services.js"
+                 "js/services.js",
+                 "js/Chart.js"
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",
-                  "css/navbar.css"
+                  "css/navbar.css",
+                  "css/uikit.css"
                   ]
     return render(request, 'deliver/index.html', locals())
