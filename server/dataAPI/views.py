@@ -7,6 +7,8 @@ from . import authentication
 from . import serializers
 
 class ConnexionView(APIView):
+    authentication_classes = (authentication.QuietBasicAuthentication,)
+
     def post(self, request):
         connexion_data = request.data['connexion']
         connexion = Connexion.objects.create(ip=connexion_data['ip'])
@@ -18,7 +20,9 @@ class AuthView(APIView):
     serializer_class = serializers.UserSerializer
 
     def post(self, request, *args, **kwargs):
-        return Response(self.serializer_class(request.user).data)
+        #print(request.data)
+        return Response()
+        #return Response(self.serializer_class(request.user).data)
 
 class PatientView(APIView):
     def post(self, request):
