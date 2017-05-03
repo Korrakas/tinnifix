@@ -1,5 +1,6 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from django.contrib.auth import login, logout
 
 from .models import Patient, Event, Connexion, TinnitusAssessment
 from .serializers import ConnexionSerializer, PatientSerializer, TinnitusAssessmentSerializer, EventSerializer
@@ -15,14 +16,17 @@ class ConnexionView(APIView):
         connexion_serialized = ConnexionSerializer(connexion).data
         return Response(connexion_serialized)
 
+
 class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)
-    serializer_class = serializers.UserSerializer
 
     def post(self, request, *args, **kwargs):
-        #print(request.data)
-        return Response()
-        #return Response(self.serializer_class(request.user).data)
+        login(request, request.user)
+        return Response(serializers.UserSerializer(request.user).data)
+
+    def delete(self, request, *args, **kwargs):
+        logout(request)
+        return Response({})
 
 class PatientView(APIView):
     def post(self, request):

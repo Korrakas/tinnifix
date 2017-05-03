@@ -37,6 +37,7 @@ def index(request):
                  "js/services/DataService.js",
                  "js/services/ExtendedFormService.js",
                  "js/services/SoundGeneratorService.js",
+                 "js/services/AuthService.js",
                  "js/Chart.js",
                  "bootflat/js/icheck.min.js",
                  "bootflat/js/jquery.fs.selecter.min.js",

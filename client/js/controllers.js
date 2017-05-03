@@ -303,6 +303,12 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
 
 });
 
-mainApp.controller('AuthTestController', function ($scope) {
+mainApp.controller('AuthTestController', function ($scope, AuthService) {
+    $scope.getCred = function () {
+        return {username:$scope.patient.email, password: $scope.patient.pwd};
+    };
 
+    $scope.submitForm =function () {
+        AuthService.auth($scope.getCred());
+    };
 });
