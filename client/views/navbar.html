@@ -1,3 +1,4 @@
+<!-- Top Navbar
 <div ng-controller="NavbarController" class="collapse navbar-collapse navbar-ex1-collapse" role="navigation">
     <ul class="nav navbar-nav">
         <li ng-repeat="item in items ">
@@ -12,4 +13,26 @@
             <a href="https://immersivetherapy.net/" target="_blank"><img src="static/css/images/LogoTitleHorizontal.png" style='height: 30px;' class="img-responsive"></a>
         </li>
     </ul>
+</div>
+-->
+
+<div ng-controller="NavbarController" class="btn-group-vertical">
+    <button type="button" class="btn btn" ui-sref="home" data-placement="right" title="Accueil" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-home"></i>
+    </button>
+    <button ng-if="isConnected()" type="button" class="btn btn" ui-sref="dashboard" data-placement="right" title="Dashboard" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-th"></i>
+    </button>
+    <button ng-if="isConnected()" type="button" class="btn btn" ui-sref="SoundPage.DefaultState" data-placement="right" title="Ecoute" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-bell"></i>
+    </button>
+    <button ng-if="!isConnected()" type="button" class="btn btn" ui-sref="identification" data-placement="right" title="Se connecter" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-log-in"></i>
+    </button>
+    <button ng-if="!isConnected()" type="button" class="btn btn" ui-sref="register" data-placement="right" title="S'enregistrer" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-edit"></i>
+    </button>
+    <a type="button" class="btn btn" href="https://immersivetherapy.net/contact.html" target="_blank" data-placement="right" title="Contact" onmouseenter="$(this).tooltip('show')">
+        <i class="glyphicon glyphicon-comment"></i>
+    </a>
 </div>

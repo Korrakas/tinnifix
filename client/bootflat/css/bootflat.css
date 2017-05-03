@@ -28,13 +28,13 @@
   color: white;
 }
 .btn, .btn.disabled, .btn[disabled] {
-  background-color: #aab2bd;
-  border-color: #aab2bd;
+  background-color: rgba(142, 49, 123, 0.8);
+  border-color: rgba(142, 49, 123, 0.8);
 }
 .btn:hover, .btn:focus, .btn:active, .btn.active {
   color: white;
-  background-color: #ccd1d9;
-  border-color: #ccd1d9;
+  background-color: #B94ABF;
+  border-color: #B94ABF;
   outline: none !important;
 }
 .btn:active, .btn.active {
@@ -193,7 +193,7 @@
 /**
  * labels and badges
  * --------------------------------------------------
- */
+*/
 .label,
 .badge {
   background-color: #aab2bd;
@@ -443,18 +443,22 @@
  * pager
  * --------------------------------------------------
  */
+.pager {
+    margin-top: 1%;
+}
 .pager li > a, .pager li > span {
-  color: white;
-  background-color: #8cc152;
-  border-color: #8cc152;
+  color: #2c3e50;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 .pager li > a:hover, .pager li > a:focus {
-  background-color: #A0D468;
-  border-color: #A0D468;
+  color: #2c3e50;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 .pager .disabled > a, .pager .disabled > a:hover, .pager .disabled > a:focus, .pager .disabled > span {
-  color: #e6e9ed;
-  background-color: white;
+  color: #2c3e50;
+  background-color: dimgrey;
   border-color: #e6e9ed;
 }
 
@@ -483,7 +487,7 @@
 }
 
 .input-group-btn .btn + .btn {
-  border-color: #96a0ad;
+  border-color: rgba(142, 49, 123, 0.8);
   border-style: solid;
   border-width: 1px;
 }

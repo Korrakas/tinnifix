@@ -9,15 +9,15 @@
         </form>
     </div>
 <div style="text-align: center;">
-    <ul class="pager col-sm-12" style="background-color: transparent; padding: 0;">
-        <li class="previous"">
-            <a ng-click="prevPage()"> < Précédente </a>
+    <div class="progress col-xs-12" style="display: inline-flex; width: 80%; background-color: transparent; margin-left: 10%; margin-top: 2%; margin-bottom: 1%;">
+        <div class="progress-bar progress-bar-success" style="border-radius: 10px;" role="progressbar" aria-valuemin="1" aria-valuemax="4" ng-style="{width : ( (currentAssessmentPage * 25) + '%' ) }"> {{currentAssessmentPage}} / 4</div>
+    </div>
+    <ul class="pager col-xs-12" style="background-color: transparent; padding: 0;">
+        <li ng-class="classPrev">
+            <a ng-click="prevPage()"> <span class="glyphicon glyphicon-backward"></span> Précédente </a>
         </li>
-        <div class="progress" style="display: inline-flex; width: 60%; background-color: #8c8c8c;">
-            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuemin="1" aria-valuemax="4" ng-style="{width : ( (currentAssessmentPage * 25) + '%' ) }"> {{currentAssessmentPage}} / 4</div>
-        </div>
         <li class="next">
-            <a ng-click="nextPage()">   Suivante > </a>
+            <a ng-click="nextPage()">   {{nextbutton}} <span class="glyphicon glyphicon-forward"></span> </a>
         </li>
     </ul>
 </div>

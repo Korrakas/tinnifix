@@ -8,6 +8,8 @@ html, body {
     background-repeat: no-repeat;
     height: 100%;
     overflow-x: auto;
+    color: #2c3e50;
+    font-size: initial;
 }
 
 table {
@@ -49,7 +51,7 @@ canvas {
 
 .container {
     height: 100%;
-    padding-top: 5%;
+    padding: 2%;
 }
 
 .well {
@@ -61,8 +63,8 @@ canvas {
 }
 
 #navbar {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.8);
+    /*width: 100%;
+    background: rgba(255, 255, 255, 0.8);*/
     z-index: 1;
 }
 
@@ -92,11 +94,11 @@ canvas {
     color: white;
 }
 .glyphicon:hover {
-    color: rgba(142, 49, 123, 0.8);
+    color: white;
 }
 
 .jumbotron {
-    margin-top: 6%;
+    /*margin-top: 6%;*/
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.8);
 }
