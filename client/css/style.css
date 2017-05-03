@@ -66,6 +66,36 @@ canvas {
     /*width: 100%;
     background: rgba(255, 255, 255, 0.8);*/
     z-index: 1;
+    margin-left: 4px;
+}
+
+.btn-navbar {
+    border-radius: 10px;
+    border: transparent;
+    background-color: transparent;
+    padding: 15%;
+}
+.btn-navbar:hover {
+   background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-dashboard {
+    border-radius: 10px;
+    width: 90%;
+    padding: 5%;
+}
+.btn-dashboard.btn-listen {
+    background-color: #fd9883;
+}
+.btn-dashboard.btn-listen:hover {
+    background-color: #FD795E
+}
+.btn-dashboard.btn-lol {
+    float: right;
+    background-color: transparent;
+}
+.btn-dashboard.btn-lol:hover {
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .checkbox input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .radio input[type="checkbox"].custom-checkbox:indeterminate + .icons:before, .checkbox input[type="radio"].custom-radio:indeterminate + .icons:before, .radio input[type="radio"].custom-radio:indeterminate + .icons:before {
