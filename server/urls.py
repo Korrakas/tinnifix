@@ -14,14 +14,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
 import dataAPI.urls
-import soundAPI.urls
 import deliver.views
+import soundAPI.urls
 from django.conf.urls import url, include
 from django.contrib import admin
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
+    url(r'^auth/$', dataAPI.views.AuthView.as_view(), name='authenticate'),
     url(r'^data-api/', include(dataAPI.urls)),
     url(r'^sound-api/', include(soundAPI.urls)),
     url(r'^$', deliver.views.index)
+
 ]

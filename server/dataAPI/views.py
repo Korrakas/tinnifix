@@ -3,7 +3,8 @@ from rest_framework.views import APIView
 
 from .models import Patient, Event, Connexion, TinnitusAssessment
 from .serializers import ConnexionSerializer, PatientSerializer, TinnitusAssessmentSerializer, EventSerializer
-
+from . import authentication
+from . import serializers
 
 class ConnexionView(APIView):
     def post(self, request):
@@ -12,6 +13,12 @@ class ConnexionView(APIView):
         connexion_serialized = ConnexionSerializer(connexion).data
         return Response(connexion_serialized)
 
+class AuthView(APIView):
+    authentication_classes = (authentication.QuietBasicAuthentication,)
+    serializer_class = serializers.UserSerializer
+
+    def post(self, request, *args, **kwargs):
+        return Response(self.serializer_class(request.user).data)
 
 class PatientView(APIView):
     def post(self, request):
