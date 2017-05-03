@@ -21,7 +21,10 @@ def index(request):
                    "angular-bootstrap-switch/dist/angular-bootstrap-switch.js",
                    "angular-bootstrap-switch/src/directives/bsSwitch.js",
                    "angular-bootstrap-switch/common/module.js",
-                   "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js"
+                   "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js",
+                   "Bootflat/bootflat/js/icheck.min.js",
+                   "Bootflat/bootflat/js/jquery.fs.selecter.min.js",
+                   "Bootflat/bootflat/js/jquery.fs.stepper.min.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",
@@ -30,19 +33,18 @@ def index(request):
                     "seiyria-bootstrap-slider/dist/css/bootstrap-slider.css",
                     "flat-ui/dist/css/flat-ui.css",
                     "angularjs-slider/dist/rzslider.css",
-                    "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.css"
+                    "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.css",
+                    "Bootflat/bootflat/css/bootflat.css"
                     ]
     custom_js = ["js/app.js",
                  "js/controllers.js",
                  "js/services.js",
-                 "js/Chart.js",
-                 "js/jquery.supercal.js"
+                 "js/Chart.js"
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",
                   "css/navbar.css",
                   "css/uikit.css",
-                  "css/graph.css",
-                  "css/softuikit.css"
+                  "css/graph.css"
                   ]
     return render(request, 'deliver/index.html', locals())

@@ -50,16 +50,12 @@ canvas {
 .container {
     height: 100%;
     padding-top: 5%;
-
 }
 
 .well {
-    margin-top: 6%;
-    margin-bottom: 6%;
-    padding-bottom: 0;
-    padding-top: 0;
     border-style: none;
-    border-radius: 10px;
+    border-radius: 0 0 10px 10px;
+    margin: 0;
     background: rgba(255, 255, 255, 0.8);
 }
 
@@ -152,10 +148,10 @@ canvas {
 }
 
 .btn-success.active {
-    background-color: #27AE60;
+    background-color: #A0D468;
 }
 .btn-danger {
-    background-color: #C0392B;
+    background-color: #8CC152;
 }
 
 .btn-primary:active,

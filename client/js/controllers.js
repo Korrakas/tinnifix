@@ -9,7 +9,7 @@ mainApp.controller('HomeController', function ($scope, $http, DataService, $stat
 
     $scope.goToAssessment = function () {
         if (DataService.isIdentified()) {
-            $state.go('assessment');
+            $state.go('assessment.Step1');
         }
         else
             $state.go('identification');
@@ -68,11 +68,11 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 
     $scope.submitForm = function () {
         DataService.connectePatient($scope.patient);
-        $state.go('assessment');
+        $state.go('assessment.Step1');
     }
 });
 
-mainApp.controller('assessmentController', function ($state, $scope, DataService, ExtendedFormService) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
     if (!DataService.isIdentified()) {
         return $state.go('error');
     }
@@ -80,12 +80,8 @@ mainApp.controller('assessmentController', function ($state, $scope, DataService
         assessment_data = ExtendedFormService.get_data();
         DataService.enregistreAssessment(assessment_data);
     };
-    $state.go('assessment.Step1');
     $scope.showOther = false;
     $scope.showBand = false;
-});
-
-mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
@@ -95,7 +91,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         $scope.assessment_data.volume = 20;
         $scope.assessment_data.cons = 0;
         $scope.assessment_data.gene = 0;
-
+        $scope.currentAssessmentPage = 1;
     };
 
     $scope.initValues();
@@ -216,8 +212,10 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
 
     $scope.nextPage = function () {
         ExtendedFormService.push_data($scope.assessment_data);
-        if ($state.current.name == 'assessment.Step1')
+        if ($state.current.name == 'assessment.Step1') {
+            $scope.currentAssessmentPage = 2;
             $state.transitionTo('assessment.Step2');
+        }
         else if ($state.current.name == 'assessment.Step2') {
             local_user = DataService.getUser();
             soundData = {id: DataService.getUser().patient.id, frequence:$scope.freqslider.value};
@@ -226,10 +224,28 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
             }, function (e) {
                 console.log('gene NKO');
             });
+            $scope.currentAssessmentPage = 3;
             $state.transitionTo('assessment.Step3');
         }
-        else if ($state.current.name == 'assessment.Step3')
+        else if ($state.current.name == 'assessment.Step3') {
+            $scope.currentAssessmentPage = 4;
             $state.transitionTo('assessment.Step4');
+        }
+    };
+
+    $scope.prevPage = function () {
+        if ($state.current.name == 'assessment.Step2') {
+            $scope.currentAssessmentPage = 1;
+            $state.transitionTo('assessment.Step1');
+        }
+        else if ($state.current.name == 'assessment.Step3') {
+            $scope.currentAssessmentPage = 2;
+            $state.transitionTo('assessment.Step2');
+        }
+        else if ($state.current.name == 'assessment.Step4') {
+            $scope.currentAssessmentPage = 3;
+            $state.transitionTo('assessment.Step3');
+        }
     };
 
     $scope.validation = function () {
