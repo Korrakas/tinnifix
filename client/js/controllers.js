@@ -37,17 +37,17 @@ mainApp.controller('aboutController', function () {
 
 mainApp.controller('NavbarController', function ($scope, DataService) {
     $scope.items = [
-        {'name': 'home', "needAuthentication": false, 'display' : 'Accueil'},
-        {'name': 'dashboard', "needAuthentication": true, 'display' : 'Dashboard'},
-        {'name': 'SoundPage.DefaultState', "needAuthentication": true, 'display' : 'Ecoute'},
+        {'name': 'home', "needAuthentication": false, 'display': 'Accueil'},
+        {'name': 'dashboard', "needAuthentication": true, 'display': 'Dashboard'},
+        {'name': 'SoundPage.DefaultState', "needAuthentication": true, 'display': 'Ecoute'},
         //{'name': 'about', "needAuthentication": false, 'display' : 'A propos'},
-        {'name': 'identification', "needAuthentication": false, 'display' : 'Se connecter'},
+        {'name': 'identification', "needAuthentication": false, 'display': 'Se connecter'},
         //{'name': 'settings', "needAuthentication": true, 'display' : 'Réglages'},
         //{'name': 'logout', "needAuthentication": true, 'display' : 'Se déconnecter'},
-        {'name': 'register', "needAuthentication": false, 'display' : "S'enregistrer"}
+        {'name': 'register', "needAuthentication": false, 'display': "S'enregistrer"}
     ];
 
-    $scope.condition = function(item) {
+    $scope.condition = function (item) {
         if ((item.name == 'identification' && DataService.isIdentified()) || (item.name == 'register' && DataService.isIdentified()))
             return false;
         else
@@ -106,7 +106,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     $scope.initValues();
 
     // Gestion du son
-    SoundGeneratorService.initChaineAudio(gain_defaut=0.25);
+    SoundGeneratorService.initChaineAudio(gain_defaut = 0.25);
     SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
     $scope.toggleSource = function (v) {
         SoundGeneratorService.stopItAll();
@@ -139,13 +139,13 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
             floor: 1,
             ceil: 2000,
             showSelectionBar: true,
-            translate : function (value) {
-              if (value == 1)
-                  return 'Très bruité';
-              else if (value == 2000)
-                  return 'Peu bruité';
-              else
-                  return ' ';
+            translate: function (value) {
+                if (value == 1)
+                    return 'Très bruité';
+                else if (value == 2000)
+                    return 'Peu bruité';
+                else
+                    return ' ';
             },
             onChange: function () {
                 SoundGeneratorService.setQBand($scope.bandeslider.value);
@@ -228,8 +228,13 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         }
         else if ($state.current.name == 'assessment.Step2') {
             local_user = DataService.getUser();
-            soundData = {id: DataService.getUser().patient.id, frequence:$scope.freqslider.value};
-            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
+            soundData = {id: DataService.getUser().patient.id, frequence: $scope.freqslider.value};
+            $http({
+                method: 'POST',
+                url: '/sound-api/gen/',
+                data: soundData,
+                contentType: 'application/json'
+            }).then(function (result) {
                 console.log('gene ok')
             }, function (e) {
                 console.log('gene NKO');
@@ -305,10 +310,17 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
 
 mainApp.controller('AuthTestController', function ($scope, AuthService) {
     $scope.getCred = function () {
-        return {username:$scope.patient.email, password: $scope.patient.pwd};
+        return {username: $scope.patient.email, password: $scope.patient.pwd};
     };
 
-    $scope.submitForm =function () {
-        AuthService.auth($scope.getCred());
+    $scope.submitForm = function () {
+        $scope.patient = {};
+        AuthService.auth.login($scope.getCred()).$promise.
+            then(function (data) {
+                console.log(data);
+            }).
+            catch(function (data) {
+                console.log(data);
+            });
     };
 });
