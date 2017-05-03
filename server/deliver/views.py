@@ -38,13 +38,15 @@ def index(request):
                  "js/services/ExtendedFormService.js",
                  "js/services/SoundGeneratorService.js",
                  "js/Chart.js",
-                 "js/jquery.supercal.js"
+                 "bootflat/js/icheck.min.js",
+                 "bootflat/js/jquery.fs.selecter.min.js",
+                 "bootflat/js/jquery.fs.stepper.min.js"
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",
                   "css/navbar.css",
                   "css/uikit.css",
                   "css/graph.css",
-                  "css/softuikit.css"
+                  "bootflat/css/bootflat.css"
                   ]
     return render(request, 'deliver/index.html', locals())

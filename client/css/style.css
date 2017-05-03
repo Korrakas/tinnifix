@@ -8,6 +8,8 @@ html, body {
     background-repeat: no-repeat;
     height: 100%;
     overflow-x: auto;
+    color: #2c3e50;
+    font-size: initial;
 }
 
 table {
@@ -49,23 +51,20 @@ canvas {
 
 .container {
     height: 100%;
-    padding-top: 5%;
-
+    padding: 2%;
 }
 
 .well {
-    margin-top: 6%;
-    margin-bottom: 6%;
-    padding-bottom: 0;
-    padding-top: 0;
     border-style: none;
-    border-radius: 10px;
+    border-radius: 0 0 10px 10px;
+    margin: 0;
+    padding: 5%;
     background: rgba(255, 255, 255, 0.8);
 }
 
 #navbar {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.8);
+    /*width: 100%;
+    background: rgba(255, 255, 255, 0.8);*/
     z-index: 1;
 }
 
@@ -95,11 +94,11 @@ canvas {
     color: white;
 }
 .glyphicon:hover {
-    color: rgba(142, 49, 123, 0.8);
+    color: white;
 }
 
 .jumbotron {
-    margin-top: 6%;
+    /*margin-top: 6%;*/
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.8);
 }
@@ -152,10 +151,10 @@ canvas {
 }
 
 .btn-success.active {
-    background-color: #27AE60;
+    background-color: #A0D468;
 }
 .btn-danger {
-    background-color: #C0392B;
+    background-color: #8CC152;
 }
 
 .btn-primary:active,

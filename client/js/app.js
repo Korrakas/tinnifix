@@ -44,7 +44,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('assessment', {
             url: '/assessment',
             templateUrl: prefixURL + 'assessment.html',
-            controller: 'assessmentController'
+            controller: 'StepsAssessmentController'
         })
         .state('assessment.Step1', {
             url: '/step1',

@@ -1,21 +1,29 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-xs-4">
-            <h1 style="color: white; text-align: center">Ecouter</h1>
-            <p style="color: white; text-align: center"> Vous pouvez désormais démarrer l'écoute du son produit et adapté de vos réponses.</p>
-            <audio loop id="player" ng-src="{{audioFile}}"></audio>
-            <div style="text-align: center" class="buttons">
-                <button class="bg5" onclick="document.getElementById('player').play()">Play</button>
-                <button class="bg5" onclick="document.getElementById('player').pause()">Pause</button>
+            <div class="btn_style bg5">
+		        <h4>Ecouter</h4>
             </div>
-            <div style="text-align: center">
-                <rzslider style="width: 90%" rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
+            <div class="well">
+                <p style="text-align: center"> Vous pouvez désormais démarrer l'écoute du son produit et adapté de vos réponses.</p>
+                <audio loop id="player" ng-src="{{audioFile}}"></audio>
+                <div style="text-align: center" class="buttons">
+                    <button class="bg5" onclick="document.getElementById('player').play()">Play</button>
+                    <button class="bg5" onclick="document.getElementById('player').pause()">Pause</button>
+                </div>
+                <div style="text-align: center">
+                    <rzslider style="width: 90%" rz-slider-model="slider.value" rz-slider-options="slider.options"></rzslider>
+                </div>
             </div>
-            <h1 style="color: white; text-align: center">Jouer</h1>
-            <p style="color: white; text-align: center"> Jouez à l'un de nos jeu directement sur le navigateur pendant votre écoute. </p>
-            <div style="text-align: center" class="buttons">
-                <button class="bg5" ui-sref="SoundPage.Snake">Snake</button><br>
-                <button class="bg5" style="margin-top: 0" ui-sref="SoundPage.Tetris"">Tetris</a>
+            <div class="btn_style bg5">
+		        <h4>Jouer</h4>
+            </div>
+            <div class="well">
+                <p style="text-align: center"> Jouez à l'un de nos jeu directement sur le navigateur pendant votre écoute. </p>
+                <div style="text-align: center" class="buttons">
+                    <button class="bg5" ui-sref="SoundPage.Snake">Snake</button><br>
+                    <button class="bg5" style="margin-top: 0" ui-sref="SoundPage.Tetris"">Tetris</a>
+                </div>
             </div>
         </div>
         <div class="col-xs-8">
