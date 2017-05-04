@@ -4,14 +4,12 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('AuthService', function ($resource) {
+mainApp.factory('AuthService', function ($resource, $http) {
     function add_auth_header(data, headersGetter) {
         var headers = headersGetter();
-
-        headers.Authorization = ('Basic ' + btoa(data.username + ':' + data.password));
+        headers.authorization = ('Basic ' + btoa(data.username + ':' + data.password));
+        console.log('-------------');
         console.log(headers);
-        console.log(data.username);
-        console.log(data.password);
 
     }
 

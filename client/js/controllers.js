@@ -309,12 +309,15 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
 });
 
 mainApp.controller('AuthTestController', function ($scope, AuthService) {
+
+    $scope.patient = {};
+
     $scope.getCred = function () {
         return {username: $scope.patient.email, password: $scope.patient.pwd};
     };
 
     $scope.submitForm = function () {
-        $scope.patient = {};
+        console.log($scope.getCred());
         AuthService.auth.login($scope.getCred()).$promise.
             then(function (data) {
                 console.log(data);
