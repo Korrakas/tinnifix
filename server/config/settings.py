@@ -136,7 +136,10 @@ CSRF_HEADER_NAME = 'HTTP_X_XSRF_TOKEN'
 
 # Authentication sa mère
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': []
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ),
 }
 
 

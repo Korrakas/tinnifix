@@ -318,7 +318,7 @@ mainApp.controller('AuthTestController', function ($scope, AuthService) {
 
     $scope.submitForm = function () {
         console.log($scope.getCred());
-        AuthService.auth.login($scope.getCred()).$promise.
+        AuthService.auth($scope.patient.email,$scope.patient.pwd).login().$promise.
             then(function (data) {
                 console.log(data);
             }).
