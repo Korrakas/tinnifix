@@ -43,7 +43,11 @@
 
 <!-- Calendrier -->
 
-<div class="grid1_of_3 left calendar" style="border-radius: 10px; margin-top: 1.4%;">
+<div class="grid1_of_3 left" style="border-radius: 10px; margin-top: 1.4%;">
+	<calendar selected="day" style="border-radius: 10px;"></calendar>
+</div>
+
+<!--<div class="grid1_of_3 left calendar" style="border-radius: 10px; margin-top: 1.4%;">
 	<div class="years clearfix">
 		<div class="unit prev">
 			<em></em>
@@ -64,7 +68,7 @@
 			<div class="unit">Dim</div>
 		</div>
 	</div>
-</div>
+</div> -->
 
 <!-- Graph -->
 
@@ -93,5 +97,20 @@
 				}]}
 				var myLine = new Chart(document.getElementById("canvas").getContext("2d")).Line(lineChartData);
 		</script>
+	</div>
+</div>
+
+<div class="grid1_of_3 left">
+	<div class="grid15_of_3 left">
+		<button type="button" class="btn btn-dashboard btn-listen" ui-sref="SoundPage.DefaultState">
+			<img src="static/css/images/listen.png" style="margin-top: 10%">
+			<p style="margin-bottom: 5%">Page d'écoute</p>
+		</button>
+	</div>
+	<div class="grid15_of_3">
+		<button type="button" class="btn btn-dashboard btn-lol">
+			<img src="static/css/images/cone64.png" style="margin-top: 10%">
+			<p style="margin-bottom: 5%">Placeholder</p>
+		</button>
 	</div>
 </div>

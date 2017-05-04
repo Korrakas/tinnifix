@@ -21,7 +21,8 @@ def index(request):
                    "angular-bootstrap-switch/dist/angular-bootstrap-switch.js",
                    "angular-bootstrap-switch/src/directives/bsSwitch.js",
                    "angular-bootstrap-switch/common/module.js",
-                   "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js"
+                   "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.js",
+                   "moment/min/moment.min.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",

@@ -42,6 +42,11 @@ img{max-width:100%;}
 .grid1_of_3.left{
 	margin-left: 4%;
 }
+.grid15_of_3{
+	float: left;
+	width: 50%;
+	margin-bottom: 2%;
+}
 /* start first style */
 .grid_img{
 	position: relative;
