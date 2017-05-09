@@ -4,16 +4,20 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.controller('HomeController', function ($scope, $http, DataService, $state) {
+mainApp.controller('HomeController', function ($scope, $http, DataService, RegisterService, $state) {
     DataService.checkConnexion();
+    $scope.register = function () {
+        RegisterService.register($scope).create();
+    };
 
     $scope.goToAssessment = function () {
+
         if (DataService.isIdentified()) {
             $state.go('assessment.Step1');
         }
         else
             $state.go('identification');
-    }
+    };
 });
 
 mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
@@ -21,14 +25,14 @@ mainApp.controller('boardController', function ($scope, $http, DataService, $sta
     $scope.day = moment();
 });
 
-mainApp.directive("calendar", function() {
+mainApp.directive("calendar", function () {
     return {
         restrict: "E",
         templateUrl: "static/views/calendar.html",
         scope: {
             selected: "="
         },
-        link: function(scope) {
+        link: function (scope) {
             scope.selected = _removeTime(scope.selected || moment());
             scope.month = scope.selected.clone();
 
@@ -38,21 +42,21 @@ mainApp.directive("calendar", function() {
 
             _buildMonth(scope, start, scope.month);
 
-            scope.select = function(day) {
+            scope.select = function (day) {
                 scope.selected = day.date;
             };
 
-            scope.next = function() {
+            scope.next = function () {
                 var next = scope.month.clone();
-                _removeTime(next.month(next.month()+1)).date(1);
-                scope.month.month(scope.month.month()+1);
+                _removeTime(next.month(next.month() + 1)).date(1);
+                scope.month.month(scope.month.month() + 1);
                 _buildMonth(scope, next, scope.month);
             };
 
-            scope.previous = function() {
+            scope.previous = function () {
                 var previous = scope.month.clone();
-                _removeTime(previous.month(previous.month()-1).date(1));
-                scope.month.month(scope.month.month()-1);
+                _removeTime(previous.month(previous.month() - 1).date(1));
+                scope.month.month(scope.month.month() - 1);
                 _buildMonth(scope, previous, scope.month);
             };
         }
@@ -66,7 +70,7 @@ mainApp.directive("calendar", function() {
         scope.weeks = [];
         var done = false, date = start.clone(), monthIndex = date.month(), count = 0;
         while (!done) {
-            scope.weeks.push({ days: _buildWeek(date.clone(), month) });
+            scope.weeks.push({days: _buildWeek(date.clone(), month)});
             date.add(1, "w");
             done = count++ > 2 && monthIndex !== date.month();
             monthIndex = date.month();
@@ -129,21 +133,17 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
     }
 });
 
-mainApp.controller('registerController', function ($scope) {
-
+mainApp.controller('registerController', function ($scope, RegisterService) {
+    $scope.submitForm = function () {
+        RegisterService.register($scope.email, $scope.password);
+    }
 });
 
-mainApp.controller('identificationController', function ($scope, $http, $state, DataService) {
+mainApp.controller('identificationController', function ($scope, $http, $state, AuthService) {
 
-    if (DataService.isIdentified()) {
-        window.alert('Vous êtes déjà identifié, ' + DataService.getUser().patient.email);
-        $state.go('home');
-    }
-
-    $scope.submitForm = function () {
-        DataService.connectePatient($scope.patient);
-        $state.go('assessment.Step1');
-    }
+    $scope.submitForm = function() {
+        AuthService.login($scope.email, $scope.password);
+    };
 });
 
 mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
@@ -387,13 +387,10 @@ mainApp.controller('AuthTestController', function ($scope, AuthService) {
     };
 
     $scope.submitForm = function () {
-        console.log($scope.getCred());
-        AuthService.auth($scope.patient.email,$scope.patient.pwd).login().$promise.
-            then(function (data) {
-                console.log(data);
-            }).
-            catch(function (data) {
-                console.log(data);
-            });
+        AuthService.login($scope.patient.email, $scope.patient.pwd);
+    };
+
+    $scope.logout = function () {
+        AuthService.logout();
     };
 });

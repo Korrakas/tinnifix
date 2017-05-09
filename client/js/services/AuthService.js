@@ -4,46 +4,44 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('RegisterService', function ($resource) {
+mainApp.factory('RegisterService', function ($http) {
     var Service = {};
 
-    Service.register = function(data) {
-
-    }
-});
-/*mainApp.factory('AuthService', function ($resource, $http) {
-
-    return {
-        auth: $resource('/auth\\/', {}, {
-            login: {
-                method: 'POST',
-                headers: {'Authorization': 'Basic bGlsaWFuZGVsYXZlYXU6TDFsMXRoQzRtMw=='}
-            },
-            logout: {method: 'DELETE'}
-        }),
-        users: $resource('/register\\/', {}, {
-            register: {method: 'POST'}
-        })
+    Service.register = function (data) {
+        $http({
+            method: 'POST',
+            url: '/users/create/',
+            data: data
+        }).then(function (response) {
+            console.log(response);
+        }, function (response) {
+            console.log(response);
+        });
     };
-});*/
 
-mainApp.factory('AuthService', function ($resource) {
+    return Service;
+});
+mainApp.factory('AuthService', function ($http) {
     var Service = {};
 
 
-    Service.auth = function(email,password) {
-        var auth_header = 'Basic '+btoa(email+':'+password);
-        console.log(email);
-        console.log(password);
-        console.log(auth_header);
-        return $resource('/auth\\/',{},{
-            login: {
-                method: 'POST',
-                headers: {'Authorization': auth_header}
-            },
-            logout: {
-                method:'DELETE'
-            }
+    Service.login = function (email, password) {
+        var auth_header = 'Basic ' + btoa(email + ':' + password);
+        $http({
+            method: 'POST',
+            url: '/auth/',
+            headers: {'Authorization': auth_header}
+        }).then(function (response) {
+            console.log(response);
+        }, function (response) {
+            console.log(response);
+        });
+    };
+
+    Service.logout = function () {
+        $http({
+            method: 'DELETE',
+            url: '/auth/'
         });
     };
 
