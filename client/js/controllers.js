@@ -9,9 +9,9 @@ mainApp.controller('HomeController', function ($scope, $http, DataService, Regis
 });
 
 mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
-    if (!DataService.isIdentified()) {
+    /*if (!DataService.isIdentified()) {
         return $state.go('error');
-    }
+    }*/
     //$scope.user_email = DataService.getUser().patient.email;
     $scope.day = moment();
 });
