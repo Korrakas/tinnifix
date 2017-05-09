@@ -6,21 +6,12 @@ var mainApp = angular.module('mainApp');
 
 mainApp.controller('HomeController', function ($scope, $http, DataService, RegisterService, $state) {
     DataService.checkConnexion();
-    $scope.register = function () {
-        RegisterService.register($scope).create();
-    };
-
-    $scope.goToAssessment = function () {
-
-        if (DataService.isIdentified()) {
-            $state.go('assessment.Step1');
-        }
-        else
-            $state.go('identification');
-    };
 });
 
 mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
+    if (!DataService.isIdentified()) {
+        return $state.go('error');
+    }
     //$scope.user_email = DataService.getUser().patient.email;
     $scope.day = moment();
 });
@@ -105,6 +96,15 @@ mainApp.controller('errorController', function () {
 
 });
 
+mainApp.controller('paymentController', function ($scope, DataService, $state) {
+   $scope.ToConnect = function () {
+       $state.go('identification');
+   }
+   $scope.ToRegister = function () {
+       $state.go('register');
+   }
+});
+
 mainApp.controller('aboutController', function () {
 
 });
@@ -147,10 +147,6 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 });
 
 mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
-
-    if (!DataService.isIdentified()) {
-        return $state.go('error');
-    }
 
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
@@ -294,28 +290,23 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         if ($state.current.name == 'assessment.Step1') {
             $scope.currentAssessmentPage = 2;
             $scope.classPrev = "previous";
-            $state.transitionTo('assessment.Step2');
+            $state.go('assessment.Step2');
         }
         else if ($state.current.name == 'assessment.Step2') {
-            local_user = DataService.getUser();
-            soundData = {id: DataService.getUser().patient.id, frequence: $scope.freqslider.value};
-            $http({
-                method: 'POST',
-                url: '/sound-api/gen/',
-                data: soundData,
-                contentType: 'application/json'
-            }).then(function (result) {
+            /*local_user = DataService.getUser();
+            soundData = {id: DataService.getUser().patient.id, frequence:$scope.freqslider.value};
+            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
                 console.log('gene ok')
             }, function (e) {
                 console.log('gene NKO');
-            });
+            });*/
             $scope.currentAssessmentPage = 3;
-            $state.transitionTo('assessment.Step3');
+            $state.go('assessment.Step3');
         }
         else if ($state.current.name == 'assessment.Step3') {
             $scope.currentAssessmentPage = 4;
             $scope.nextbutton = "Validation";
-            $state.transitionTo('assessment.Step4');
+            $state.go('assessment.Step4');
         }
         else if ($state.current.name == 'assessment.Step4') {
             $scope.validation();
@@ -326,23 +317,27 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         if ($state.current.name == 'assessment.Step2') {
             $scope.currentAssessmentPage = 1;
             $scope.classPrev = "previous disabled";
-            $state.transitionTo('assessment.Step1');
+            $state.go('assessment.Step1');
         }
         else if ($state.current.name == 'assessment.Step3') {
             $scope.currentAssessmentPage = 2;
-            $state.transitionTo('assessment.Step2');
+            $state.go('assessment.Step2');
         }
         else if ($state.current.name == 'assessment.Step4') {
             $scope.currentAssessmentPage = 3;
             $scope.nextbutton = "Suivante";
-            $state.transitionTo('assessment.Step3');
+            $state.go('assessment.Step3');
         }
     };
 
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
         $scope.submitForm();
-        $state.transitionTo('SoundPage.DefaultState');
+        if (!DataService.isIdentified()) {
+            $state.go('payment');
+        }
+        else
+            $state.go('SoundPage.DefaultState');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
