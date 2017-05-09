@@ -1,0 +1,60 @@
+calendar {
+    float:left;
+    display:block;
+    border-radius: 10px;
+    background:white;
+    width:100%;
+    background: #ffce54;
+    margin-bottom:10px;
+    color: white;
+    font-weight: 600;
+}
+.header {
+    text-align: center;
+    padding:5%;
+    border-bottom: solid;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 5%;
+    padding-bottom: 7%;
+}
+.day {
+    width: 14.285%;
+    float: left;
+}
+.day:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.fa {
+    font-size: xx-large;
+    width: 15%;
+    border-style: solid;
+    border-radius: 100px;
+}
+.fa:hover {
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+.fa-angle-left {
+    float: left;
+}
+.fa-angle-right {
+    float: right;
+}
+.week.names .day {
+    margin-bottom: 2%;
+}
+.week.names .day:hover {
+    border-radius: 0;
+    cursor: default;
+    background: rgba(255, 255, 255, 0);
+}
+.different-month {
+    color: gray;
+}
+.today {
+    background-color: red;
+    border-radius: 10px;
+}

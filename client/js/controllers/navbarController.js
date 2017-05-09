@@ -25,4 +25,8 @@ mainApp.controller('NavbarController', function ($scope, AuthService) {
     $scope.isConnected = function () {
         return AuthService.isAuthenticated();
     };
+
+    $scope.logout = function () {
+        AuthService.logout();
+    }
 });

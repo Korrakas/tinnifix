@@ -15,7 +15,6 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
             contentType: 'application/json'
         }).then(function (response) {
             AuthService.login(email, password);
-            $state.go('dashboard');
         }, function (response) {
             console.log(response);
         });
@@ -23,7 +22,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
 
     return Service;
 });
-mainApp.factory('AuthService', function ($http) {
+mainApp.factory('AuthService', function ($http, $state) {
     var Service = {};
     var isAuth = false;
 
@@ -35,8 +34,12 @@ mainApp.factory('AuthService', function ($http) {
             headers: {'Authorization': auth_header}
         }).then(function (response) {
             isAuth = true;
+            $state.go('dashboard');
         }, function (response) {
             console.log(response);
+            if (response.data.detail == "Invalid username/password") {
+                console.log('Wrong username/password');
+            }
         });
     };
 
@@ -47,6 +50,7 @@ mainApp.factory('AuthService', function ($http) {
         }).then(function (response) {
             isAuth = false;
         });
+        $state.go('home');
     };
 
     Service.isAuthenticated = function () {

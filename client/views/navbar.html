@@ -77,4 +77,8 @@
     <a data-container="body" type="button" class="btn btn" style="background-color: transparent;" href="https://immersivetherapy.net/contact.html" target="_blank" data-placement="right" title="Contact" onmouseenter="$(this).tooltip('show')" style="border-radius: 0 0 4px 4px">
         <img src="static/css/images/paper-plane.png" width="50px">
     </a>
+
+    <button data-container="body" ng-if="isConnected()" type="button" class="btn btn" ng-click="logout()" style="background-color: transparent;" data-placement="right" title="Se déconnecter" onmouseenter="$(this).tooltip('show')">
+        <img src="static/css/images/exit.png" width="50px">
+    </button>
 </div>
