@@ -45,7 +45,8 @@ def index(request):
                   "css/navbar.css",
                   "css/uikit.css",
                   "css/graph.css",
-                  "bootflat/css/bootflat.css"
+                  "bootflat/css/bootflat.css",
+                  "css/calendar.css"
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
