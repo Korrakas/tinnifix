@@ -26,7 +26,7 @@ class UserView(APIView):
     def post(self, request):
         print(request.data)
         serialized_data = serializers.UserSerializer(request.data)
-        print(serialized_data)
+        print(serialized_data.is_valid())
         return Response()
 
 class AuthView(APIView):
