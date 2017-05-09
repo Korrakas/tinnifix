@@ -1,12 +1,14 @@
+from django.contrib.auth import login, logout
+from django.contrib.auth.models import User
+from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.authentication import SessionAuthentication
-from django.contrib.auth import login, logout
 
-from .models import Patient, Event, Connexion, TinnitusAssessment
-from .serializers import ConnexionSerializer, PatientSerializer, TinnitusAssessmentSerializer, EventSerializer
 from . import authentication
 from . import serializers
+from .models import Patient, Event, Connexion, TinnitusAssessment
+from .serializers import ConnexionSerializer, PatientSerializer, TinnitusAssessmentSerializer, EventSerializer
+
 
 class ConnexionView(APIView):
     authentication_classes = (SessionAuthentication,)
@@ -19,6 +21,14 @@ class ConnexionView(APIView):
         return Response(connexion_serialized)
 
 
+class UserView(APIView):
+
+    def post(self, request):
+        print(request.data)
+        serialized_data = serializers.UserSerializer(request.data)
+        print(serialized_data)
+        return Response()
+
 class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)
 
@@ -30,6 +40,7 @@ class AuthView(APIView):
     def delete(self, request, *args, **kwargs):
         logout(request)
         return Response({})
+
 
 class PatientView(APIView):
     def post(self, request):
@@ -68,7 +79,7 @@ class TinnitusAssessmentView(APIView):
         patient = Patient.objects.get(**patient_data)
 
         # on crée l'assessment en BDD, en incluant le lien vers le patient.
-        assessment = TinnitusAssessment.objects.create(patient=patient,**assessment_data)
+        assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
 
         # Ajout de l'évenement "assessment"
         Event.objects.create(patient=patient, action="a realisé un assessment")
