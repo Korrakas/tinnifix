@@ -142,7 +142,7 @@ mainApp.controller('registerController', function ($scope, RegisterService) {
 mainApp.controller('identificationController', function ($scope, $http, $state, AuthService) {
 
     $scope.submitForm = function() {
-        AuthService.login($scope.email, $scope.password);
+        AuthService.login($scope.username, $scope.password);
     };
 });
 
@@ -381,10 +381,6 @@ mainApp.controller('SoundController', function ($rootScope, $scope, DataService,
 mainApp.controller('AuthTestController', function ($scope, AuthService) {
 
     $scope.patient = {};
-
-    $scope.getCred = function () {
-        return {username: $scope.patient.email, password: $scope.patient.pwd};
-    };
 
     $scope.submitForm = function () {
         AuthService.login($scope.patient.email, $scope.patient.pwd);

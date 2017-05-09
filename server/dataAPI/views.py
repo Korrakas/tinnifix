@@ -25,11 +25,12 @@ class UserView(APIView):
 
     def post(self, request):
         user_data = request.data
-        user_data['username'] = user_data['email']
+        # user_data['username'] = user_data['email']
         password = user_data['password']
+        print(user_data)
         serialized_data = serializers.UserSerializer(data=user_data)
         if serialized_data.is_valid():
-            user = User.objects.create(**serialized_data.data)
+            user = serialized_data.save()
             user.set_password(password)
             user.save()
         else:
@@ -40,6 +41,7 @@ class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)
 
     def post(self, request, *args, **kwargs):
+        print("hi")
         login(request, request.user)
         print(request.user)
         return Response(serializers.UserSerializer(request.user).data)
