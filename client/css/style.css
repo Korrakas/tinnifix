@@ -18,14 +18,7 @@ table {
 td {
     padding-right: 30px;
 }
-hr {
-    display: block;
-    height: 1px;
-    border: 0;
-    border-top: 1px solid #ccc;
-    margin: 1em 0;
-    padding: 0;
-}
+
 
 header {
     background: rgba(255, 255, 255, 0.2);
@@ -130,6 +123,23 @@ canvas {
 
 .form-group.focus .form-control, .form-control:focus, .form-group.focus .select2-search input[type="text"], .select2-search input[type="text"]:focus {
     border-color: rgba(142, 49, 123, 0.8);
+}
+
+.login_form form input[type="text"]{
+	font-weight: 400;
+	padding: 20px 15px;
+	display: block;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.42);
+	outline: none;
+	color: #ffffff;
+	font-size: 0.9125em;
+	border: none;
+	-webkit-appearance: none;
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-o-border-radius: 10px;
 }
 
 .glyphicon {

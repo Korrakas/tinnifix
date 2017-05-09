@@ -22,6 +22,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
 
     return Service;
 });
+
 mainApp.factory('AuthService', function ($http, $state) {
     var Service = {};
     var isAuth = false;
