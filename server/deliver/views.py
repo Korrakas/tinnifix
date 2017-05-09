@@ -1,3 +1,4 @@
+from config import settings
 from django.shortcuts import render
 
 
@@ -34,11 +35,6 @@ def index(request):
                     "angular-bootstrap-toggle/dist/angular-bootstrap-toggle.css"
                     ]
     custom_js = ["js/app.js",
-                 "js/controllers.js",
-                 "js/services/DataService.js",
-                 "js/services/ExtendedFormService.js",
-                 "js/services/SoundGeneratorService.js",
-                 "js/services/AuthService.js",
                  "js/Chart.js",
                  "bootflat/js/icheck.min.js",
                  "bootflat/js/jquery.fs.selecter.min.js",
@@ -51,4 +47,12 @@ def index(request):
                   "css/graph.css",
                   "bootflat/css/bootflat.css"
                   ]
+    import os
+    controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
+    services_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'services'))
+    for p in controllers_js:
+        custom_js.append(str("js/controllers/"+p))
+    for p in services_js:
+        custom_js.append(str("js/services/"+p))
+
     return render(request, 'deliver/index.html', locals())
