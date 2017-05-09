@@ -42,9 +42,7 @@ class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)
 
     def post(self, request, *args, **kwargs):
-        print("hi")
         login(request, request.user)
-        print(request.user)
         return Response(serializers.UserSerializer(request.user).data)
 
     def delete(self, request, *args, **kwargs):

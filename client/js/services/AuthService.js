@@ -26,6 +26,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
 mainApp.factory('AuthService', function ($http, $state) {
     var Service = {};
     var isAuth = false;
+    var user = {};
 
     Service.login = function (email, password) {
         var auth_header = 'Basic ' + btoa(email + ':' + password);
@@ -35,6 +36,7 @@ mainApp.factory('AuthService', function ($http, $state) {
             headers: {'Authorization': auth_header}
         }).then(function (response) {
             isAuth = true;
+            user = response.data;
             $state.go('dashboard');
         }, function (response) {
             console.log(response);
@@ -56,6 +58,10 @@ mainApp.factory('AuthService', function ($http, $state) {
 
     Service.isAuthenticated = function () {
         return isAuth;
+    };
+
+    Service.getUser = function () {
+        return user;
     };
 
     return Service;
