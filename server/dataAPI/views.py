@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework import status
 
 from . import authentication
 from . import serializers
@@ -25,17 +26,17 @@ class UserView(APIView):
 
     def post(self, request):
         user_data = request.data
-        # user_data['username'] = user_data['email']
+        user_data['email'] = user_data['username']
         password = user_data['password']
-        print(user_data)
         serialized_data = serializers.UserSerializer(data=user_data)
         if serialized_data.is_valid():
             user = serialized_data.save()
             user.set_password(password)
             user.save()
+            return Response()
         else:
-            print("NOPENOPE")
-        return Response()
+
+            return Response(data=serialized_data.errors,status=status.HTTP_400_BAD_REQUEST)
 
 class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)

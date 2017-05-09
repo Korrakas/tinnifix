@@ -135,7 +135,7 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
 
 mainApp.controller('registerController', function ($scope, RegisterService) {
     $scope.submitForm = function () {
-        RegisterService.register($scope.email, $scope.password);
+        RegisterService.register($scope.username, $scope.password);
     };
 });
 
