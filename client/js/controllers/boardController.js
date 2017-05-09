@@ -2,11 +2,10 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('boardController', function ($scope, $http, DataService, $state) {
-    /*if (!DataService.isIdentified()) {
+mainApp.controller('boardController', function ($scope, $http, AuthService, $state) {
+    if (!AuthService.isAuthenticated()) {
         return $state.go('error');
-    }*/
-    //$scope.user_email = DataService.getUser().patient.email;
+    }
     $scope.day = moment();
 });
 

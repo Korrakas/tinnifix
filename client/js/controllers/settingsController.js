@@ -2,9 +2,9 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('settingsController', function ($scope, DataService, $state) {
-    if (!DataService.isIdentified()) {
+mainApp.controller('settingsController', function ($scope, AuthService, $state) {
+    if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
-    $scope.dump = DataService.getUser();
+    //$scope.dump = DataService.getUser();
 });

@@ -2,7 +2,7 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, AuthService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
 
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
@@ -189,7 +189,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     $scope.validation = function () {
         ExtendedFormService.push_data($scope.assessment_data);
         $scope.submitForm();
-        if (!DataService.isIdentified()) {
+        if (!AuthService.isAuthenticated()) {
             $state.go('payment');
         }
         else

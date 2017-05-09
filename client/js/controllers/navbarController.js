@@ -3,7 +3,7 @@
  */
 
 
-mainApp.controller('NavbarController', function ($scope, DataService) {
+mainApp.controller('NavbarController', function ($scope, AuthService) {
     $scope.items = [
         {'name': 'home', "needAuthentication": false, 'display': 'Accueil'},
         {'name': 'dashboard', "needAuthentication": true, 'display': 'Dashboard'},
@@ -16,13 +16,13 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
     ];
 
     $scope.condition = function (item) {
-        if ((item.name == 'identification' && DataService.isIdentified()) || (item.name == 'register' && DataService.isIdentified()))
+        if ((item.name == 'identification' && AuthService.isAuthenticated()) || (item.name == 'register' && AuthService.isAuthenticated()))
             return false;
         else
-            return item.needAuthentication == false || (item.needAuthentication == true && DataService.isIdentified());
+            return item.needAuthentication == false || (item.needAuthentication == true && AuthService.isAuthenticated());
     };
 
     $scope.isConnected = function () {
-        return DataService.isIdentified();
+        return AuthService.isAuthenticated();
     };
 });

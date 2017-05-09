@@ -4,7 +4,7 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('RegisterService', function ($http) {
+mainApp.factory('RegisterService', function ($http, AuthService, $state) {
     var Service = {};
 
     Service.register = function (email, password) {
@@ -14,7 +14,8 @@ mainApp.factory('RegisterService', function ($http) {
             data: {'username': email, 'password': password},
             contentType: 'application/json'
         }).then(function (response) {
-            console.log(response);
+            AuthService.login(email, password);
+            $state.go('dashboard');
         }, function (response) {
             console.log(response);
         });
@@ -24,7 +25,7 @@ mainApp.factory('RegisterService', function ($http) {
 });
 mainApp.factory('AuthService', function ($http) {
     var Service = {};
-
+    var isAuth = false;
 
     Service.login = function (email, password) {
         var auth_header = 'Basic ' + btoa(email + ':' + password);
@@ -33,7 +34,7 @@ mainApp.factory('AuthService', function ($http) {
             url: '/auth/',
             headers: {'Authorization': auth_header}
         }).then(function (response) {
-            console.log(response);
+            isAuth = true;
         }, function (response) {
             console.log(response);
         });
@@ -43,7 +44,13 @@ mainApp.factory('AuthService', function ($http) {
         $http({
             method: 'DELETE',
             url: '/auth/'
+        }).then(function (response) {
+            isAuth = false;
         });
+    };
+
+    Service.isAuthenticated = function () {
+        return isAuth;
     };
 
     return Service;

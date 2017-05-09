@@ -2,9 +2,9 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('SoundController', function ($rootScope, $scope, DataService, $state) {
+mainApp.controller('SoundController', function ($rootScope, $scope, AuthService, $state) {
 
-    if (!DataService.isIdentified()) {
+    if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
 
