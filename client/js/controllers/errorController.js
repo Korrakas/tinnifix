@@ -1,0 +1,3 @@
+mainApp.controller('errorController', function () {
+
+});
