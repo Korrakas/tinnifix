@@ -7,11 +7,12 @@ var mainApp = angular.module('mainApp');
 mainApp.factory('RegisterService', function ($http) {
     var Service = {};
 
-    Service.register = function (data) {
+    Service.register = function (email, password) {
         $http({
             method: 'POST',
-            url: '/users/create/',
-            data: data
+            url: '/data-api/users/create/',
+            data: {'email': email, 'password': password},
+            contentType: 'application/json'
         }).then(function (response) {
             console.log(response);
         }, function (response) {

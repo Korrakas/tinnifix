@@ -24,9 +24,16 @@ class ConnexionView(APIView):
 class UserView(APIView):
 
     def post(self, request):
-        print(request.data)
-        serialized_data = serializers.UserSerializer(request.data)
-        print(serialized_data.is_valid())
+        user_data = request.data
+        user_data['username'] = user_data['email']
+        password = user_data['password']
+        serialized_data = serializers.UserSerializer(data=user_data)
+        if serialized_data.is_valid():
+            user = User.objects.create(**serialized_data.data)
+            user.set_password(password)
+            user.save()
+        else:
+            print("NOPENOPE")
         return Response()
 
 class AuthView(APIView):

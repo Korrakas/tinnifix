@@ -126,17 +126,17 @@ mainApp.controller('NavbarController', function ($scope, DataService) {
             return false;
         else
             return item.needAuthentication == false || (item.needAuthentication == true && DataService.isIdentified());
-    }
+    };
 
     $scope.isConnected = function () {
         return DataService.isIdentified();
-    }
+    };
 });
 
 mainApp.controller('registerController', function ($scope, RegisterService) {
     $scope.submitForm = function () {
         RegisterService.register($scope.email, $scope.password);
-    }
+    };
 });
 
 mainApp.controller('identificationController', function ($scope, $http, $state, AuthService) {
