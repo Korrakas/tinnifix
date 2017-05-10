@@ -27,7 +27,7 @@ calendar {
     border-radius: 10px;
     cursor: pointer;
 }
-.fa {
+.fa-angle-right, .fa-angle-left {
     font-size: xx-large;
     width: 15%;
     border-style: solid;
