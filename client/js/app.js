@@ -41,6 +41,21 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'settings.html',
             controller: 'settingsController'
         })
+        .state('settings.Personnal', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.Personnal.html',
+            controller: 'settingsController'
+        })
+        .state('settings.Account', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.Account.html',
+            controller: 'settingsController'
+        })
+        .state('settings.Assessment', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.Assessment.html',
+            controller: 'settingsController'
+        })
         .state('about', {
             url: '/about',
             templateUrl: prefixURL + 'about.html',
