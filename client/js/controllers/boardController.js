@@ -7,6 +7,8 @@ mainApp.controller('boardController', function ($scope, $http, AuthService, $sta
         return $state.go('error');
     }
     $scope.day = moment();
+
+    $scope.user = AuthService.getUser();
 });
 
 mainApp.directive("calendar", function () {

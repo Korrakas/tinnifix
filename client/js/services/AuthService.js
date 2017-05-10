@@ -38,6 +38,7 @@ mainApp.factory('AuthService', function ($http, $state) {
             isAuth = true;
             user = response.data;
             $state.go('dashboard');
+            console.log(response);
         }, function (response) {
             console.log(response);
             if (response.data.detail == "Invalid username/password") {
