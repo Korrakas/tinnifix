@@ -1,9 +1,8 @@
 from django.contrib.auth import login, logout
-from django.contrib.auth.models import User
+from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework import status
 
 from . import authentication
 from . import serializers
@@ -23,20 +22,23 @@ class ConnexionView(APIView):
 
 
 class UserView(APIView):
-
     def post(self, request):
         user_data = request.data
         user_data['email'] = user_data['username']
         password = user_data['password']
         serialized_data = serializers.UserSerializer(data=user_data)
         if serialized_data.is_valid():
-            user = serialized_data.save()
+            if not request.user.is_anonymous():
+                user = request.user
+                user.update(serialized_data.data)
+            else:
+                user = serialized_data.save()
             user.set_password(password)
             user.save()
             return Response()
         else:
+            return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
 
-            return Response(data=serialized_data.errors,status=status.HTTP_400_BAD_REQUEST)
 
 class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)

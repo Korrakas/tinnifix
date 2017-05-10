@@ -10,7 +10,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
     Service.register = function (email, password) {
         $http({
             method: 'POST',
-            url: '/data-api/users/create/',
+            url: '/data-api/users/',
             data: {'username': email, 'password': password},
             contentType: 'application/json'
         }).then(function (response) {
