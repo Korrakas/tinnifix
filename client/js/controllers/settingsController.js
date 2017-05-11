@@ -6,10 +6,9 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
     if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
-
-    $scope.user = AuthService.getData();
-
+    
     $scope.edit = function () {
+
         RegisterService.getData().then(
             function(response) {
                 console.log(response.data);}
