@@ -52,12 +52,12 @@ class UserView(APIView):
     def post(self, request):
         if request.user.is_authenticated():
             user = User.objects.get(username=request.user)
-            user_seri = serializers.UserSerializer(data=request.data)
-            user_seri.is_valid()
-            print(user_seri.data['first_name'])
-            user.first_name = user_seri.data['first_name']
-            user.save()
-            return Response()
+            user_seri = serializers.UserSerializer(user, data=request.data, partial=True)
+            if user_seri.is_valid():
+                user_seri.save()
+                return Response()
+            else:
+                return Response(status=status.HTTP_400_BAD_REQUEST)
         else:
             Response(status=status.HTTP_401_UNAUTHORIZED)
 
