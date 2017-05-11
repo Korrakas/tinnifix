@@ -1,4 +1,5 @@
 from django.contrib.auth import login, logout
+from django.contrib.auth.models import User
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
@@ -21,7 +22,7 @@ class ConnexionView(APIView):
         return Response(connexion_serialized)
 
 
-class UserView(APIView):
+class RegisterView(APIView):
     def post(self, request):
         user_data = request.data
         user_data['email'] = user_data['username']
@@ -30,7 +31,7 @@ class UserView(APIView):
         if serialized_data.is_valid():
             if not request.user.is_anonymous():
                 user = request.user
-                user.update(serialized_data.data)
+                #user.update(serialized_data.data)
             else:
                 user = serialized_data.save()
             user.set_password(password)
@@ -39,13 +40,37 @@ class UserView(APIView):
         else:
             return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
 
+class UserView(APIView):
+    authentication_classes = (SessionAuthentication,)
+
+    def get(self, request):
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            Response(request.user)
+
+    def post(self, request):
+        if request.user.is_authenticated():
+            user = User.objects.get(username=request.user)
+            user_seri = serializers.UserSerializer(data=request.data)
+            user_seri.is_valid()
+            print(user_seri.data['first_name'])
+            user.first_name = user_seri.data['first_name']
+            user.save()
+            return Response()
+        else:
+            Response(status=status.HTTP_401_UNAUTHORIZED)
+
 
 class AuthView(APIView):
     authentication_classes = (authentication.QuietBasicAuthentication,)
 
     def post(self, request, *args, **kwargs):
-        login(request, request.user)
-        return Response(serializers.UserSerializer(request.user).data)
+        if not request.user.is_anonymous():
+            login(request, request.user)
+            return Response(serializers.UserSerializer(request.user).data)
+        else:
+            Response(status=status.HTTP_401_UNAUTHORIZED)
 
     def delete(self, request, *args, **kwargs):
         logout(request)

@@ -10,11 +10,25 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
     Service.register = function (email, password) {
         $http({
             method: 'POST',
-            url: '/data-api/users/',
+            url: '/data-api/register/',
             data: {'username': email, 'password': password},
             contentType: 'application/json'
         }).then(function (response) {
+            console.log(response);
             AuthService.login(email, password);
+        }, function (response) {
+            console.log(response);
+        });
+    };
+
+    Service.update = function (modified_data) {
+        $http({
+            method: 'POST',
+            url: '/data-api/users/',
+            data: modified_data,
+            contentType: 'application/json'
+        }).then(function (response) {
+            console.log('modif ok');
         }, function (response) {
             console.log(response);
         });
