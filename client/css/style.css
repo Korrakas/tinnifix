@@ -24,10 +24,8 @@ ul {
 }
 li span {
     display:inline-block;
-    width:35%;
+    width:32%;
 }
-
-
 
 header {
     background: rgba(255, 255, 255, 0.2);

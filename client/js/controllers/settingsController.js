@@ -6,12 +6,43 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
     if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
-    
-    $scope.edit = function () {
 
-        RegisterService.getData().then(
-            function(response) {
-                console.log(response.data);}
-        );
+    RegisterService.getData().then(
+        function(response) {
+            console.log(response);
+            $scope.user = response.data;
+        }
+    );
+
+    $scope.submitForm = function () {
+        RegisterService.update($scope.user);
+        $state.go('settings.Validate');
     };
+
+    $scope.edit = function () {
+        $state.go('settings.Edit');
+    };
+
 });
+
+mainApp.directive('capitalizeFirst', function(uppercaseFilter, $parse) {
+      return {
+        require: 'ngModel',
+        link: function(scope, element, attrs, modelCtrl) {
+            var capitalize = function(inputValue) {
+              if (inputValue != null) {
+              var capitalized = inputValue.charAt(0).toUpperCase() +
+                inputValue.substring(1);
+              if (capitalized !== inputValue) {
+                 modelCtrl.$setViewValue(capitalized);
+                 modelCtrl.$render();
+              }
+              return capitalized;
+            }
+          };
+          var model = $parse(attrs.ngModel);
+          modelCtrl.$parsers.push(capitalize);
+          capitalize(model(scope));
+        }
+       };
+    });

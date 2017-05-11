@@ -1,4 +1,56 @@
 <div class="btn_style bg5"><h4 style="margin-top: 0">Editer des informations</h4></div>
 <div class="well">
+    <form ng-submit="submitForm()" unsaved-warning-form>
+        <ul>
+            <!-- PERSONNAL INFORMATIONS -->
+            <li style="text-transform: capitalize;"><span><p><strong>Prénom :</strong></p></span>
+                <span>{{user.first_name}}</span>
+                <span><input id="edit_first_name" type="text" class="form-control" ng-model="user.first_name" capitalize-first></span>
+            </li>
+            <li style="text-transform: capitalize;"><span><p><strong>Nom :</strong></p></span>
+                <span>{{user.last_name}}</span>
+                <span><input id="edit_last_name" type="text" class="form-control" ng-model="user.last_name" capitalize-first></span>
+            </li>
+            <li><span><p><strong>Date de naissance :</strong></p></span>
+                <span>{{user.birthdate}}</span>
+            </li>
+            <li><span><p><strong>Sexe :</strong></p></span>
+                <span>{{user.sex}}</span>
+                <span><select class="form-control" id="edit_sex" ng-model="">
+                        <option>Homme</option>
+                        <option>Femme</option>
+                        <option>Autre</option>
+                </select></span>
+            </li>
 
+            <li><hr/></li>
+            <!-- PERSONNAL INFORMATIONS -->
+            <li><span><p><strong>Adresse :</strong></p></span>
+                <span>{{user.adressline1}}</br>{{user.adressline2}}</span>
+            </li>
+            <li><span><p><strong>Code postal :</strong></p></span>
+                <span>{{user.postal}}</span>
+            </li>
+            <li style="text-transform: capitalize;"><span><p><strong>Ville :</strong></p></span>
+                <span>{{user.city}}</span>
+            </li>
+            <li style="text-transform: capitalize;"><span><p><strong>Pays :</strong></p></span>
+                <span>{{user.country}}</span>
+            </li>
+
+            <li><hr/></li>
+            <!-- ACCOUNT INFORMATIONS -->
+            <li><span><p><strong>Email :</strong></p></span>
+                <span>{{user.username}}</span>
+                <span><input id="edit_username" type="email" class="form-control" ng-model="user.username"></span>
+            </li>
+
+            <li><hr/></li>
+        </ul>
+        <div style="text-align: center">
+            <div class="buttons">
+                <button class="bg5" type="submit">Valider les modifications</button>
+            </div>
+        </div>
+    </form>
 </div>

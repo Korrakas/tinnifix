@@ -19,6 +19,7 @@
     "angularjs-slider": "^6.1.1",
     "fui-angular": "^0.1.5",
     "angular-bootstrap-switch": "^0.5.2",
-    "moment": "^2.18.1"
+    "moment": "^2.18.1",
+    "angular-unsavedChanges": "^0.1.1"
   }
 }

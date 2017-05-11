@@ -38,7 +38,8 @@ def index(request):
                  "js/Chart.js",
                  "bootflat/js/icheck.min.js",
                  "bootflat/js/jquery.fs.selecter.min.js",
-                 "bootflat/js/jquery.fs.stepper.min.js"
+                 "bootflat/js/jquery.fs.stepper.min.js",
+                 "js/unsavedChanges.js"
                  ]
     custom_css = ["css/style.css",
                   "css/fonts.css",

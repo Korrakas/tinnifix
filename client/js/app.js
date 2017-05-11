@@ -1,4 +1,4 @@
-var mainApp = angular.module('mainApp', ['ui.router', 'rzModule', 'fui', 'ui.toggle', 'ngResource']);
+var mainApp = angular.module('mainApp', ['ui.router', 'rzModule', 'fui', 'ui.toggle', 'ngResource', 'unsavedChanges']);
 
 mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var STATIC_URL = '/static/';
@@ -54,7 +54,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             controller: 'settingsController'
         })
         .state('settings.Edit', {
-            templateUrl: prefixURL + 'settings.Assessment.html',
+            templateUrl: prefixURL + 'settings.Edit.html',
+            controller: 'settingsController'
+        })
+        .state('settings.Validate', {
+            templateUrl: prefixURL + 'settings.Validate.html',
             controller: 'settingsController'
         })
         .state('about', {

@@ -6,9 +6,9 @@
 	<div class="login_form" ng-submit="submitForm()">
 		<form>
 			<span>Adresse email * :</span>
-			<input id="register_email" type="email" name="email" class="form-control" ng-model="username">
+			<input id="register_email" type="email" name="email" required class="form-control" ng-model="username">
 			<span class="top">Mot de passe * :</span>
-			<input id="register_pwd" type="password" class="form-control" ng-model="password">
+			<input id="register_pwd" type="password" required class="form-control" ng-model="password">
             <div class="col-xs-12" style="padding: 0;">
                 <div class="col-xs-6" style="padding: 0;">
 			        <span class="top">Nom * :</span>
