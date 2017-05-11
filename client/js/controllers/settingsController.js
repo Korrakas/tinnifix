@@ -9,6 +9,9 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
     $scope.user = AuthService.getUser();
 
     $scope.edit = function () {
-        console.log(RegisterService.getData());
+        RegisterService.getData().then(
+            function(response) {
+                console.log(response.data);}
+        );
     };
 });
