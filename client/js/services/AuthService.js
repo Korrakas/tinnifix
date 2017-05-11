@@ -34,6 +34,17 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
         });
     };
 
+    Service.getData = function () {
+        $http({
+            method: 'GET',
+            url: '/data-api/users/'
+        }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            return response.data.errors;
+        });
+    };
+
     return Service;
 });
 

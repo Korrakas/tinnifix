@@ -47,7 +47,7 @@ class UserView(APIView):
         if request.user.is_anonymous():
             return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
-            Response(request.user)
+            return Response(data=serializers.UserSerializer(request.user).data)
 
     def post(self, request):
         if request.user.is_authenticated():
@@ -59,7 +59,7 @@ class UserView(APIView):
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
         else:
-            Response(status=status.HTTP_401_UNAUTHORIZED)
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
 
 
 class AuthView(APIView):
