@@ -22,6 +22,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
                 console.log('gene NKO');
             });
         }, function (response) {
+            window.alert(response.data);
             console.log(response);
         });
     };
