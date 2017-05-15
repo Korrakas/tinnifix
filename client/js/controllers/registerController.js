@@ -3,7 +3,14 @@
  */
 mainApp.controller('registerController', function ($scope, RegisterService, $state) {
     $scope.submitForm = function () {
-        RegisterService.register($scope.username, $scope.password);
+        var reg_data = {
+            username: $scope.username,
+            password: $scope.password,
+            first_name: $scope.first_name,
+            last_name: $scope.last_name,
+            adress1: $scope.adressline1
+        };
+        RegisterService.register(reg_data);
     };
 });
 

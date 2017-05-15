@@ -24,6 +24,7 @@ class ConnexionView(APIView):
 
 class RegisterView(APIView):
     def post(self, request):
+        print(request.data)
         user_data = request.data
         user_data['email'] = user_data['username']
         password = user_data['password']
