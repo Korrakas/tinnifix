@@ -5,4 +5,7 @@ mainApp.controller('paymentController', function ($scope, $state) {
    $scope.ToRegister = function () {
        $state.go('register');
    };
+   $scope.ToPayment = function () {
+       $state.go('payment');
+   }
 });

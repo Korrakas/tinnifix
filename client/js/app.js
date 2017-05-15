@@ -22,8 +22,13 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             controller: 'errorController'
         })
         .state('payment', {
-            url: '/subscribe',
+            url: '/payment',
             templateUrl: prefixURL + 'payment.html',
+            controller: 'paymentController'
+        })
+        .state('subscribe', {
+            url: '/subscribe',
+            templateUrl: prefixURL + 'subscribe.html',
             controller: 'paymentController'
         })
         .state('identification', {

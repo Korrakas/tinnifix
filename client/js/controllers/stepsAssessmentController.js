@@ -7,6 +7,15 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
         DataService.enregistreAssessment(assessment_data);
+        if (AuthService.isAuthenticated()) {
+            local_user = DataService.getUser();
+            soundData = {id: DataService.getUser().patient.id, frequence:$scope.freqslider.value};
+            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
+                console.log('gene ok')
+            }, function (e) {
+                console.log('gene NKO');
+            });
+        }
     };
 
     $scope.showOther = false;
@@ -149,13 +158,6 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
             $state.go('assessment.Step2');
         }
         else if ($state.current.name == 'assessment.Step2') {
-            /*local_user = DataService.getUser();
-            soundData = {id: DataService.getUser().patient.id, frequence:$scope.freqslider.value};
-            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
-                console.log('gene ok')
-            }, function (e) {
-                console.log('gene NKO');
-            });*/
             $scope.currentAssessmentPage = 3;
             $state.go('assessment.Step3');
         }
