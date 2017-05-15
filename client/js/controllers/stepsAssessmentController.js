@@ -192,7 +192,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         ExtendedFormService.push_data($scope.assessment_data);
         $scope.submitForm();
         if (!AuthService.isAuthenticated()) {
-            $state.go('payment');
+            $state.go('subscribe');
         }
         else
             $state.go('SoundPage.DefaultState');
