@@ -3,7 +3,7 @@
  */
 mainApp.controller('registerController', function ($scope, RegisterService, $state) {
     $scope.submitForm = function () {
-        RegisterService.register($scope.username, $scope.password);
+        RegisterService.register($scope);
     };
 });
 

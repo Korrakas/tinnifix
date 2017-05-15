@@ -7,11 +7,11 @@ var mainApp = angular.module('mainApp');
 mainApp.factory('RegisterService', function ($http, AuthService, $state, ExtendedFormService) {
     var Service = {};
 
-    Service.register = function (email, password) {
+    Service.register = function (reg_data) {
         $http({
             method: 'POST',
             url: '/data-api/register/',
-            data: {'username': email, 'password': password},
+            data: reg_data,
             contentType: 'application/json'
         }).then(function (response) {
             AuthService.login(email, password);
