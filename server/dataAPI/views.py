@@ -36,7 +36,7 @@ class RegisterView(APIView):
                 user = serialized_data.save()
             user.set_password(password)
             user.save()
-            return Response()
+            return Response(data=serialized_data.data)
         else:
             return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
 
