@@ -207,4 +207,5 @@ Temporary Items
 
 /static/
 !/client/js/controllers.js
-!/client/js/controllers/identificationController.js
+!/client/js/controllers/
+!/client/js/services/
