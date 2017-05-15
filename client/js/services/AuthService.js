@@ -4,7 +4,7 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('RegisterService', function ($http, AuthService, $state) {
+mainApp.factory('RegisterService', function ($http, AuthService, $state, ExtendedFormService) {
     var Service = {};
 
     Service.register = function (email, password) {
@@ -16,6 +16,13 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state) {
         }).then(function (response) {
             console.log(response);
             AuthService.login(email, password);
+            local_user = response.data.id;
+            soundData = {id: response.data.id, frequence: ExtendedFormService.getData().freqslider.value};
+            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
+                console.log('gene ok')
+            }, function (e) {
+                console.log('gene NKO');
+            });
         }, function (response) {
             console.log(response);
         });
