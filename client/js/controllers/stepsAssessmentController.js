@@ -9,7 +9,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         DataService.enregistreAssessment(assessment_data);
         if (AuthService.isAuthenticated()) {
             local_user = AuthService.getUser();
-            soundData = {id: AuthService.getUser().id, frequence: ExtendedFormService.getData().freqslider.value};
+            soundData = {id: AuthService.getUser().id, frequence: ExtendedFormService.get_data().freqslider.value};
             $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
                 console.log('gene ok')
             }, function (e) {
