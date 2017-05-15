@@ -21,34 +21,14 @@
             </div>
             <div class="col-xs-12" style="padding: 0;">
                 <div class="col-xs-3" style="padding: 0;">
-			        <span class="top">Date de naissance :</span>
-			        <input id="register_birthdate" type="text" class="form-control" ng-model="birthdate">
+			        <span class="top">Année de naissance :</span>
+			        <input id="register_birthdate" type="text" maxlength="4" class="form-control" ng-model="birthdate" numbers-only>
                 </div>
-                <div class="col-xs-8 col-xs-offset-1" style="padding: 0;">
-			        <span class="top">Adresse (ligne 1) :</span>
-			        <input id="register_adressline1" type="text" class="form-control" ng-model="adressline1">
-                </div>
-            </div>
-            <div class="col-xs-12" style="padding: 0">
-                <div class="col-xs-3" style="padding: 0;">
+				<div class="col-xs-3 col-xs-offset-1" style="padding: 0;">
 			        <span class="top">Téléphone * :</span>
-			        <input id="register_phone" required maxlength="10" type="text" class="form-control" ng-model="phone" numbers-only>
+			        <input id="register_phone" required maxlength="16" type="text" class="form-control" ng-model="phone" numbers-only>
                 </div>
-                <div class="col-xs-8 col-xs-offset-1" style="padding: 0;">
-			        <span class="top">Adresse (ligne 2) :</span>
-			        <input id="register_adressline2" type="text" class="form-control" ng-model="adressline2">
-                </div>
-            </div>
-            <div class="col-xs-12" style="padding: 0 0 5% 0;">
-                <div class="col-xs-2" style="padding: 0;">
-			        <span class="top">Code Postal :</span>
-			        <input name="register_postal" type="text" maxlength="5" class="form-control" ng-model="postal" numbers-only>
-                </div>
-                <div class="col-xs-4 col-xs-offset-1" style="padding: 0;">
-			        <span class="top">Ville :</span>
-			        <input id="register_city" type="text" class="form-control" ng-model="city">
-                </div>
-                <div class="col-xs-4 col-xs-offset-1" style="padding: 0;">
+				<div class="col-xs-4 col-xs-offset-1" style="padding: 0 0 5% 0;">
 			        <span class="top">Pays :</span>
 			        <input id="register_country" type="text" class="form-control" ng-model="country">
                 </div>
