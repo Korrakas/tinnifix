@@ -6,5 +6,6 @@ mainApp.controller('identificationController', function ($scope, $http, $state, 
 
     $scope.submitForm = function() {
         AuthService.login($scope.username, $scope.password);
+        $state.go('dashboard');
     };
 });

@@ -4,6 +4,7 @@
 mainApp.controller('registerController', function ($scope, RegisterService) {
     $scope.submitForm = function () {
         RegisterService.register($scope.username, $scope.password);
+        $state.go('payment');
     };
 });
 

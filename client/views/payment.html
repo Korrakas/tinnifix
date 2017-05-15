@@ -2,11 +2,28 @@
 	<div class="btn_style bg5">
 		<h4>Choisir son abonnement</h4>
     </div>
-    <div class="well" style="background-color: rgba(255, 255, 255, 0.18); margin-bottom: 5%; padding-bottom: 0;">
+    <div class="well" style="background-color: rgba(255, 255, 255, 0.18); margin-bottom: 5%;">
          <div class="row white">
              <div class="block">
-                <div class="col-xs-12 col-sm-6">
-                    <ul class="pricing p-yel">
+                 <div class="col-xs-12 col-sm-4">
+                     <ul class="pricing p-green" ng-class="{'activeChoice': activeC0 == true, 'inactiveChoice' : (activeC1 || activeC2) == true}">
+                         <li>
+                             <img src="http://bread.pp.ua/n/settings_g.svg">
+                             <big>Gratuit</big>
+                         </li>
+                         <li>Placeholder placeholding</li>
+                         <li>Placeholder placeholding</li>
+                         <li>
+                             <h3>Gratuit</h3>
+                             <span>No time limit</span>
+                         </li>
+                         <li>
+                             <button ng-click="clickC0()">Join Now</button>
+                         </li>
+                     </ul>
+                 </div>
+                <div class="col-xs-12 col-sm-4">
+                    <ul class="pricing p-yel" ng-class="{'activeChoice': activeC1 == true, 'inactiveChoice' : (activeC0 || activeC2) == true}">
                         <li>
                             <img src="http://bread.pp.ua/n/settings_y.svg" alt="">
                             <big>Good</big>
@@ -18,12 +35,12 @@
                             <span>per month</span>
                         </li>
                         <li>
-                            <button>Join Now</button>
+                            <button ng-click="clickC1()">Join Now</button>
                         </li>
                     </ul>
                 </div>
-                <div class="col-xs-12 col-sm-6">
-                    <ul class="pricing p-red">
+                <div class="col-xs-12 col-sm-4">
+                    <ul class="pricing p-red" ng-class="{'activeChoice': activeC2 == true, 'inactiveChoice' : (activeC0 || activeC1) == true}">
                         <li>
                             <img src="http://bread.pp.ua/n/settings_r.svg" alt="">
                             <big>Ultima</big>
@@ -35,11 +52,14 @@
                             <span>per month</span>
                         </li>
                         <li>
-                            <button>Join Now</button>
+                            <button ng-click="clickC2()">Join Now</button>
                         </li>
                     </ul>
                 </div>
              </div>
          </div>
+        <div class="buttons" style="margin-bottom: 0; margin-top: 0">
+            <button class="bg5" ng-click="ContinuePayment()">Continuer</button>
+        </div>
     </div>
 </div>

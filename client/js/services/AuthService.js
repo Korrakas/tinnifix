@@ -64,7 +64,6 @@ mainApp.factory('AuthService', function ($http, $state) {
         }).then(function (response) {
             isAuth = true;
             user = response.data;
-            $state.go('dashboard');
             console.log(response);
         }, function (response) {
             console.log(response);

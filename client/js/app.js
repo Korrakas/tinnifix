@@ -26,6 +26,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'payment.html',
             controller: 'paymentController'
         })
+        .state('infoPayment', {
+            url: '/',
+            templateUrl: prefixURL + 'infoPayment.html',
+            controller: 'paymentController'
+        })
         .state('subscribe', {
             url: '/subscribe',
             templateUrl: prefixURL + 'subscribe.html',
