@@ -2,7 +2,7 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('StepsAssessmentController', function ($scope, $state, AuthService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, AuthService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
 
     $scope.submitForm = function () {
         assessment_data = ExtendedFormService.get_data();
