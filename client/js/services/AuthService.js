@@ -16,14 +16,19 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
         }).then(function (response) {
             AuthService.login(email, password);
             soundData = {id: response.data.id, frequence: ExtendedFormService.get_data().frequence};
-            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
-                console.log('gene OK')
+            $http({
+                method: 'POST',
+                url: '/sound-api/gen/',
+                data: soundData,
+                contentType: 'application/json'
+            }).then(function (result) {
+                console.log('gene OK');
             }, function (e) {
                 console.log('gene NKO');
             });
         }, function (response) {
-            window.alert(response.data);
             console.log(response);
+            window.alert(response.data.username);
         });
     };
 
