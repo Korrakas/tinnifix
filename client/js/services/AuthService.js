@@ -8,13 +8,14 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
     var Service = {};
 
     Service.register = function (reg_data) {
+        console.log(reg_data);
         $http({
             method: 'POST',
             url: '/data-api/register/',
             data: reg_data,
             contentType: 'application/json'
         }).then(function (response) {
-            AuthService.login(email, password);
+            AuthService.login(reg_data.username, reg_data.password);
             soundData = {id: response.data.id, frequence: ExtendedFormService.get_data().frequence};
             $http({
                 method: 'POST',
