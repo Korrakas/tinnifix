@@ -31,7 +31,7 @@ class RegisterView(APIView):
         if serialized_data.is_valid():
             if not request.user.is_anonymous():
                 user = request.user
-                #user.update(serialized_data.data)
+                # user.update(serialized_data.data)
             else:
                 user = serialized_data.save()
             user.set_password(password)
@@ -39,6 +39,17 @@ class RegisterView(APIView):
             return Response()
         else:
             return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ChangePasswordView(APIView):
+    authentication_classes = (SessionAuthentication,)
+
+    def post(self, request):
+        if request.user.is_authenticated():
+            if request.user.check_password(request.data['old_password']):
+                pass
+                # TODO !!!
+
 
 class UserView(APIView):
     authentication_classes = (SessionAuthentication,)
