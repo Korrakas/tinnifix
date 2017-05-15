@@ -1,10 +1,9 @@
 /**
  * Created by liliandelaveau on 09/05/2017.
  */
-mainApp.controller('registerController', function ($scope, RegisterService) {
+mainApp.controller('registerController', function ($scope, RegisterService, $state) {
     $scope.submitForm = function () {
         RegisterService.register($scope.username, $scope.password);
-        $state.go('payment');
     };
 });
 
