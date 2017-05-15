@@ -29,14 +29,10 @@ class RegisterView(APIView):
         password = user_data['password']
         serialized_data = serializers.UserSerializer(data=user_data)
         if serialized_data.is_valid():
-            if not request.user.is_anonymous():
-                user = request.user
-                # user.update(serialized_data.data)
-            else:
-                user = serialized_data.save()
+            user = serialized_data.save()
             user.set_password(password)
             user.save()
-            return Response()
+            return Response(data=serialized_data.data)
         else:
             return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
 

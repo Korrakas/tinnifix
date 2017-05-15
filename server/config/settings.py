@@ -125,6 +125,7 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = (
     os.path.join(BASE_DIR, 'client'),
     os.path.join(BASE_DIR, 'bower_components'),
+    #os.path.join(BASE_DIR, 'static')
 
 )
 
