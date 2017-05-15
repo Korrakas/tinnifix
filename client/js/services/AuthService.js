@@ -16,8 +16,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
         }).then(function (response) {
             console.log(response);
             AuthService.login(email, password);
-            local_user = response.data.id;
-            soundData = {id: response.data.id, frequence: ExtendedFormService.getData().freqslider.value};
+            soundData = {id: response.data.id, frequence: ExtendedFormService.getData().frequence};
             $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
                 console.log('gene ok')
             }, function (e) {
