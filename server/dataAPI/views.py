@@ -7,9 +7,6 @@ from rest_framework.views import APIView
 
 from . import authentication
 from . import serializers
-from .models import TinnitusAssessment
-from .serializers import TinnitusAssessmentSerializer
-
 
 
 class RegisterView(APIView):
@@ -18,14 +15,16 @@ class RegisterView(APIView):
         user_data = request.data
         user_data['email'] = user_data['username']
         password = user_data['password']
-        serialized_data = serializers.UserSerializer(data=user_data)
-        if serialized_data.is_valid():
-            user = serialized_data.save()
+        user_serializer = serializers.UserSerializer(data=user_data)
+        profile_serializer = serializers.ProfileSerializer(data=user_data)
+        if user_serializer.is_valid() & profile_serializer.is_valid():
+            user = user_serializer.save()
+            profile_serializer.save()
             user.set_password(password)
             user.save()
-            return Response(data=serialized_data.data)
+            return Response(data=(user_serializer.data + profile_serializer.data))
         else:
-            return Response(data=serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(data=profile_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 class ChangePasswordView(APIView):
@@ -75,9 +74,7 @@ class AuthView(APIView):
         return Response({})
 
 
-
-
-class TinnitusAssessmentView(APIView): # TODO BROKEN
+class TinnitusAssessmentView(APIView):  # TODO BROKEN
     def post(self, request):
         # extraction de la requête
         assessment_data = request.data['assessment']
@@ -87,12 +84,12 @@ class TinnitusAssessmentView(APIView): # TODO BROKEN
         user = User.objects.get(**patient_data)
 
         # on crée l'assessment en BDD, en incluant le lien vers le patient.
-        #assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
+        # assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
 
         # Ajout de l'évenement "assessment"
-        #Event.objects.create(patient=patient, action="a realisé un assessment")
+        # Event.objects.create(patient=patient, action="a realisé un assessment")
 
         # on retourne l'objet sérialisé
-        #assessment_serialized = TinnitusAssessmentSerializer(assessment).data
-        #return Response(assessment_serialized)
+        # assessment_serialized = TinnitusAssessmentSerializer(assessment).data
+        # return Response(assessment_serialized)
         return Response(status=status.HTTP_503_SERVICE_UNAVAILABLE)
