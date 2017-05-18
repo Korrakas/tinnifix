@@ -25,9 +25,7 @@ mainApp.controller('paymentController', function ($scope, $state) {
    $scope.ContinuePayment = function () {
         if ($scope.activeC0)
             $state.go('dashboard');
-        else {
+        else
             $state.go('infoPayment');
-            window.alert("else");
-        }
    }
 });
