@@ -27,7 +27,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             controller: 'paymentController'
         })
         .state('infoPayment', {
-            url: '/',
+            url: '/tmp',
             templateUrl: prefixURL + 'infoPayment.html',
             controller: 'paymentController'
         })
