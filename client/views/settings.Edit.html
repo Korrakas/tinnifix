@@ -13,10 +13,11 @@
             </li>
             <li><span><p><strong>Année de naissance :</strong></p></span>
                 <span>{{user.birthdate}}</span>
+                <span><input id="edit_birthdate" type="text" class="form-control" ng-model="user.last_name" maxlength="4" capitalize-first numbers-only></span>
             </li>
             <li><span><p><strong>Sexe :</strong></p></span>
                 <span>{{user.sex}}</span>
-                <span><select class="form-control" id="edit_sex" ng-model="">
+                <span><select class="form-control" id="edit_sex" ng-model="user.gender">
                         <option>Homme</option>
                         <option>Femme</option>
                         <option>Non binaire</option>
@@ -27,6 +28,11 @@
             <!-- PERSONNAL INFORMATIONS -->
             <li style="text-transform: capitalize;"><span><p><strong>Pays :</strong></p></span>
                 <span>{{user.country}}</span>
+                <span><input id="edit_country" type="text" class="form-control" ng-model="user.country" capitalize-first></span>
+            </li>
+            <li style="text-transform: capitalize;"><span><p><strong>Pays :</strong></p></span>
+                <span>{{user.phone}}</span>
+                <span><input id="edit_phone" type="text" class="form-control" ng-model="user.phone" maxlength="15" capitalize-first numbers-only></span>
             </li>
 
             <li><hr/></li>
