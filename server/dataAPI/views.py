@@ -11,20 +11,21 @@ from . import serializers
 
 class RegisterView(APIView):
     def post(self, request):
-        print(request.data)
+        # print(request.data)
         user_data = request.data
         user_data['email'] = user_data['username']
         password = user_data['password']
         user_serializer = serializers.UserSerializer(data=user_data)
-        profile_serializer = serializers.ProfileSerializer(data=user_data)
-        if user_serializer.is_valid() & profile_serializer.is_valid():
+        if user_serializer.is_valid():
             user = user_serializer.save()
-            profile_serializer.save()
+            profile_serializer = serializers.ProfileSerializer(data=user_data, instance=user.profile)
+            if profile_serializer.is_valid():
+                profile_serializer.save()
             user.set_password(password)
             user.save()
-            return Response(data=(user_serializer.data + profile_serializer.data))
+            return Response(data=(user_serializer.data))
         else:
-            return Response(data=profile_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 class ChangePasswordView(APIView):
