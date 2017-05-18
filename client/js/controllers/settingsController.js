@@ -9,11 +9,13 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
 
     RegisterService.getData().then(
         function(response) {
+            console.log(response.data);
             $scope.user = response.data;
         }
     );
 
     $scope.submitForm = function () {
+        console.log($scope.user.gender);
         RegisterService.update($scope.user);
         $state.go('settings.Validate');
     };
