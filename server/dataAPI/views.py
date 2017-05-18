@@ -7,19 +7,9 @@ from rest_framework.views import APIView
 
 from . import authentication
 from . import serializers
-from .models import Patient, Event, Connexion, TinnitusAssessment
-from .serializers import ConnexionSerializer, PatientSerializer, TinnitusAssessmentSerializer, EventSerializer
+from .models import TinnitusAssessment
+from .serializers import TinnitusAssessmentSerializer
 
-
-class ConnexionView(APIView):
-    authentication_classes = (SessionAuthentication,)
-
-    def post(self, request):
-        print(request.user)
-        connexion_data = request.data['connexion']
-        connexion = Connexion.objects.create(ip=connexion_data['ip'])
-        connexion_serialized = ConnexionSerializer(connexion).data
-        return Response(connexion_serialized)
 
 
 class RegisterView(APIView):
@@ -85,68 +75,24 @@ class AuthView(APIView):
         return Response({})
 
 
-class PatientView(APIView):
-    def post(self, request):
-        # Extraction de la requete
-        patient_data = request.data['patient']
-        connexion_data = request.data['connexion']
-
-        # Données du modèle
-        email = patient_data['email']
-
-        # get or create Patient
-        try:
-            patient = Patient.objects.get(email=email)
-        except:
-            patient = Patient.objects.create(email=email)
-
-        # on relie la connexion du patient au patient
-        connexion = Connexion.objects.get(id=connexion_data['id'])
-        patient.connexions.add(connexion)
-
-        # ajout de l'évenement "connexion"
-        Event.objects.create(patient=patient, action="se connecte")
-
-        # on retourne l'objet sérialisé
-        patient_serialized = PatientSerializer(patient).data
-        return Response(patient_serialized)
 
 
-class TinnitusAssessmentView(APIView):
+class TinnitusAssessmentView(APIView): # TODO BROKEN
     def post(self, request):
         # extraction de la requête
         assessment_data = request.data['assessment']
         patient_data = request.data['patient']
 
         # on récupère le patient qui vient de faire l'assessment
-        patient = Patient.objects.get(**patient_data)
+        user = User.objects.get(**patient_data)
 
         # on crée l'assessment en BDD, en incluant le lien vers le patient.
-        assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
+        #assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
 
         # Ajout de l'évenement "assessment"
-        Event.objects.create(patient=patient, action="a realisé un assessment")
+        #Event.objects.create(patient=patient, action="a realisé un assessment")
 
         # on retourne l'objet sérialisé
-        assessment_serialized = TinnitusAssessmentSerializer(assessment).data
-        return Response(assessment_serialized)
-
-
-class EventView(APIView):
-    def post(self, request):
-        # extraction de la requête
-        patient_data = request.data['patient']
-        event_data = request.data['event']
-
-        # Données du modèle
-        action = event_data['action']
-
-        # récup patient
-        patient = Patient.objects.get(patient_data['id'])
-
-        # création de l'event
-        event = Event.objects.create(patient=patient, action=action)
-
-        # on retourne l'objet serialisé
-        event_serialized = EventSerializer(event).data
-        return Response(event_serialized)
+        #assessment_serialized = TinnitusAssessmentSerializer(assessment).data
+        #return Response(assessment_serialized)
+        return Response(status=status.HTTP_503_SERVICE_UNAVAILABLE)
