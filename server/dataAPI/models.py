@@ -1,29 +1,32 @@
-from django.db import models
+import time
+
 from django.contrib.auth.models import User
+from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
-class Connexion(models.Model):
-    ip = models.GenericIPAddressField()
-    datetime = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return str(self.ip)
-
-class UserProfile(models.Model):
+class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     birthdate = models.CharField(max_length=10, blank=True)
     phone = models.CharField(max_length=16, blank=True)
+    country = models.CharField(max_length=50, blank=True)
 
-# class Patient(models.Model):
-#     email = models.EmailField()
-#     connexions = models.ManyToManyField(Connexion)
-#     created = models.DateTimeField(auto_now_add=True)
-#
-#     def __str__(self):
-#         return str(self.email)
+
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        p = Profile.objects.create(user=instance)
+        p.save()
+
+
+@receiver(post_save, sender=User)
+def save_user_profile(sender, instance, **kwargs):
+    instance.profile.save()
 
 
 class TinnitusAssessment(models.Model):
-    patient = models.ForeignKey(Patient)
+    user = models.ForeignKey(User)
 
     type = models.CharField(max_length=20, default='undefined')  # TODO : un choices avec tonal/hissing
     typeOther = models.CharField(max_length=20)
@@ -46,12 +49,3 @@ class TinnitusAssessment(models.Model):
     gene = models.IntegerField()
     evalVol = models.IntegerField()
     evalImpact = models.IntegerField()
-
-class Event(models.Model):
-    patient = models.ForeignKey(Patient)
-
-    action = models.CharField(max_length=100)
-    created = models.DateTimeField(auto_now_add=True)
-
-
-
