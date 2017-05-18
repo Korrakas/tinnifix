@@ -8,7 +8,9 @@ mainApp.controller('registerController', function ($scope, RegisterService, $sta
             password: $scope.password,
             first_name: $scope.first_name,
             last_name: $scope.last_name,
-            adress1: $scope.adressline1
+            birthdate: $scope.birthdate,
+            phone: $scope.phone,
+            country: $scope.country
         };
         RegisterService.register(reg_data);
     };

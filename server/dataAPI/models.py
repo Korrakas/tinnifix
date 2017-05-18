@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.contrib.auth.models import User
 
 class Connexion(models.Model):
     ip = models.GenericIPAddressField()
@@ -8,14 +8,18 @@ class Connexion(models.Model):
     def __str__(self):
         return str(self.ip)
 
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    birthdate = models.CharField(max_length=10, blank=True)
+    phone = models.CharField(max_length=16, blank=True)
 
-class Patient(models.Model):
-    email = models.EmailField()
-    connexions = models.ManyToManyField(Connexion)
-    created = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return str(self.email)
+# class Patient(models.Model):
+#     email = models.EmailField()
+#     connexions = models.ManyToManyField(Connexion)
+#     created = models.DateTimeField(auto_now_add=True)
+#
+#     def __str__(self):
+#         return str(self.email)
 
 
 class TinnitusAssessment(models.Model):
