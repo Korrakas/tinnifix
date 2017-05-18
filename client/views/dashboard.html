@@ -17,26 +17,10 @@
 			</div>
 		</div>
 	</div>
-	<div class="grids_left">
-		<div class="grid_left">
-			<p>[Placeholder]</p>
-			<span>345</span>
-		</div>
-		<div class="grid_left">
-			<p>[Placeholder]</p>
-			<span>BeepBeep</span>
-		</div>
-		<div class="clear"></div>
-		<div class="follow">
-			<a href="#">[Placeholder]</a>
-		</div>
-	</div>
 	<div class="menu_box_list">
 		<ul>
-			<li><a ui-sref="settings"><span>Paramètres</span> <i class="settings"> </i><div class="clear"></div> </a></li>
-			<li><a href="#"><span>[Placeholder]</span> <i class="location"> </i><div class="clear"></div> </a></li>
-			<li class="active"><a href="#"><span>[Placeholder]</span> <i class="favorite"> </i><div class="clear"></div> </a></li>
-			<li><a href="#"><span>[Placeholder]</span> <i class="food"> </i><div class="clear"></div> </a></li>
+			<li><a ui-sref="settings.Personnal"><span>Paramètres</span> <i class="settings"> </i><div class="clear"></div> </a></li>
+			<li><a ui-sref="SoundPage.DefaultState"><span>Ecoute</span> <i class="location"> </i><div class="clear"></div> </a></li>
 		</ul>
 		<div class="clear"></div>
 	</div>
@@ -48,52 +32,7 @@
 	<calendar selected="day" style="border-radius: 10px;"></calendar>
 </div>
 
-<!-- Graph -->
-
-<div class="grid1_of_3 left">
-	<div class="btn_style bg5">
-		<h4>[Placeholder]</h4>
-	</div>
-	<div class="chart">
-		<canvas id="canvas" width="345px"  height="200px" style="margin-top: 0px; border: none; padding: 15px;"></canvas>
-		<script>
-			var lineChartData = {
-			labels : ["January","February","March","April","May","June","July","August","September","October","November","December"],
-			datasets : [{
-			    fillColor : "rgba(220,220,220,0.5)",
-				strokeColor : "rgba(220,220,220,1)",
-				pointColor : "rgba(220,220,220,1)",
-				pointStrokeColor : "#fff",
-				data : [65,59,90,81,56,55,40]
-				},
-				{
-				fillColor : "rgba(151,187,205,0.5)",
-				strokeColor : "rgba(151,187,205,1)",
-				pointColor : "rgba(151,187,205,1)",
-				pointStrokeColor : "#fff",
-				data : [28,48,40,19,96,27,100]
-				}]}
-				var myLine = new Chart(document.getElementById("canvas").getContext("2d")).Line(lineChartData);
-		</script>
-	</div>
-</div>
-
-<div class="grid1_of_3 left">
-	<div class="grid15_of_3 left">
-		<button type="button" class="btn btn-dashboard btn-listen" ui-sref="SoundPage.DefaultState">
-			<img src="static/css/images/listen.png" style="margin-top: 10%">
-			<p style="margin-bottom: 5%">Page d'écoute</p>
-		</button>
-	</div>
-	<div class="grid15_of_3">
-		<button type="button" class="btn btn-dashboard btn-lol">
-			<img src="static/css/images/cone64.png" style="margin-top: 10%">
-			<p style="margin-bottom: 5%">Placeholder</p>
-		</button>
-	</div>
-</div>
-
-<div class="grid1_of_3 left">
+<div class="grid1_of_3 left" style="margin-top: 1.4%;">
     <ul class="pricing p-blue">
         <li>
             <img src="static/css/images/puzzle4-128.png">
