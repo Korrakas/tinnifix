@@ -5,44 +5,55 @@
             <!-- PERSONNAL INFORMATIONS -->
             <li style="text-transform: capitalize;"><span><p><strong>Prénom :</strong></p></span>
                 <span>{{user.first_name}}</span>
-                <span><input id="edit_first_name" type="text" class="form-control" ng-model="user.first_name" capitalize-first></span>
+                <span><input id="edit_first_name" type="text" class="form-control" ng-model="user.first_name"
+                             capitalize-first></span>
             </li>
             <li style="text-transform: capitalize;"><span><p><strong>Nom :</strong></p></span>
                 <span>{{user.last_name}}</span>
-                <span><input id="edit_last_name" type="text" class="form-control" ng-model="user.last_name" capitalize-first></span>
+                <span><input id="edit_last_name" type="text" class="form-control" ng-model="user.last_name"
+                             capitalize-first></span>
             </li>
             <li><span><p><strong>Année de naissance :</strong></p></span>
                 <span>{{user.birthdate}}</span>
-                <span><input id="edit_birthdate" type="text" class="form-control" ng-model="user.birthdate" maxlength="4" capitalize-first numbers-only></span>
+                <span><input id="edit_birthdate" type="text" class="form-control" ng-model="user.birthdate"
+                             maxlength="4" capitalize-first numbers-only></span>
             </li>
             <li><span><p><strong>Sexe :</strong></p></span>
-                <span>{{user.sex}}</span>
+                <span>{{user.gender}}</span>
                 <span><select class="form-control" id="edit_sex" ng-model="user.gender">
-                        <option>Homme</option>
-                        <option>Femme</option>
-                        <option>Non binaire</option>
+                        <option value="Homme">Homme</option>
+                        <option value="Femme">Femme</option>
+                        <option value="Non-binaire">Non binaire</option>
                 </select></span>
             </li>
 
-            <li><hr/></li>
+            <li>
+                <hr/>
+            </li>
             <!-- PERSONNAL INFORMATIONS -->
             <li style="text-transform: capitalize;"><span><p><strong>Pays :</strong></p></span>
                 <span>{{user.country}}</span>
-                <span><input id="edit_country" type="text" class="form-control" ng-model="user.country" capitalize-first></span>
+                <span><input id="edit_country" type="text" class="form-control" ng-model="user.country"
+                             capitalize-first></span>
             </li>
             <li style="text-transform: capitalize;"><span><p><strong>Pays :</strong></p></span>
                 <span>{{user.phone}}</span>
-                <span><input id="edit_phone" type="text" class="form-control" ng-model="user.phone" maxlength="15" capitalize-first numbers-only></span>
+                <span><input id="edit_phone" type="text" class="form-control" ng-model="user.phone" maxlength="15"
+                             capitalize-first numbers-only></span>
             </li>
 
-            <li><hr/></li>
+            <li>
+                <hr/>
+            </li>
             <!-- ACCOUNT INFORMATIONS -->
             <li><span><p><strong>Email :</strong></p></span>
                 <span>{{user.username}}</span>
                 <span><input id="edit_username" type="email" class="form-control" ng-model="user.username"></span>
             </li>
 
-            <li><hr/></li>
+            <li>
+                <hr/>
+            </li>
         </ul>
         <div style="text-align: center">
             <div class="buttons">

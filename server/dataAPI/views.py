@@ -47,15 +47,16 @@ class UserView(APIView):
         else:
             daten = serializers.UserSerializer(request.user).data
             daten.update(serializers.ProfileSerializer(request.user.profile).data)
-            print(daten)
             return Response(data=daten)
 
     def post(self, request):
         if request.user.is_authenticated():
+            print(request.data)
             user = User.objects.get(username=request.user)
             user_seri = serializers.UserSerializer(user, data=request.data, partial=True)
             profil_seri = serializers.ProfileSerializer(user.profile, data=request.data, partial=True)
             if user_seri.is_valid() & profil_seri.is_valid():
+                profil_seri.save()
                 user_seri.save()
                 return Response()
             else:

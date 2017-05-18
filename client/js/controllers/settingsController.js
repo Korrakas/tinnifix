@@ -15,7 +15,8 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
     );
 
     $scope.submitForm = function () {
-        console.log($scope.user.gender);
+        console.log($scope.user.birthdate);
+        console.log($scope.user);
         RegisterService.update($scope.user);
         $state.go('settings.Validate');
     };

@@ -8,7 +8,6 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
     var Service = {};
 
     Service.register = function (reg_data) {
-        console.log(reg_data);
         $http({
             method: 'POST',
             url: '/data-api/register/',
@@ -35,6 +34,7 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Extende
     };
 
     Service.update = function (modified_data) {
+        console.log(modified_data);
         $http({
             method: 'POST',
             url: '/data-api/users/',
