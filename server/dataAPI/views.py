@@ -45,7 +45,10 @@ class UserView(APIView):
         if request.user.is_anonymous():
             return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
-            return Response(data=serializers.UserSerializer(request.user).data)
+            daten = serializers.UserSerializer(request.user).data
+            daten.update(serializers.ProfileSerializer(request.user.profile).data)
+            print(daten)
+            return Response(data=daten)
 
     def post(self, request):
         if request.user.is_authenticated():
