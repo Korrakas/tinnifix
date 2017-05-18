@@ -2,13 +2,18 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('boardController', function ($scope, $http, AuthService, $state) {
+mainApp.controller('boardController', function ($scope, $http, AuthService, $state, RegisterService) {
     if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
     $scope.day = moment();
 
-    $scope.user = AuthService.getUser();
+    RegisterService.getData().then(
+        function(response) {
+            console.log(response.data);
+            $scope.user = response.data;
+        }
+    );
 });
 
 mainApp.directive("calendar", function () {
