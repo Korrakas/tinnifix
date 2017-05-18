@@ -9,7 +9,6 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
 
     RegisterService.getData().then(
         function(response) {
-            console.log(response);
             $scope.user = response.data;
         }
     );
