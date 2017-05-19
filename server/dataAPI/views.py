@@ -77,25 +77,14 @@ class AuthView(APIView):
 
     def delete(self, request, *args, **kwargs):
         logout(request)
-        return Response({})
+        return Response()
 
 
-class TinnitusAssessmentView(APIView):  # TODO BROKEN
+class TinnitusEvaluationView(APIView):
     def post(self, request):
-        # extraction de la requête
-        assessment_data = request.data['assessment']
-        patient_data = request.data['patient']
 
-        # on récupère le patient qui vient de faire l'assessment
-        user = User.objects.get(**patient_data)
+        eval_seri = serializers.TinnitusEvaluationSerializer(data=request.data)
+        eval_seri.user = request.user
 
-        # on crée l'assessment en BDD, en incluant le lien vers le patient.
-        # assessment = TinnitusAssessment.objects.create(patient=patient, **assessment_data)
 
-        # Ajout de l'évenement "assessment"
-        # Event.objects.create(patient=patient, action="a realisé un assessment")
-
-        # on retourne l'objet sérialisé
-        # assessment_serialized = TinnitusAssessmentSerializer(assessment).data
-        # return Response(assessment_serialized)
         return Response(status=status.HTTP_503_SERVICE_UNAVAILABLE)

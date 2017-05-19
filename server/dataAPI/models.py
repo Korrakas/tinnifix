@@ -26,10 +26,10 @@ def save_user_profile(sender, instance, **kwargs):
     instance.profile.save()
 
 
-class TinnitusAssessment(models.Model):
+class TinnitusEvaluation(models.Model):
     user = models.ForeignKey(User)
 
-    type = models.CharField(max_length=20, default='undefined')  # TODO : un choices avec tonal/hissing
+    type = models.CharField(max_length=20, default='undefined')
     typeOther = models.CharField(max_length=20)
     side = models.CharField(max_length=20)
     temp = models.CharField(max_length=20)
