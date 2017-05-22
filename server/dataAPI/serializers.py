@@ -10,7 +10,7 @@ class TinnitusEvaluationSerializer(serializers.ModelSerializer):  # TODO : à fi
                   'hypac', 'frequence', 'volume', 'qualFocus',
                   'qualSleep', 'qualSlack', 'qualWork', 'qualSport',
                   'qualEat', 'qualSocial', 'cons', 'gene', 'evalVol',
-                  'evalImpact')
+                  'evalImpact', 'created_at')
 
 
 class UserSerializer(serializers.ModelSerializer):

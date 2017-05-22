@@ -29,7 +29,6 @@ class TinnitusEvaluation(models.Model):
     user = models.ForeignKey(User)
 
     type = models.CharField(max_length=20, default='undefined')
-    typeOther = models.CharField(max_length=20, blank=True, null=True)
     side = models.CharField(max_length=20, blank=True, null=True)
     temp = models.CharField(max_length=20, blank=True, null=True)
     hypac = models.CharField(max_length=20, blank=True, null=True)
@@ -47,3 +46,4 @@ class TinnitusEvaluation(models.Model):
     gene = models.IntegerField(blank=True, null=True)
     evalVol = models.IntegerField(blank=True, null=True)
     evalImpact = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
