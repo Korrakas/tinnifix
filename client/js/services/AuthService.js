@@ -57,8 +57,10 @@ mainApp.factory('AuthService', function ($http, $state, TinnitusEvaluationServic
     Service.pay = function () {
         $http({
             method: 'POST',
-            url: '/user/pay/'
+            url: '/data-api/users/pay/',
+            data: ''
         }).then(function (response) {
+            console.log("Hello from payservice");
             console.log(response.data);
         }, function (response) {
             console.log(response);
