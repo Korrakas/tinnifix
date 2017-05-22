@@ -40,8 +40,13 @@ class ChangePasswordView(APIView):
 
 
 class PaymentView(APIView):
-    def post(self):
-        pass
+    def post(self, request):
+        if request.user.is_authenticated():
+            user = User.objects.get(username=request.user)
+            user.profile.hasPayed = not user.profile.hasPayed
+            return Response(data=user.profile.hasPayed)
+        else:
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
 
 
 class UserView(APIView):

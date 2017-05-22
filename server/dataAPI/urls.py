@@ -5,5 +5,6 @@ from .views import *
 urlpatterns = [
     url(r'^tinnitus-eval/$', TinnitusEvaluationView.as_view()),
     url(r'^register/$', RegisterView.as_view()),
-    url(r'^users/', UserView.as_view())
+    url(r'^users/', UserView.as_view()),
+    url(r'^users/pay/', PaymentView.as_view())
 ]

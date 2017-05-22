@@ -54,5 +54,16 @@ mainApp.factory('AuthService', function ($http, $state, TinnitusEvaluationServic
         return user;
     };
 
+    Service.pay = function () {
+        $http({
+            method: 'POST',
+            url: '/user/pay/'
+        }).then(function (response) {
+            console.log(response.data);
+        }, function (response) {
+            console.log(response);
+        });
+    };
+
     return Service;
 });
