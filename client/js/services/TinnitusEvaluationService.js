@@ -20,6 +20,7 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
             contentType: 'application/json'
         }).then(function (response) {
             latest_eval = response.data;
+            console.log(response);
         }, function(response){
             console.log("Erreur");
             console.log(response);

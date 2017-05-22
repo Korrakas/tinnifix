@@ -38,6 +38,9 @@ class ChangePasswordView(APIView):
                 pass
                 # TODO !!!
 
+class PaymentView(APIView):
+    def post(self):
+        pass
 
 class UserView(APIView):
     authentication_classes = (SessionAuthentication,)
@@ -92,5 +95,5 @@ class TinnitusEvaluationView(APIView):
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=request.data)
         if eval_seri.is_valid():
             eval_seri.save()
-            return Response()
+            return Response(eval_seri.data)
         return Response(status=status.HTTP_400_BAD_REQUEST)

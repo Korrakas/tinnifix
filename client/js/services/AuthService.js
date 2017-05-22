@@ -23,6 +23,9 @@ mainApp.factory('AuthService', function ($http, $state, TinnitusEvaluationServic
             if (TinnitusEvaluationService.isOngoingEval()) { // Check if an Eval was waiting approval
                 TinnitusEvaluationService.sendTinnitusEval(); // launch it if it's the case.
             }
+
+            TinnitusEvaluationService.getLatestEval(); // On force l'acquisition de la dernière évaluation.
+
             $state.go('dashboard');
             console.log(response);
         }, function (response) {
