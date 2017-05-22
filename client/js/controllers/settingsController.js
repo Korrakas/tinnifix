@@ -2,7 +2,7 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('settingsController', function ($scope, AuthService, $state, RegisterService) {
+mainApp.controller('settingsController', function ($scope, AuthService, $state, RegisterService, TinnitusEvaluationService) {
     if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
@@ -13,6 +13,10 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
             $scope.user = response.data;
         }
     );
+
+    last_eval = TinnitusEvaluationService.getLatestEval();
+    console.log('Here should be last eval v');
+    console.log(last_eval);
 
     $scope.submitForm = function () {
         console.log($scope.user.birthdate);
