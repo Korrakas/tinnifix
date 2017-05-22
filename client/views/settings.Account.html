@@ -1,11 +1,11 @@
 <div class="btn_style bg5"><h4 style="margin-top: 0">Informations du compte</h4></div>
 <div class="well">
-    <div class="premium_flag">
+    <div class="premium_flag" ng-show="user.hasPayed == true">
         <img src="static/css/images/premium.png" style="position: absolute; top: -13px; left: -10px"/>
         <h4 style="color: gold; position: absolute; top: -14px; left: 60px; font-size: 25px; text-shadow: 6px 6px 8px #333">Membre Premium</h4>
     </div>
     <a ui-sref="payment">
-        <div class="free_flag">
+        <div class="free_flag" ng-show="user.hasPayed == false">
             <img src="static/css/images/free.png" style="position: absolute; top: -13px; left: -10px"/>
             <h4 style="color: white; position: absolute; top: -25px; left: 60px; font-size: 25px; text-shadow: 6px 6px 8px #333">Membre Gratuit</h4>
             <p style="color: white; position: absolute; top: 15px; left: 62px; font-size: smaller">Cliquez ici pour vous abonner.</p>

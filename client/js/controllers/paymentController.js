@@ -1,4 +1,4 @@
-mainApp.controller('paymentController', function ($scope, $state) {
+mainApp.controller('paymentController', function ($scope, $state, AuthService) {
    $scope.ToConnect = function () {
        $state.go('identification');
    };
@@ -25,7 +25,9 @@ mainApp.controller('paymentController', function ($scope, $state) {
    $scope.ContinuePayment = function () {
         if ($scope.activeC0)
             $state.go('dashboard');
-        else
+        else {
+            AuthService.pay();
             $state.go('infoPayment');
+        }
    };
 });
