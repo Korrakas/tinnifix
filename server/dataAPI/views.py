@@ -38,9 +38,11 @@ class ChangePasswordView(APIView):
                 pass
                 # TODO !!!
 
+
 class PaymentView(APIView):
     def post(self):
         pass
+
 
 class UserView(APIView):
     authentication_classes = (SessionAuthentication,)
@@ -92,8 +94,51 @@ class TinnitusEvaluationView(APIView):
 
     def post(self, request):
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
-        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=request.data)
+        formatted_data = transforme(request.data)
+        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=formatted_data)
         if eval_seri.is_valid():
             eval_seri.save()
             return Response(eval_seri.data)
+        else:
+            print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
+translation_dict = {
+    'type': {
+        0:'sifflement',
+        1:'bruit',
+        2:'autre'
+    },
+    'side': {
+        0:'gauche',
+        1:'droite',
+        2:'deux cotés'
+    },
+    'temp': {
+        0: 'en permanence',
+        1: 'par intermittence'
+    },
+    'hypac': {
+        0: 'oui',
+        1: 'non'
+    }
+}
+quals = ['qualFocus', 'qualSleep', 'qualSlack', 'qualWork', 'qualSport', 'qualEat', 'qualSocial']
+for label in quals:
+    translation_dict[label] = {
+        0: 'pas de gêne',
+        1: 'gêne',
+        2: 'empêche'
+    }
+
+import copy
+def transforme(data):
+    d = copy.deepcopy(data)
+    for key in d:
+        try:
+            d[key] = translation_dict[key][d[key]]
+        except KeyError: # si la donnée n'a pas besoin d'être changée, on n'y touche pas.
+            pass
+
+    return d
