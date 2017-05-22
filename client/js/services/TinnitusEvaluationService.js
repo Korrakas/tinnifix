@@ -11,6 +11,7 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
 
     Service.sendTinnitusEval = function(){
         ongoing_eval = false;
+        console.log("SEnding DATA");
         $http({
             method: 'POST',
             url: '/data-api/tinnitus-eval/',

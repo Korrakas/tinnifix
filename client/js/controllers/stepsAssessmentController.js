@@ -195,13 +195,14 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     };
 
     $scope.validation = function () {
-        TinnitusEvaluationService.pushEvalData($scope.assessment_data);
         $scope.submitForm();
-        if (!AuthService.isAuthenticated()) {
+        if (AuthService.isAuthenticated()) {
+            TinnitusEvaluationService.sendTinnitusEval();
+            $state.go('SoundPage.DefaultState');
+        }
+        else {
             $state.go('subscribe');
         }
-        else
-            $state.go('SoundPage.DefaultState');
     };
 
     $rootScope.$on('$stateChangeStart', // Quelle que soit la méthode de sortie de cet écran, on coupe l'oscillo.
