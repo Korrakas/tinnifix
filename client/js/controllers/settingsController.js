@@ -14,6 +14,8 @@ mainApp.controller('settingsController', function ($scope, AuthService, $state, 
         }
     );
 
+    console.log($state.current.name);
+
     last_eval = TinnitusEvaluationService.getLatestEval();
     console.log('Here should be last eval v');
     console.log(last_eval);
