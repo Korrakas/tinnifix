@@ -6,7 +6,7 @@ from .models import *
 class TinnitusEvaluationSerializer(serializers.ModelSerializer):  # TODO : à finir
     class Meta:
         model = TinnitusEvaluation
-        fields = ('type', 'typeOther', 'side', 'temp',
+        fields = ('type', 'side', 'temp',
                   'hypac', 'frequence', 'volume', 'qualFocus',
                   'qualSleep', 'qualSlack', 'qualWork', 'qualSport',
                   'qualEat', 'qualSocial', 'cons', 'gene', 'evalVol',
