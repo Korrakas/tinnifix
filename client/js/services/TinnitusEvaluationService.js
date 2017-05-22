@@ -25,8 +25,6 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
         });
     };
 
-
-
     Service.pushEvalData = function (ext_data) {
         ongoing_eval = true;
         Object.assign(local_eval_data, ext_data);
