@@ -82,8 +82,12 @@ class AuthView(APIView):
 
 
 class TinnitusEvaluationView(APIView):
+    def get(self, request):
+        evaluation = TinnitusEvaluation.objects.filter(user=request.user).latest('id')
+        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation)
+        return Response(eval_seri.data)
+
     def post(self, request):
-        print(request.data)
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=request.data)
         if eval_seri.is_valid():

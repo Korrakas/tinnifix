@@ -8,17 +8,18 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
     var Service = {};
     var local_eval_data = {};
     var ongoing_eval = false;
+    var latest_eval = {};
 
     Service.sendTinnitusEval = function(){
         ongoing_eval = false;
-        console.log("SEnding DATA");
+        console.log("Sending DATA");
         $http({
             method: 'POST',
             url: '/data-api/tinnitus-eval/',
             data: local_eval_data,
             contentType: 'application/json'
         }).then(function (response) {
-            console.log(response);
+            latest_eval = response.data;
         }, function(response){
             console.log("Erreur");
             console.log(response);
@@ -38,6 +39,19 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
 
     Service.isOngoingEval = function () {
         return ongoing_eval;
+    };
+
+    Service.getLatestEval = function () {
+        $http({
+            method: 'GET',
+            url: '/data-api/tinnitus-eval/'
+        }).then(function (response) {
+            latest_eval = response.data;
+        }, function(response){
+            console.log("Erreur");
+            console.log(response);
+        });
+        return latest_eval;
     };
 
     return Service;
