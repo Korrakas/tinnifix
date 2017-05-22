@@ -32,7 +32,7 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
     };
 
     Service.revealFrequency = function () {
-        return local_eval_data.freqslider.value;
+        return local_eval_data.frequence;
     };
 
     Service.isOngoingEval = function () {
