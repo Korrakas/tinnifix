@@ -53,23 +53,23 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('settings.Personnal', {
             templateUrl: prefixURL + 'settings.Personnal.html',
-            controller: 'settingsController'
+            //controller: 'settingsController'
         })
         .state('settings.Account', {
             templateUrl: prefixURL + 'settings.Account.html',
-            controller: 'settingsController'
+            //controller: 'settingsController'
         })
         .state('settings.Assessment', {
             templateUrl: prefixURL + 'settings.Assessment.html',
-            controller: 'settingsController'
+            //controller: 'settingsController'
         })
         .state('settings.Edit', {
             templateUrl: prefixURL + 'settings.Edit.html',
-            controller: 'settingsController'
+            //controller: 'settingsController'
         })
         .state('settings.Validate', {
             templateUrl: prefixURL + 'settings.Validate.html',
-            controller: 'settingsController'
+            //controller: 'settingsController'
         })
         .state('about', {
             url: '/about',
@@ -84,22 +84,22 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('assessment.Step1', {
             url: '/step1',
             templateUrl: prefixURL + 'assessment.Step1.html',
-            controller: 'StepsAssessmentController'
+            //controller: 'StepsAssessmentController'
         })
         .state('assessment.Step2', {
             url: '/step2',
             templateUrl: prefixURL + 'assessment.Step2.html',
-            controller: 'StepsAssessmentController'
+            //controller: 'StepsAssessmentController'
         })
         .state('assessment.Step3', {
             url: '/step3',
             templateUrl: prefixURL + 'assessment.Step3.html',
-            controller: 'StepsAssessmentController'
+            //controller: 'StepsAssessmentController'
         })
         .state('assessment.Step4', {
             url: '/step4',
             templateUrl: prefixURL + 'assessment.Step4.html',
-            controller: 'StepsAssessmentController'
+            //controller: 'StepsAssessmentController'
         })
         .state('SoundPage', {
             url:'/sound',
@@ -108,15 +108,15 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('SoundPage.DefaultState', {
             templateUrl: prefixURL + 'games/DefaultState.html',
-            controller: 'SoundController'
+            //controller: 'SoundController'
         })
         .state('SoundPage.Snake', {
             templateUrl: prefixURL + 'games/Snake.html',
-            controller: 'SoundController'
+            //controller: 'SoundController'
         })
         .state('SoundPage.Tetris', {
             templateUrl: prefixURL + 'games/Tetris.html',
-            controller: 'SoundController'
+            //controller: 'SoundController'
         })
         .state('AuthTest', {
             url:'/auth-test',

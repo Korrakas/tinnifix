@@ -4,60 +4,8 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('RegisterService', function ($http, AuthService, $state, ExtendedFormService) {
-    var Service = {};
 
-    Service.register = function (reg_data) {
-        $http({
-            method: 'POST',
-            url: '/data-api/register/',
-            data: reg_data,
-            contentType: 'application/json'
-        }).then(function (response) {
-            AuthService.login(reg_data.username, reg_data.password);
-            soundData = {id: response.data.id, frequence: ExtendedFormService.get_data().frequence};
-            $http({
-                method: 'POST',
-                url: '/sound-api/gen/',
-                data: soundData,
-                contentType: 'application/json'
-            }).then(function (result) {
-                console.log('gene OK');
-            }, function (e) {
-                console.log('gene NKO');
-            });
-            $state.go('payment');
-        }, function (response) {
-            console.log(response);
-            window.alert(response.data.username);
-        });
-    };
-
-    Service.update = function (modified_data) {
-        console.log(modified_data);
-        $http({
-            method: 'POST',
-            url: '/data-api/users/',
-            data: modified_data,
-            contentType: 'application/json'
-        }).then(function (response) {
-            console.log('modif ok');
-        }, function (response) {
-            console.log(response);
-        });
-    };
-
-    Service.getData = function () {
-        return $http({
-            method: 'GET',
-            url: '/data-api/users/'
-        });
-    };
-
-    return Service;
-});
-
-mainApp.factory('AuthService', function ($http, $state) {
+mainApp.factory('AuthService', function ($http, $state, TinnitusEvaluationService) {
     var Service = {};
     var isAuth = false;
     var user = {};
@@ -71,6 +19,10 @@ mainApp.factory('AuthService', function ($http, $state) {
         }).then(function (response) {
             isAuth = true;
             user = response.data;
+
+            if (TinnitusEvaluationService.isOngoingEval()) { // Check if an Eval was waiting approval
+                TinnitusEvaluationService.sendTinnitusEval(); // launch it if it's the case.
+            }
             $state.go('dashboard');
             console.log(response);
         }, function (response) {

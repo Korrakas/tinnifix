@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 
 from . import authentication
 from . import serializers
+from .models import TinnitusEvaluation
 
 
 class RegisterView(APIView):
@@ -82,9 +83,10 @@ class AuthView(APIView):
 
 class TinnitusEvaluationView(APIView):
     def post(self, request):
-
-        eval_seri = serializers.TinnitusEvaluationSerializer(data=request.data)
-        eval_seri.user = request.user
-
-
-        return Response(status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        print(request.data)
+        evaluation = TinnitusEvaluation.objects.create(user=request.user)
+        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=request.data)
+        if eval_seri.is_valid():
+            eval_seri.save()
+            return Response()
+        return Response(status=status.HTTP_400_BAD_REQUEST)

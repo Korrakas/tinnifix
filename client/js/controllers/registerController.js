@@ -1,7 +1,7 @@
 /**
  * Created by liliandelaveau on 09/05/2017.
  */
-mainApp.controller('registerController', function ($scope, RegisterService, $state) {
+mainApp.controller('registerController', function ($scope, RegisterService, TinnitusEvaluationService) {
     $scope.submitForm = function () {
         var reg_data = {
             username: $scope.username,

@@ -13,7 +13,6 @@ mainApp.factory('ExtendedFormService', function () {
         for (var key in data) {
             local_data[key] = data[key];
         }
-        console.log(local_data);
     };
 
     Service.get_data = function () {

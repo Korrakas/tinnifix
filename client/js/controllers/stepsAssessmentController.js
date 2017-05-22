@@ -2,16 +2,21 @@
  * Created by liliandelaveau on 09/05/2017.
  */
 
-mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, AuthService, ExtendedFormService, $rootScope, SoundGeneratorService, $http) {
+mainApp.controller('StepsAssessmentController', function ($scope, $state, DataService, AuthService, $rootScope, TinnitusEvaluationService, SoundGeneratorService, $http) {
+
 
     $scope.submitForm = function () {
-        assessment_data = ExtendedFormService.get_data();
-        DataService.enregistreAssessment(assessment_data);
+
         if (AuthService.isAuthenticated()) {
-            local_user = AuthService.getUser();
-            soundData = {id: AuthService.getUser().id, frequence: ExtendedFormService.get_data().freqslider.value};
-            $http({ method: 'POST', url: '/sound-api/gen/', data: soundData, contentType: 'application/json'}).then(function (result) {
-                console.log('gene ok')
+            var local_user = AuthService.getUser();
+            var soundData = {id: local_user.id, frequence: TinnitusEvaluationService.revealFrequency()};
+            $http({
+                method: 'POST',
+                url: '/sound-api/gen/',
+                data: soundData,
+                contentType: 'application/json'
+            }).then(function (result) {
+                console.log('gene ok');
             }, function (e) {
                 console.log('gene NKO');
             });
@@ -71,9 +76,9 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
             ceil: 2000,
             showSelectionBar: true,
             translate: function (value) {
-                if (value == 1)
+                if (value === 1)
                     return 'Très bruité';
-                else if (value == 2000)
+                else if (value === 2000)
                     return 'Peu bruité';
                 else
                     return ' ';
@@ -151,37 +156,38 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     $scope.playPause = SoundGeneratorService.playPause;
 
     $scope.nextPage = function () {
-        ExtendedFormService.push_data($scope.assessment_data);
-        if ($state.current.name == 'assessment.Step1') {
+        TinnitusEvaluationService.pushEvalData($scope.assessment_data);
+        console.log($scope.assessment_data);
+        if ($state.current.name === 'assessment.Step1') {
             $scope.currentAssessmentPage = 2;
             $scope.classPrev = "previous";
             $state.go('assessment.Step2');
         }
-        else if ($state.current.name == 'assessment.Step2') {
+        else if ($state.current.name === 'assessment.Step2') {
             $scope.currentAssessmentPage = 3;
             $state.go('assessment.Step3');
         }
-        else if ($state.current.name == 'assessment.Step3') {
+        else if ($state.current.name === 'assessment.Step3') {
             $scope.currentAssessmentPage = 4;
             $scope.nextbutton = "Validation";
             $state.go('assessment.Step4');
         }
-        else if ($state.current.name == 'assessment.Step4') {
+        else if ($state.current.name === 'assessment.Step4') {
             $scope.validation();
         }
     };
 
     $scope.prevPage = function () {
-        if ($state.current.name == 'assessment.Step2') {
+        if ($state.current.name === 'assessment.Step2') {
             $scope.currentAssessmentPage = 1;
             $scope.classPrev = "previous disabled";
             $state.go('assessment.Step1');
         }
-        else if ($state.current.name == 'assessment.Step3') {
+        else if ($state.current.name === 'assessment.Step3') {
             $scope.currentAssessmentPage = 2;
             $state.go('assessment.Step2');
         }
-        else if ($state.current.name == 'assessment.Step4') {
+        else if ($state.current.name === 'assessment.Step4') {
             $scope.currentAssessmentPage = 3;
             $scope.nextbutton = "Suivante";
             $state.go('assessment.Step3');
@@ -189,7 +195,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
     };
 
     $scope.validation = function () {
-        ExtendedFormService.push_data($scope.assessment_data);
+        TinnitusEvaluationService.pushEvalData($scope.assessment_data);
         $scope.submitForm();
         if (!AuthService.isAuthenticated()) {
             $state.go('subscribe');
