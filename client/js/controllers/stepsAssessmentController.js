@@ -198,7 +198,7 @@ mainApp.controller('StepsAssessmentController', function ($scope, $state, DataSe
         $scope.submitForm();
         if (AuthService.isAuthenticated()) {
             TinnitusEvaluationService.sendTinnitusEval();
-            $state.go('SoundPage.DefaultState');
+            $state.go('dashboard');
         }
         else {
             $state.go('subscribe');
