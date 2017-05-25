@@ -42,4 +42,4 @@ def principal():
     plot(mfreq, mvolume, 'bo')
     plot(xp, p(xp), '-', xp, p30(xp), '--')
     plt.xscale('log')
-    savefig('foo.png', bbox_inches='tight')
+    savefig('./data/foo.png', bbox_inches='tight')
