@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .soundgenscript import launch_script as generate
-from .demoscript import main
+from .demoscript import principal
 # Create your views here.
 
 class SoundGenerationView(APIView):
@@ -15,5 +15,5 @@ class SoundGenerationView(APIView):
 
 class DemoView(APIView):
     def get(self, request):
-        main()
+        principal()
         return Response()

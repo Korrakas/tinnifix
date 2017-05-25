@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 
 
-def main():
+def principal():
     # Make a square figure and axes
     figure(1, figsize=(6, 6))
     ax = axes([0.1, 0.1, 0.8, 0.8])
