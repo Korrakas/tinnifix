@@ -1,4 +1,5 @@
 import collections
+import datetime
 
 import matplotlib.pyplot as plt
 from pylab import figure, plot, title, savefig
@@ -58,7 +59,9 @@ class Audiogramme:
         plt.gca().invert_yaxis()
 
     def saveCurve(self):
-        savefig('./data/foo.png', bbox_inches='tight')
+        now = datetime.datetime.now()
+        filename = "audiogramme_" + str(now.day) + '_' + str(now.hour) + ':' + str(now.minute) + ':' + str(now.second)
+        savefig('./data/'+filename+'.png', bbox_inches='tight')
         plt.close()
         # savefig('./data/foo.pdf', bbox_inches='tight')
 
