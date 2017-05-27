@@ -59,6 +59,7 @@ class Audiogramme:
 
     def saveCurve(self):
         savefig('./data/foo.png', bbox_inches='tight')
+        plt.close()
         # savefig('./data/foo.pdf', bbox_inches='tight')
 
 
@@ -85,7 +86,8 @@ def launch(formatted_data):
     a.saveCurve()
 
 
-test_data = {'1': {'f': 200, 'h': 'False', 'i': 3}, '2': {'f': 200, 'h': 'False', 'i': 2},
-             '4': {'f': 300, 'h': 'False', 'i': 3}, '3': {'f': 200, 'h': 'False', 'i': 3},
-             '0': {'f': 200, 'h': 'False', 'i': 3}}
-launch(test_data)
+if __name__ == '__main__':
+    test_data = {'1': {'f': 200, 'h': 'False', 'i': 3}, '2': {'f': 200, 'h': 'False', 'i': 2},
+                 '4': {'f': 300, 'h': 'False', 'i': 3}, '3': {'f': 200, 'h': 'False', 'i': 3},
+                 '0': {'f': 200, 'h': 'False', 'i': 3}}
+    launch(test_data)
