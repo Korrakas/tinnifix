@@ -14,6 +14,5 @@ class SoundGenerationView(APIView):
         return Response()
 
 class DemoView(APIView):
-    def get(self, request):
-        principal()
-        return Response()
+    def post(self, request):
+        return Response(request.data)
