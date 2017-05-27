@@ -15,6 +15,8 @@ class SoundGenerationView(APIView):
 
 class DemoView(APIView):
     def post(self, request):
+        print(request.data)
         for key in request.data:
+            print(key)
             print(request.data[key])
         return Response(request.data)
