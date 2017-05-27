@@ -1,45 +1,91 @@
-from pylab import figure, axes, pie, plot, title, savefig, show
-import numpy as np
-import numpy.ma as ma
+import collections
+
 import matplotlib.pyplot as plt
+from pylab import figure, plot, title, savefig
 
 
-
-def principal():
-    # Make a square figure and axes
-    figure(1, figsize=(6, 6))
-    ax = axes([0.1, 0.1, 0.8, 0.8])
-    labels = 'Frogs', 'Hogs', 'Dogs', 'Logs'
-    fracs = [15, 30, 45, 10]
-    explode = (0, 0.05, 0, 0)
-    pie(fracs, explode=explode, labels=labels, autopct='%1.1f%%', shadow=True)
-    title('Raining Hogs and Dogs', bbox={'facecolor': '0.8', 'pad': 5})
+class StimulusReponse:
+    def __init__(self, f, v, b):
+        self.freq = f
+        self.vol = v
+        self.entendu = b
 
 
-    def f(t):
-        return np.exp(-t) * np.cos(2 * np.pi * t)
+class Audiogramme:
+    def __init__(self):
+        self.listSr = []
+        self.dict = {}
+
+    def addSr(self, sr):
+        self.listSr.append(sr)
+
+    def computeCurve(self):
+        for sr in self.listSr:
+            if sr.entendu == True:
+                if sr.freq in self.dict:
+                    if self.dict[sr.freq] > sr.vol:
+                        self.dict[sr.freq] = sr.vol
+                else:
+                    self.dict[sr.freq] = sr.vol
+        self.dict = collections.OrderedDict(sorted(self.dict.items()))
+
+    # methode d'aide a la creation
+    def passTrue(self, f, v):
+        for sr in self.listSr:
+            if sr.freq == f and sr.vol == v:
+                sr.entendu = True
+
+    # methodes d'affichage
+    def plotSr(self):
+        for sr in self.listSr:
+            # print(str(sr.freq) + " " + str(sr.vol) + " " + str(sr.entendu))
+            if sr.entendu:
+                plot(sr.freq, sr.vol, 'go')
+            else:
+                plot(sr.freq, sr.vol, 'rx')
+
+    def plotCurve(self):
+        figure(1)
+        title('Audiogramme', bbox={'facecolor': '0.8', 'pad': 5})
+        x = []
+        y = []
+        for f in self.dict:
+            print(str(f) + " " + str(self.dict[f]))
+            x.append(f)
+            y.append(self.dict[f])
+        plot(x, y)
+        plt.xscale('log')
+        plt.gca().invert_yaxis()
+
+    def saveCurve(self):
+        savefig('./data/foo.png', bbox_inches='tight')
+        # savefig('./data/foo.pdf', bbox_inches='tight')
 
 
-    t1 = np.arange(0.0, 5.0, 0.1)
-    t2 = np.arange(0.0, 5.0, 0.02)
-    figure(2)
-    plot(t1, f(t1), 'bo', t2, f(t2), 'k')
-    figure(3)
-    freq = np.arange(100, 20000, 100);
-    volume = np.arange(100, 20000, 100);
-    bool = np.ones([199, 1]);
-    bool[10] = 0;
-    bool[50] = 0;
-    mfreq = ma.masked_array(freq, mask=bool)
-    mvolume = ma.masked_array(volume, mask=bool)
-    # calcul des points de la courbe
+def launch(formatted_data):
+    a = Audiogramme()
+    # un exemple de data
+    listFreq = []
+    listVolume = []
+    for key in formatted_data:
+        listFreq.append(formatted_data[key]["f"])
+        listVolume.append(formatted_data[key]["i"])
+    for f in listFreq:
+        for v in listVolume:
+            a.addSr(StimulusReponse(f, v, False))
+    for key in formatted_data:
+        a.passTrue(formatted_data[key]["f"], formatted_data[key]["i"])
+    # affichage des points
+    a.plotSr()
     # calcul de la courbe
-    z = np.polyfit(mfreq, mvolume, 3)
-    p = np.poly1d(z)
-    p30 = np.poly1d(np.polyfit(mfreq, mvolume, 30))
-    xp = np.linspace(100, 20000, 100)
-    plot(freq, volume, 'g+')
-    plot(mfreq, mvolume, 'bo')
-    plot(xp, p(xp), '-', xp, p30(xp), '--')
-    plt.xscale('log')
-    savefig('./data/foo.png', bbox_inches='tight')
+    a.computeCurve()
+    # affichage de la courbe
+    a.plotCurve()
+    # save curve
+    a.saveCurve()
+
+
+test_data = {'1': {'f': 200, 'h': 'False', 'i': 3}, '2': {'f': 200, 'h': 'False', 'i': 2},
+             '4': {'f': 300, 'h': 'False', 'i': 3}, '3': {'f': 200, 'h': 'False', 'i': 3},
+             '0': {'f': 200, 'h': 'False', 'i': 3}}
+launch(test_data)
