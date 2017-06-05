@@ -6,10 +6,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var prefixURL = STATIC_URL + VIEWS_FOLDER;
     $urlRouterProvider.otherwise('/');
     $stateProvider
-        .state('home', {
+        .state('meme', {
             url: '/',
             templateUrl: prefixURL + 'thegame.html',
+        })
+        .state('home', {
+            url: '/home',
+            templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
-        });
+        });;
 });
 
