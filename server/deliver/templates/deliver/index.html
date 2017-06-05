@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <base href="/">
-    <title>TinniFix !</title>
+    <title>ImT : Tinnifix</title>
 
     {% for CSSPATH in external_css %}
     <link rel="stylesheet" href="{% static CSSPATH %}"/>
@@ -22,29 +22,14 @@
     <script type="text/javascript" src="{% static JSPATH %}"></script>
     {% endfor%}
 
-    <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
-    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-
-    <script>
-        //var csrftoken = '{{ csrf_token }}';
-    </script>
-
 </head>
 <body>
 
-<div id="navbar" style="position: fixed" ng-include src="'static/views/navbar.html'"></div>
+    <ui-view></ui-view>
 
-<div class="container">
-    <!-- Rajouter ici un controleur de navbar -->
+    <footer>
 
-    <div class="contenu ">
+    </footer>
 
-        <ui-view></ui-view>
-
-    </div>
-
-</div>
-<footer>
-</footer>
 </body>
 </html>
