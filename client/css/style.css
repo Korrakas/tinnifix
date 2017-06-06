@@ -1,3 +1,16 @@
 html, body {
     font-family: "Hurme", serif;
 }
+
+.container {
+    display: grid;
+    width: 100%;
+    padding: 0;
+}
+
+#landing-hero {
+  grid-column-start: 2;
+  grid-column-end: five;
+  grid-row-start: row1-start;
+  grid-row-end: 3;
+}

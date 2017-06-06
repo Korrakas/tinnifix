@@ -14,6 +14,6 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/home',
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
-        });;
+        });
 });
 
