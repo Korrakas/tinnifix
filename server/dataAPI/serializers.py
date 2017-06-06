@@ -24,4 +24,4 @@ class UserSerializer(serializers.ModelSerializer):
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
-        fields = ('gender', 'birthdate', 'phone', 'country',)
+        fields = ('gender', 'birthdate', 'phone', 'country', 'hasPayed')
