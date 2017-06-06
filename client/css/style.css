@@ -1,10 +1,32 @@
+@font-face {
+    font-family: 'Hurme'; /*a name to be used later*/
+    src: url('/static/fonts/HurmeGeometricSans1.otf'); /*URL to font*/
+}
+
+@font-face {
+    font-family: 'Hurme'; /*a name to be used later*/
+    src: url('/static/fonts/HurmeGeometricSans1 Bold.otf'); /*URL to font*/
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: 'Hurme'; /*a name to be used later*/
+    src: url('/static/fonts/HurmeGeometricSans1 Light.otf'); /*URL to font*/
+    font-weight: 100;
+}
+
 html, body {
     font-family: "Hurme", serif;
+}
+
+h1 {
+    font-weight: 700;
 }
 
 .responsive-image {
     max-width: 300%;
     height: auto;
+    z-index: 99;
 }
 
 .jumbotron {
@@ -50,12 +72,37 @@ html, body {
     position: relative;
     /*margin-top: 100px;*/
 }
+#landing-hero:before {
+    content: '';
+    position: absolute;
+    bottom: -400px; right: -200px;
+    border-bottom: 1000px solid white;
+    border-left: 1000px solid rgba(0,0,0,0);
+    width: 0;
+    -ms-transform: rotate(25deg); /* IE 9 */
+    -webkit-transform: rotate(25deg); /* Chrome, Safari, Opera */
+    transform: rotate(25deg);
+}
+#landing-hero:after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -450px;
+    border-bottom: 1000px solid #eff4f8;
+    border-left: 1000px solid rgba(0,0,0,0);
+    width: 0;
+    -ms-transform: rotate(75deg); /* IE 9 */
+    -webkit-transform: rotate(75deg); /* Chrome, Safari, Opera */
+    transform: rotate(75deg);
+}
 #offset-hero {
     position:absolute;
     top:33%;
     bottom:0;
     left:0;
     right:0;
+}
+#logo-main {
+
 }
 
 #pres-hero {
