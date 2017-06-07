@@ -17,7 +17,9 @@ def index(request):
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js"
                  ]
-    custom_css = ["css/style.css"
+    custom_css = ["css/style.css",
+                  "css/buttons.css",
+                  "css/links.css"
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
