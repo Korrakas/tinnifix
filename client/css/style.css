@@ -48,9 +48,6 @@ html, body {
     display: grid;
     grid-template-columns: 10% 10% 30% 30% 10% 10%;
     grid-template-rows: 25% 25% 25% 25%;
-    grid-template-areas:
-        "header header header header header header";
-
     padding: 0;
     margin: 0;
     width: 100%;
@@ -66,7 +63,6 @@ html, body {
 }
 
 #landing-hero {
-    grid-area: header;
     grid-column-start: 1;
     grid-column-end: 7;
     grid-row-start: 1;
@@ -126,11 +122,22 @@ html, body {
     margin-left: 25%;
 }
 
-#pres-hero {
+#hero-img-left {
+    width: 12vw;
+    float: left;
+}
+#hero-img-right {
+    width: 12vw;
+    float: right;
+}
+
+#diagnostic-hero {
     background-color: #f6f9fc;
     grid-column-start: 1;
     grid-column-end: 7;
     border-radius: 0;
+    padding-left: 15vw;
+    padding-right: 15vw;
 }
 
 .navbar-bg {
