@@ -108,20 +108,29 @@ html, body {
     margin-left: 25%;
 }
 
-#hero-img-left {
-    width: 12vw;
-    float: left;
+#pres-hero {
+    background-color: #f6f9fc;
+    text-align: center;
 }
-#hero-img-right {
-    width: 12vw;
-    float: right;
+
+.img-hero {
+    max-width: 200px;
+    margin-bottom: 15px;
+}
+.outer-block-pres {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.inner-block-pres {
+    text-align: center;
+    background-color: #f6f9fc;
+    border-radius: 20px;
+    padding: 50px;
 }
 
 #diagnostic-hero {
-    background-color: #f6f9fc;
     border-radius: 0;
-    padding-left: 15vw;
-    padding-right: 15vw;
+    display: flow-root;
 }
 
 .navbar-bg {
@@ -148,34 +157,18 @@ html, body {
     z-index: 99;
 }
 
-#landing-footer {
+#footer-hero {
     background: rgb(78, 49, 77);
-    width: 100vw;
+    width: 100%;
     border-radius: 0;
-    position: relative;
     background-image: url(../images/footer-cut.png);
-    background-size: 100% 100%;
-}
-#footer {
-    width: 100vw;
-    z-index: 2;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 #offset-footer {
-    background: transparent;
-    display: inline-flex;
-    float: right;
-}
-#text-footer-us {
     color: white;
-    width: 30vw;
-    padding: 10px;
-    margin-right: 30px;
 }
 #text-footer-contact {
-    color: white;
-    width: 30vw;
-    padding: 10px;
-    margin-left: 30px;
     text-align: center;
 }
 
@@ -197,6 +190,26 @@ html, body {
 
     #title-text-main h2 {
         padding-left: 0;
+    }
+
+    .jumbotron h3 {
+        text-align: center;
+    }
+
+    .jumbotron p {
+        text-align: center;
+    }
+
+    .img-hero {
+        max-width: 150px;
+    }
+
+    #text-footer-contact {
+        margin-top: 70px;
+    }
+
+    #diag-btn {
+        font-size: x-small;
     }
 }
 
