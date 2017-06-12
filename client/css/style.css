@@ -24,6 +24,10 @@ html, body {
     overflow-x: hidden;
 }
 
+.container {
+    margin: 0;
+}
+
 .jumbotron h1 {
     font-weight: 700;
     font-size: 10vw;
@@ -34,7 +38,6 @@ html, body {
 }
 
 .responsive-image {
-    max-width: 300%;
     height: auto;
     z-index: 99;
 }
@@ -44,13 +47,8 @@ html, body {
     margin-bottom: 0;
 }
 
-.container {
-    display: grid;
-    grid-template-columns: 10% 10% 30% 30% 10% 10%;
-    grid-template-rows: 25% 25% 25% 25%;
+.container-fluid {
     padding: 0;
-    margin: 0;
-    width: 100%;
 }
 
 .inner {
@@ -63,14 +61,11 @@ html, body {
 }
 
 #landing-hero {
-    grid-column-start: 1;
-    grid-column-end: 7;
-    grid-row-start: 1;
-    grid-row-end: 4;
-
     border-radius: 0;
-    height: 0;
-    padding-top: 50.1%; /* Hauteur / largeur * 100 */
+    padding-top: 20%; /* Hauteur / largeur * 100 */
+    background-image: url(../images/header-couleur-IMT.png);
+    background-size: contain;
+    background-repeat: no-repeat;
     position: relative;
 }
 #landing-hero:before {
@@ -91,31 +86,22 @@ html, body {
     border-left: 50vw solid #f6f9fc;
     width: 0;
 }
-#header {
-    width: 100vw;
-    z-index: 2;
-    position: absolute;
-    top : 0;
-    left: 0;
-}
+
 #offset-hero {
-    position:absolute;
     top:33%;
     bottom:0;
     left:0;
     right:0;
 }
 #logo-main {
-    grid-column-start: 2;
-    grid-column-end: 3;
     z-index: 3;
 }
 #title-text-main {
-    margin-top: 15%;
-    margin-left: -25%;
-    grid-column-start: 4;
-    grid-column-end: 5;
+    margin-top: 5%;
     z-index: 3;
+}
+#title-text-main h2 {
+    padding-left: 5%;
 }
 #diagnostic-but {
     margin-top: 5%;
@@ -133,8 +119,6 @@ html, body {
 
 #diagnostic-hero {
     background-color: #f6f9fc;
-    grid-column-start: 1;
-    grid-column-end: 7;
     border-radius: 0;
     padding-left: 15vw;
     padding-right: 15vw;
@@ -147,6 +131,7 @@ html, body {
     background-size: cover;
     display: block;
     background-color: rgba(255, 255, 255, 0.2);
+    /*background-color: red;*/
     -webkit-filter: blur(3px);
     -moz-filter: blur(3px);
     -o-filter: blur(3px);
@@ -155,7 +140,6 @@ html, body {
     width: 100%;
     height: 100px;
     pointer-events: none;
-    z-index: 98;
 }
 #navbar {
     width: 100%;
@@ -193,4 +177,71 @@ html, body {
     padding: 10px;
     margin-left: 30px;
     text-align: center;
+}
+
+
+@media(max-width:767px){
+    #title-text-main {
+        padding-bottom: 10%;
+    }
+
+    .jumbotron h1 {
+        font-size: 17vw;
+        text-align: center;
+    }
+
+    .jumbotron h2 {
+        font-size: 5vw;
+        text-align: center;
+    }
+
+    #title-text-main h2 {
+        padding-left: 0;
+    }
+}
+
+
+
+.navbar, .navbar-inverse {
+	border-radius: 0;
+	border: none;
+	margin-bottom: 0;
+	min-height: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    position: fixed;
+    width: 100%;
+}
+
+.navbar-toggle {
+    position: fixed;
+    right: 0;
+}
+
+.nav li {
+	display: inline;
+	color: white;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+	color: #ffffff;
+	padding: 30px 25px 33px 25px;
+}
+
+.navbar-inverse .navbar-nav li a:hover {
+	transition: 0.7s all linear;
+	height: 100%;
+}
+
+.navbar-nav li a {
+ line-height: 50px;
+}
+
+@media(max-width:767px) {
+    .navbar {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-nav {
+        margin-top: 50px;
+    }
 }

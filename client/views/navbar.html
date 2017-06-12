@@ -1,4 +1,4 @@
-<div id="navbar" class="container-nav borderXwidth">
+<!--<div id="navbar" class="container-nav borderXwidth">
     <div class="navbar-bg"></div>
     <a id="IMTlink" class="menu-element" href="https://immersivetherapy.fr" target="_blank">
         <img src="static/images/LogoTitleHorizontal.png" height="60px" style="margin: 20px">
@@ -6,4 +6,27 @@
     <a class="menu-element" ui-sref="home">Home</a>
     <a class="menu-element" ui-sref="meme">Meme</a>
     <div class="inner menu-element">&nbsp;</div>
-</div>
+</div> -->
+
+<nav class="navbar navbar-inverse navbar-static-top" role="navigation">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav borderXwidth container-nav">
+                <li>
+                    <a id="IMTlink" class="menu-element" href="https://immersivetherapy.fr" target="_blank">
+                        <img src="static/images/LogoTitleHorizontal.png" height="50px">
+                    </a>
+                </li>
+                <li><a ui-sref="home">Home</a></li>
+                <li><a ui-sref="meme">About</a></li>
+            </ul>
+        </div>
+</nav>
