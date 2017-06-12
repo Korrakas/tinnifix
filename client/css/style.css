@@ -258,3 +258,22 @@ html, body {
         margin-top: 50px;
     }
 }
+
+
+#outer-assessment {
+    background-image: url(../images/header-cut.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+}
+
+#inner-assessment {
+    border: solid;
+}
+
+#assesment-box {
+    width: 300px;
+    height: 300px;
+    background-color: gray;
+}

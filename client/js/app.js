@@ -14,6 +14,17 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/home',
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
-        });
+        })
+        .state('assessment', {
+            url: '/diag',
+            templateUrl: prefixURL + 'assessment.html',
+            controller: 'DiagController'
+        })
+        .state('assessment.step1', {
+            url: '/diag-1',
+            templateUrl: prefixURL + 'assessment.step1.html',
+            controller: 'DiagController'
+        })
+        ;
 });
 
