@@ -1,0 +1,47 @@
+@media(max-width:767px){
+    #title-text-main {
+        padding-bottom: 10%;
+    }
+
+    .jumbotron h1 {
+        font-size: 17vw;
+        text-align: center;
+    }
+
+    .jumbotron h2 {
+        font-size: 5vw;
+        text-align: center;
+    }
+
+    #title-text-main h2 {
+        padding-left: 0;
+    }
+
+    .jumbotron h3 {
+        text-align: center;
+    }
+
+    .jumbotron p {
+        text-align: center;
+    }
+
+    .img-hero {
+        max-width: 150px;
+    }
+
+    #text-footer-contact {
+        margin-top: 70px;
+    }
+
+    #diag-btn {
+        font-size: x-small;
+    }
+
+    .navbar {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-nav {
+        margin-top: 50px;
+    }
+}

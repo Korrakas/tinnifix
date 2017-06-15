@@ -139,3 +139,74 @@ a.animated-button.generic-main-btn-four:hover:after {
     width: 70%;
     margin: auto;
 }
+
+a.animated-button.next {
+	color: #fff;
+	cursor: pointer;
+	display: block;
+	position: relative;
+	border: none;
+	background-color: rgba(245, 165, 132, 0.7);
+	transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+0s;
+}
+a.animated-button.next:hover {
+	color: #000 !important;
+	background-color: transparent;
+	text-shadow: nthree;
+}
+a.animated-button.next:hover:before {
+	left: 0%;
+	right: auto;
+	width: 100%;
+}
+a.animated-button.next:before {
+	display: block;
+	position: absolute;
+	top: 0px;
+	right: 0px;
+	height: 100%;
+	width: 0px;
+	z-index: -1;
+	content: '';
+	color: #000 !important;
+	background: #D24D57;
+	opacity: .5;
+	transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+0s;
+}
+a.animated-button.prev {
+	color: #fff;
+	cursor: pointer;
+	display: block;
+	position: relative;
+	border: none;
+	background-color: rgba(245, 165, 132, 0.7);
+	transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+0s;
+}
+a.animated-button.prev:hover {
+	color: #000 !important;
+	background-color: transparent;
+	text-shadow: nfour;
+}
+a.animated-button.prev:hover:before {
+	right: 0%;
+	left: auto;
+	width: 100%;
+}
+a.animated-button.prev:before {
+	display: block;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	height: 100%;
+	width: 0px;
+	z-index: -1;
+	content: '';
+	color: #000 !important;
+	background: #D24D57;
+	opacity: .5;
+	transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+0s;
+}

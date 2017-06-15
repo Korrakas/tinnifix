@@ -25,6 +25,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'assessment.step1.html',
             controller: 'DiagController'
         })
+        .state('assessment.step2', {
+            url: '/diag2',
+            templateUrl: prefixURL + 'assessment.step2.html',
+            controller: 'DiagController'
+        })
         ;
 });
 
