@@ -103,10 +103,6 @@ html, body {
 #title-text-main h2 {
     padding-left: 5%;
 }
-#diagnostic-but {
-    margin-top: 5%;
-    margin-left: 25%;
-}
 
 #pres-hero {
     background-color: #f6f9fc;
@@ -224,5 +220,5 @@ html, body {
 }
 
 #assessment-box {
-    background-color: gray;
+
 }
