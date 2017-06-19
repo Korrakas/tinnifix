@@ -103,10 +103,6 @@ html, body {
 #title-text-main h2 {
     padding-left: 5%;
 }
-#diagnostic-but {
-    margin-top: 5%;
-    margin-left: 25%;
-}
 
 #pres-hero {
     background-color: #f6f9fc;
@@ -175,60 +171,6 @@ html, body {
 }
 
 
-@media(max-width:767px){
-    #title-text-main {
-        padding-bottom: 10%;
-    }
-
-    .jumbotron h1 {
-        font-size: 17vw;
-        text-align: center;
-    }
-
-    .jumbotron h2 {
-        font-size: 5vw;
-        text-align: center;
-    }
-
-    #title-text-main h2 {
-        padding-left: 0;
-    }
-
-    .jumbotron h3 {
-        text-align: center;
-    }
-
-    .jumbotron p {
-        text-align: center;
-    }
-
-    .img-hero {
-        max-width: 150px;
-    }
-
-    #text-footer-contact {
-        margin-top: 70px;
-    }
-
-    #diag-btn {
-        font-size: x-small;
-    }
-
-    .navbar {
-        background: rgba(0, 0, 0, 0.5);
-    }
-
-    .navbar-nav {
-        margin-top: 50px;
-    }
-
-    #inner-assessment {
-        margin-top: 35%;
-    }
-}
-
-
-
 .navbar, .navbar-inverse {
 	border-radius: 0;
 	border: none;
@@ -269,14 +211,24 @@ html, body {
     background-size: contain;
     background-repeat: no-repeat;
     width: 100%;
-    height: 100%;
+    height: auto;
+    background-color: #f6f9fc;
+    z-index: -2;
 }
-
 #inner-assessment {
     border: solid;
-    margin-top: 20%;
+    padding: 25px;
+    padding-top: 15px;
 }
+#assessment-box {
 
-#assesment-box {
-    background-color: gray;
+}
+.title-assessment-page {
+    font-size: 2vw;
+}
+.question-name {
+    font-size: 2vw;
+}
+.question-list {
+    width: 50%;
 }
