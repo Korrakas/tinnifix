@@ -168,7 +168,6 @@ a.animated-button.next:before {
 	right: 0px;
 	height: 100%;
 	width: 0px;
-	z-index: -1;
 	content: '';
 	color: #000 !important;
 	background: #D24D57;
@@ -204,7 +203,6 @@ a.animated-button.prev:before {
 	left: 0px;
 	height: 100%;
 	width: 0px;
-	z-index: -1;
 	content: '';
 	color: #000 !important;
 	background: #D24D57;

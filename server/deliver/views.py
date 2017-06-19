@@ -9,10 +9,13 @@ def index(request):
                    "angular/angular.min.js",
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
-                   "bootstrap/dist/js/bootstrap.min.js"
+                   "bootstrap/dist/js/bootstrap.min.js",
+                   "angularjs-slider/dist/rzslider.js",
+                   "bootstrap-toggle/js/bootstrap2-toggle.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
-                    "bootstrap/dist/css/bootstrap-theme.min.css"
+                    "bootstrap/dist/css/bootstrap-theme.min.css",
+                    "bootstrap-toggle/css/bootstrap2-toggle.css"
                     ]
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js"
@@ -20,7 +23,9 @@ def index(request):
     custom_css = ["css/style.css",
                   "css/buttons.css",
                   "css/links.css",
-                  "css/responsive.css"
+                  "css/responsive.css",
+                  "css/radiobutton.css",
+                  "css/rzslider.css"
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))

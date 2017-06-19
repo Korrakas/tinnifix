@@ -1,3 +1,41 @@
 <div id="assessment-box">
-    <p>Salut Page 1</p>
+    <p class="title-assessment-page">Texte page 1</p>
+
+    <hr>
+
+    <p class="question-name">Question 1</p>
+    <ul class="question-list">
+      <li>
+        <input type="radio" id="f-option" name="selector">
+        <label for="f-option">Pizza</label>
+        <div class="check"></div>
+      </li>
+
+      <li>
+        <input type="radio" id="s-option" name="selector">
+        <label for="s-option">Bacon</label>
+        <div class="check"><div class="inside"></div></div>
+      </li>
+
+      <li>
+        <input type="radio" id="t-option" name="selector">
+        <label for="t-option">Cats</label>
+        <div class="check"><div class="inside"></div></div>
+      </li>
+    </ul>
+
+    <hr>
+
+    <p class="question-name">Question 2</p>
+    <div class="slider-container">
+        <rzslider
+             rz-slider-model="slider.value"
+             rz-slider-options="slider.options"></rzslider>
+    </div>
+
+    <hr>
+
+    <p class="question-name">Question 3</p>
+    <input type="checkbox" checked data-toggle="toggle">
+
 </div>

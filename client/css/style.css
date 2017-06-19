@@ -212,13 +212,23 @@ html, body {
     background-repeat: no-repeat;
     width: 100%;
     height: 100%;
+    background-color: #f6f9fc;
+    z-index: -2;
 }
-
 #inner-assessment {
     border: solid;
-    padding: 15px;
+    padding: 25px;
+    padding-top: 15px;
 }
-
 #assessment-box {
 
+}
+.title-assessment-page {
+    font-size: 2vw;
+}
+.question-name {
+    font-size: 2vw;
+}
+.question-list {
+    width: 50%;
 }

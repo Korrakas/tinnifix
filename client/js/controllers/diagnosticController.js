@@ -16,7 +16,6 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
             $scope.validation();
         }
     };
-
     $scope.prevPage = function () {
         if ($state.current.name === 'assessment.step2') {
             $scope.currentAssessmentPage = 1;
@@ -31,7 +30,6 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
             $state.go('assessment.step3');
         }
     };
-
     $scope.validation = function () {
         $scope.submitForm();
         if (AuthService.isAuthenticated()) {
@@ -42,4 +40,12 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
             $state.go('subscribe');
         }
     };
+
+    $scope.slider = {
+  value: 150,
+  options: {
+    floor: 0,
+    ceil: 450
+  }
+};
 });

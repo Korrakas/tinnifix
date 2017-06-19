@@ -44,4 +44,16 @@
     .navbar-nav {
         margin-top: 50px;
     }
+
+    .title-assessment-page {
+        font-size: 6vw;
+        margin-top: 0;
+    }
+    .question-list {
+        width: 100%;
+    }
+    .question-name {
+        font-size: 5vw;
+        margin-bottom: 0;
+    }
 }
