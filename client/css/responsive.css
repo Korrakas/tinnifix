@@ -56,4 +56,9 @@
         font-size: 5vw;
         margin-bottom: 0;
     }
+    #assessment-box ul li label {
+        font-size: 0.9em !important;
+        overflow-y: hidden;
+        padding: 25px 25px 25px 60px !important;
+    }
 }

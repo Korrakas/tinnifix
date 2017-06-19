@@ -10,12 +10,10 @@ def index(request):
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
                    "bootstrap/dist/js/bootstrap.min.js",
-                   "angularjs-slider/dist/rzslider.js",
-                   "bootstrap-toggle/js/bootstrap2-toggle.js"
+                   "angularjs-slider/dist/rzslider.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
-                    "bootstrap/dist/css/bootstrap-theme.min.css",
-                    "bootstrap-toggle/css/bootstrap2-toggle.css"
+                    "bootstrap/dist/css/bootstrap-theme.min.css"
                     ]
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js"
