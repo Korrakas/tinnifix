@@ -41,11 +41,20 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
         }
     };
 
-    $scope.slider = {
-  value: 150,
-  options: {
-    floor: 0,
-    ceil: 450
-  }
-};
+    $scope.slfreq = {
+        value: 1000,
+        options: {
+            floor: 1000,
+            logScale: true,
+            ceil: 18000
+        }
+    };
+    $scope.slvol = {
+      value: 5,
+      options: {
+          floor: 0,
+          ceil: 20,
+          showTicksValues: true,
+        }
+    };
 });
