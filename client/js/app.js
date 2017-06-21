@@ -6,12 +6,8 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var prefixURL = STATIC_URL + VIEWS_FOLDER;
     $urlRouterProvider.otherwise('/');
     $stateProvider
-        .state('meme', {
-            url: '/',
-            templateUrl: prefixURL + 'thegame.html',
-        })
         .state('home', {
-            url: '/home',
+            url: '/',
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
@@ -20,14 +16,24 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'assessment.html',
             controller: 'DiagController'
         })
-        .state('assessment.step1', {
-            url: '/diag1',
-            templateUrl: prefixURL + 'assessment.step1.html',
+        .state('assessment.step11', {
+            url: '/diag11',
+            templateUrl: prefixURL + 'assessment1.step1.html',
             controller: 'DiagController'
         })
-        .state('assessment.step2', {
-            url: '/diag2',
-            templateUrl: prefixURL + 'assessment.step2.html',
+        .state('assessment.step12', {
+            url: '/diag12',
+            templateUrl: prefixURL + 'assessment1.step2.html',
+            controller: 'DiagController'
+        })
+        .state('assessment.step21', {
+            url: '/diag21',
+            templateUrl: prefixURL + 'assessment2.step1.html',
+            controller: 'DiagController'
+        })
+        .state('assessment.step22', {
+            url: '/diag22',
+            templateUrl: prefixURL + 'assessment2.step2.html',
             controller: 'DiagController'
         })
         ;

@@ -73,3 +73,30 @@
 #assessment-box input[type=radio]:checked ~ label{
   color: #64255e;
 }
+
+.table-qcm input[type=radio] {
+  visibility: hidden;
+  position: relative;
+
+  margin-left: 5px;
+  width: 20px;
+  height: 20px;
+}
+
+.table-qcm input[type=radio]:before {
+  content: "";
+  visibility: visible;
+  position: absolute;
+
+  border: 2px solid #64255e;
+  border-radius: 50%;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.table-qcm input[type=radio]:checked:before {
+  background-color: #64255e;
+}

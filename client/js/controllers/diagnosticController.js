@@ -1,33 +1,21 @@
 mainApp.controller('DiagController', function ($scope, $http, AuthService, RegisterService, $state) {
     $scope.nextPage = function () {
-        if ($state.current.name === 'assessment.step1') {
-            $scope.currentAssessmentPage = 2;
-            $state.go('assessment.step2');
+        if ($state.current.name === 'assessment.step11') {
+            $state.go('assessment.step12');
         }
-        else if ($state.current.name === 'assessment.step2') {
-            $scope.currentAssessmentPage = 3;
-            $state.go('assessment.step3');
+        else if ($state.current.name === 'assessment.step21') {
+            $state.go('assessment.step22');
         }
-        else if ($state.current.name === 'assessment.step3') {
-            $scope.currentAssessmentPage = 4;
-            $state.go('assessment.step4');
-        }
-        else if ($state.current.name === 'assessment.step4') {
-            $scope.validation();
+        else if ($state.current.name === 'assessment.step22' || $state.current.name === 'assessment.step12') {
+            $state.go('home')
         }
     };
     $scope.prevPage = function () {
-        if ($state.current.name === 'assessment.step2') {
-            $scope.currentAssessmentPage = 1;
-            $state.go('assessment.step1');
+        if ($state.current.name === 'assessment.step12') {
+            $state.go('assessment.step11');
         }
-        else if ($state.current.name === 'assessment.step3') {
-            $scope.currentAssessmentPage = 2;
-            $state.go('assessment.step2');
-        }
-        else if ($state.current.name === 'assessment.step4') {
-            $scope.currentAssessmentPage = 3;
-            $state.go('assessment.step3');
+        else if ($state.current.name === 'assessment.step22') {
+            $state.go('assessment.step21');
         }
     };
     $scope.validation = function () {
@@ -49,12 +37,50 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
             ceil: 18000
         }
     };
+    $scope.slnoise = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 100
+        }
+    };
     $scope.slvol = {
-      value: 5,
-      options: {
-          floor: 0,
-          ceil: 20,
-          showTicksValues: true,
+        value: 5,
+        options: {
+            floor: 0,
+            ceil: 20
+        }
+    };
+    $scope.slTC = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 100,
+            step: 5
+        }
+    };
+    $scope.slTG = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 100,
+            step: 5
+        }
+    };
+    $scope.slEG = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1
+        }
+    };
+    $scope.slEV = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1
         }
     };
 });
