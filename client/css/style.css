@@ -240,3 +240,18 @@ html, body {
 .case-qcm {
     text-align: center;
 }
+
+input[type="text"] {
+    padding: 10px;
+    border: none;
+    border-bottom: solid 2px #c9c9c9;
+    transition: border 0.3s;
+    background: none;
+    box-shadow: none;
+}
+input[type="text"]:focus,
+input[type="text"].focus {
+    border-bottom: solid 2px #969696;
+    outline: 0 !important;
+    box-shadow: none !important;
+}

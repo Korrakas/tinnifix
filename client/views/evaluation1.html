@@ -6,18 +6,18 @@
     <p class="question-name">Vous entendez votre acouphène ...</p>
     <ul class="question-list">
       <li>
-        <input type="radio" id="f-option" name="ac.side">
-        <label for="f-option">Dans l'oreille droite.</label>
+        <input type="radio" id="acSide0" ng-model="assessment_data.side" ng-value="0">
+        <label for="acSide0">Dans l'oreille droite.</label>
         <div class="check"></div>
       </li>
       <li>
-        <input type="radio" id="s-option" name="ac.side">
-        <label for="s-option">Dans l'oreille gauche.</label>
+        <input type="radio" id="acSide1" ng-model="assessment_data.side" ng-value="1">
+        <label for="acSide1">Dans l'oreille gauche.</label>
         <div class="check"><div class="inside"></div></div>
       </li>
       <li>
-        <input type="radio" id="t-option" name="ac.side">
-        <label for="t-option">Des deux côtés.</label>
+        <input type="radio" id="acSide2" ng-model="assessment_data.side" ng-value="2">
+        <label for="acSide2">Des deux côtés.</label>
         <div class="check"><div class="inside"></div></div>
       </li>
     </ul>
@@ -27,13 +27,13 @@
     <p class="question-name">Vous entendez votre acouphène...</p>
     <ul class="question-list">
       <li>
-        <input type="radio" id="y-option" name="ac.temp">
-        <label for="y-option">En permanence.</label>
+        <input type="radio" id="acTemp0" ng-model="assessment_data.temp" ng-value="0">
+        <label for="acTemp0">En permanence.</label>
         <div class="check"></div>
       </li>
       <li>
-        <input type="radio" id="x-option" name="ac.temp">
-        <label for="x-option">Par intermittence.</label>
+        <input type="radio" id="acTemp1" ng-model="assessment_data.temp" ng-value="1">
+        <label for="acTemp1">Par intermittence.</label>
         <div class="check"><div class="inside"></div></div>
       </li>
     </ul>
@@ -43,13 +43,13 @@
     <p class="question-name">Souffrez vous d'hyperacousie ?</p>
     <ul class="question-list">
       <li>
-        <input type="radio" id="a-option" name="hypac">
-        <label for="a-option">Non</label>
+        <input type="radio" id="hypac0" ng-model="assessment_data.hypac" ng-value="0">
+        <label for="hypac0">Non</label>
         <div class="check"></div>
       </li>
       <li>
-        <input type="radio" id="b-option" name="hypac">
-        <label for="b-option">Oui</label>
+        <input type="radio" id="hypac1" ng-model="assessment_data.hypac" ng-value="1">
+        <label for="hypac1">Oui</label>
         <div class="check"><div class="inside"></div></div>
       </li>
     </ul>

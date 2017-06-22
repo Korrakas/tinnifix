@@ -9,20 +9,25 @@
     <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
     <ul class="question-list">
       <li>
-        <input type="radio" id="f-option" name="ac.side">
-        <label for="f-option">J'entend un sifflement.</label>
+        <input type="radio" ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false; showBand=false; toggleSource(0); playPause()">
+        <label for="typ0">J'entend un sifflement.</label>
         <div class="check"></div>
       </li>
       <li>
-        <input type="radio" id="s-option" name="ac.side">
-        <label for="s-option">J'entend un bruit comme un chuintement.</label>
+        <input type="radio" ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false; showBand=true; toggleSource(1); playPause()">
+        <label for="typ1">J'entend un bruit comme un chuintement.</label>
         <div class="check"><div class="inside"></div></div>
       </li>
       <li>
-        <input type="radio" id="t-option" name="ac.side">
-        <label for="t-option">Autre</label>
+        <input type="radio" ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true; playPause()">
+        <label for="typ2">Autre</label>
         <div class="check"><div class="inside"></div></div>
       </li>
+        <li>
+            <div class="form-group" ng-show="showOther" ng-model="showOther" style="padding: 10px">
+                <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
+            </div>
+        </li>
     </ul>
 
     <hr>
