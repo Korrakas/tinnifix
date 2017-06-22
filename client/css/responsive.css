@@ -36,6 +36,9 @@
     #diag-btn {
         font-size: x-small;
     }
+    a.animated-button:link, a.animated-button:visited {
+        font-size: 11px;
+    }
 
     .navbar {
         background: rgba(0, 0, 0, 0.5);
