@@ -31,6 +31,19 @@
     </ul>
 
     <hr>
+
+    <div class="row">
+        <p class="question-name col-xs-10"> Lancez le son, et réglez le au plus proche de votre acouphène : </p>
+        <div class="onoffswitch col-xs-offset-10">
+            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" checked ng-click="playPause()">
+            <label class="onoffswitch-label" for="myonoffswitch">
+                <span class="onoffswitch-inner"></span>
+                <span class="onoffswitch-switch"></span>
+            </label>
+        </div>
+    </div>
+    <hr>
+
     <p class="question-name">Fréquence :</p>
     <div class="slider-container">
     <rzslider
