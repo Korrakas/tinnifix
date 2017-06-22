@@ -206,7 +206,7 @@ html, body {
 }
 
 
-#outer-assessment {
+#outer-assessment, #outer-logpage {
     background-image: url(../images/header-cut.png);
     background-size: contain;
     background-repeat: no-repeat;
@@ -254,4 +254,15 @@ input[type="text"].focus {
     border-bottom: solid 2px #969696;
     outline: 0 !important;
     box-shadow: none !important;
+}
+
+.login-form {
+    margin-top: 20%;
+    padding: 30px;
+    text-align: center;
+}
+.log-area {
+    padding: 30px;
+    margin-bottom: 25px;
+    margin-top: 25px;
 }

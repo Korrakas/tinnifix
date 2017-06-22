@@ -17,6 +17,7 @@ a.animated-button:link, a.animated-button:visited {
 	-moz-transition: all 1s ease;
 	-o-transition: all 1s ease;
 	transition: all 1s ease;
+	z-index: 1;
 }
 a.animated-button:link:after, a.animated-button:visited:after {
 	content: "";
