@@ -11,7 +11,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
-        .state('assessment', {
+        /*.state('assessment', {
             url: '/diag',
             templateUrl: prefixURL + 'assessment.html',
             controller: 'DiagController'
@@ -35,7 +35,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/diag22',
             templateUrl: prefixURL + 'assessment2.step2.html',
             controller: 'DiagController'
-        })
+        })*/
         ;
 });
 
