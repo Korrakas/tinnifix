@@ -7,10 +7,13 @@
     </div>
     <div class="row" style="padding-bottom: 15px;">
         <div class="col-xs-offset-1 col-xs-4 col-sm-2" style="padding-left: 0;">
-            <a href="" class="btn btn-sm animated-button prev" ng-click="prevPage()">Précédent</a>
+            <a id="prev-but" href="" class="btn btn-sm animated-button prev" ng-click="prevPage()" ng-show="curr_page == 2">Précédent</a>
         </div>
         <div class="col-xs-offset-1 col-xs-4 col-sm-offset-5 col-sm-2" style="padding-right: 0;">
-            <a href="" id="" class="btn btn-sm animated-button next" ng-click="nextPage()">Suivant</a>
+            <a id="next-but" href="" id="" class="btn btn-sm animated-button next" ng-click="nextPage()" ng-show="curr_page == 1">Suivant</a>
+        </div>
+        <div class="col-xs-offset-1 col-xs-4 col-sm-offset-5 col-sm-2" style="padding-right: 0;">
+            <a id="end-but" href="" id="" class="btn btn-sm animated-button next" ng-click="nextPage()" ng-show="curr_page == 2">Terminer</a>
         </div>
     </div>
 </div>

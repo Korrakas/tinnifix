@@ -19,7 +19,7 @@
         <div class="check"><div class="inside"></div></div>
       </li>
       <li>
-        <input type="radio" ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true; playPause()">
+        <input type="radio" ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true; showBand=true; playPause()">
         <label for="typ2">Autre</label>
         <div class="check"><div class="inside"></div></div>
       </li>
@@ -50,8 +50,8 @@
          rz-slider-model="slfreq.value"
          rz-slider-options="slfreq.options"></rzslider>
     </div>
-    <p class="question-name">Niveau de bruit :</p>
-    <div class="slider-container">
+    <p class="question-name" ng-show="showBand">Niveau de bruit :</p>
+    <div class="slider-container" ng-show="showBand">
     <rzslider
          rz-slider-model="slnoise.value"
          rz-slider-options="slnoise.options"></rzslider>

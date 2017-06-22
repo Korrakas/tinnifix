@@ -2,6 +2,7 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
 
     $scope.showOther = false;
     $scope.showBand = false;
+    $scope.curr_page = 1;
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
@@ -31,9 +32,11 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
     $scope.nextPage = function () {
         if ($state.current.name === 'assessment.eval1') {
             $state.go('assessment.eval2');
+            $scope.curr_page = 2;
         }
         else if ($state.current.name === 'assessment.scoring1') {
             $state.go('assessment.scoring2');
+            $scope.curr_page = 2;
         }
         else if ($state.current.name === 'assessment.scoring2' || $state.current.name === 'assessment.eval2') {
             $state.go('home')
@@ -42,9 +45,11 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
     $scope.prevPage = function () {
         if ($state.current.name === 'assessment.eval2') {
             $state.go('assessment.eval1');
+            $scope.curr_page = 1;
         }
         else if ($state.current.name === 'assessment.scoring2') {
             $state.go('assessment.scoring1');
+            $scope.curr_page = 1;
         }
     };
     $scope.validation = function () {
