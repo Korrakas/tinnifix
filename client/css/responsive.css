@@ -60,5 +60,6 @@
         font-size: 0.9em !important;
         overflow-y: hidden;
         padding: 25px 25px 25px 60px !important;
+        height: initial !important;
     }
 }
