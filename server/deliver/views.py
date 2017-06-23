@@ -10,7 +10,8 @@ def index(request):
                    "angular-resource/angular-resource.min.js",
                    "angular-ui-router/release/angular-ui-router.min.js",
                    "bootstrap/dist/js/bootstrap.min.js",
-                   "angularjs-slider/dist/rzslider.js"
+                   "angularjs-slider/dist/rzslider.js",
+                   "jquery.countdown/dist/jquery.countdown.min.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css"
