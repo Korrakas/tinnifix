@@ -1,0 +1,129 @@
+#profil-dashboard {
+    background-color: #64255e;
+    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+}
+#profil-dashboard .row {
+    position: relative;
+    top : -50px;
+
+    text-align: center;
+}
+.profil-pic {
+    padding: 0;
+
+    border: 11px solid #000000;
+    border-radius: 50%;
+}
+.profil-title, .profil-undertitle {
+    text-align: center;
+    font-weight: 900;
+    color: white;
+}
+.profil-title {
+    font-size: xx-large;
+}
+.profil-undertitle {
+    font-size: large;
+}
+
+.profil-row-2 {
+    background-image: url("../images/blurrywallpaper.jpg");
+}
+
+.profil-btn {
+    text-decoration: none;
+  font-weight: 900;
+    font-size: medium;
+  display: inline-block;
+  position: relative;
+  text-align: center;
+  color: white;
+  border: 1px solid white;
+  line-height: 3em;
+  padding-left: 5em;
+  padding-right: 5em;
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: all 0.2s ease-in;
+  -moz-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.profil-btn:hover {
+  color: white;
+  box-shadow: 0 0 30px 0 rgba(100, 37, 94, 0.5);
+  background-color: #64255e;
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+.profil-btn:hover:before {
+  -webkit-animation: shine 0.5s 0s linear;
+  -moz-animation: shine 0.5s 0s linear;
+  animation: shine 0.5s 0s linear;
+}
+.profil-btn:active {
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: box-shadow 0.2s ease-in;
+  -moz-transition: box-shadow 0.2s ease-in;
+  transition: box-shadow 0.2s ease-in;
+}
+.profil-btn:before {
+  content: '';
+  display: block;
+  width: 0px;
+  height: 86%;
+  position: absolute;
+  top: 7%;
+  left: 0%;
+  opacity: 0;
+  background: white;
+  box-shadow: 0 0 15px 3px white;
+  -webkit-transform: skewX(-20deg);
+  -moz-transform: skewX(-20deg);
+  -ms-transform: skewX(-20deg);
+  -o-transform: skewX(-20deg);
+  transform: skewX(-20deg);
+}
+
+@-webkit-keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+@-moz-keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+@keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
