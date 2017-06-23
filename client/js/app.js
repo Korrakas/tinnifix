@@ -11,6 +11,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
+        .state('dashboard', {
+            url: '/dashboard',
+            templateUrl: prefixURL + 'dashboard.html',
+            controller: 'DashboardController'
+        })
         .state('login', {
             url: '/login',
             templateUrl: prefixURL + 'login.html',

@@ -206,7 +206,7 @@ html, body {
 }
 
 
-#outer-assessment, #outer-logpage {
+#outer-page {
     background-image: url(../images/header-cut.png);
     background-size: contain;
     background-repeat: no-repeat;
