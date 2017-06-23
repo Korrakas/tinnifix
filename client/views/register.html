@@ -2,17 +2,19 @@
 
     <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12">
         <p class="title-assessment-page"> Créer un compte </p>
+        <hr>
         <div class="form-group">
-            <input type="email" placeholder="Votre Email" class="form-control log-area" rows="1"/>
-            <input type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1"/>
-            <input type="text" placeholder="Votre Nom" class="form-control log-area" rows="1"/>
-            <input type="text" placeholder="Votre Prénom" class="form-control log-area" rows="1"/>
+            <input type="email" placeholder="Votre Email" class="form-control log-area" rows="1" required ng-model="username"/>
+            <input type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1" required ng-model="password"/>
+            <input type="text" placeholder="Votre Nom" class="form-control log-area" rows="1" required ng-model="last_name"/>
+            <input type="text" placeholder="Votre Prénom" class="form-control log-area" rows="1" required ng-model="first_name"/>
         </div>
-        <a href="javascript:{}" ng-click="submitForm()" class="btn btn-sm animated-button generic-main-btn-three">S'enregistrer</a>
+        <a href="javascript:{}" ng-click="submitFormRegister()" class="btn btn-sm animated-button generic-main-btn-three">S'enregistrer</a>
     </div>
 
     <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
         <p class="title-assessment-page"> Déjà un compte ? </p>
+        <hr>
         <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
     </div>
 

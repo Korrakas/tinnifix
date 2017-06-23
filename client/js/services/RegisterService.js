@@ -27,8 +27,6 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Tinnitu
             }, function (e) {
                 console.log('gene NKO');
             });
-
-            $state.go('payment');
         }, function (response) {
             console.log(response);
             window.alert(response.data.username);
