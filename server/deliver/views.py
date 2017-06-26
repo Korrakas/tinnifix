@@ -12,13 +12,12 @@ def index(request):
                    "bootstrap/dist/js/bootstrap.min.js",
                    "angularjs-slider/dist/rzslider.js",
                    "jquery-ui/jquery-ui.js",
-                   "lodash/dist/lodash.js",
-                   "gridstack/dist/gridstack.js"
+                   "angular-widget-grid/angular-widget-grid.min.js"
 
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",
-                    "gridstack/dist/gridstack.css"
+                    "angular-widget-grid/angular-widget-grid.css"
                     ]
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js"

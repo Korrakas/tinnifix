@@ -1,4 +1,4 @@
-var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule']);
+var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid']);
 
 mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var STATIC_URL = '/static/';
@@ -15,6 +15,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/dashboard',
             templateUrl: prefixURL + 'dashboard.html',
             controller: 'DashboardController'
+        })
+        .state('settings', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.html',
+            controller: 'AccountController'
         })
         .state('login', {
             url: '/login',
