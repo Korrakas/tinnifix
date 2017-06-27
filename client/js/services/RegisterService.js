@@ -16,17 +16,6 @@ mainApp.factory('RegisterService', function ($http, AuthService, $state, Tinnitu
             contentType: 'application/json'
         }).then(function (response) {
             AuthService.login(reg_data.username, reg_data.password);
-            soundData = {id: response.data.id, frequence: TinnitusEvaluationService.revealFrequency()};
-            $http({
-                method: 'POST',
-                url: '/sound-api/gen/',
-                data: soundData,
-                contentType: 'application/json'
-            }).then(function (result) {
-                console.log('gene OK');
-            }, function (e) {
-                console.log('gene NKO');
-            });
         }, function (response) {
             console.log(response);
             window.alert(response.data.username);

@@ -14,4 +14,9 @@ mainApp.controller('AccountController', function ($scope, $http, AuthService, Re
         RegisterService.update($scope.user);
         $state.go('settings.sum');
     };
+
+    $scope.isDisabled = false;
+    $scope.disableButton = function() {
+        $scope.isDisabled = true;
+    }
 });
