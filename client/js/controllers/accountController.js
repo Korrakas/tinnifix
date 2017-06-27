@@ -1,22 +1,22 @@
-mainApp.controller('AccountController', function ($scope, $http, AuthService, RegisterService, SoundGeneratorService, $state, $log) {
+mainApp.controller('AccountController', function ($scope, $http, AccountService, SoundGeneratorService, $state, $log) {
     /*if (!AuthService.isAuthenticated()) {
-        return $state.go('error');
-    }*/
+     return $state.go('error');
+     }*/
 
-    RegisterService.getData().then(
-        function(response) {
-            console.log(response.data);
-            $scope.user = response.data;
-        }
-    );
+    AccountService.reloadUser().then(function (response) {
+        $scope.user = AccountService.getLocalUser();
+    });
 
     $scope.submitForm = function () {
-        RegisterService.update($scope.user);
-        $state.go('settings.sum');
+        AccountService.update($scope.user).then(function () {
+            $state.go('settings.sum');
+        }, function (response) {
+            window.alert('Erreur dans l\'enregistrement de vos modifications');
+        });
     };
 
     $scope.isDisabled = false;
-    $scope.disableButton = function() {
+    $scope.disableButton = function () {
         $scope.isDisabled = true;
-    }
+    };
 });

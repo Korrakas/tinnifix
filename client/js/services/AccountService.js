@@ -1,0 +1,112 @@
+/**
+ * Created by liliandelaveau on 28/06/2017.
+ */
+/*jshint strict:false, devel:true */
+
+var mainApp = angular.module('mainApp');
+
+
+mainApp.factory('AccountService', function ($http, $state) {
+
+    var Service = {};
+    var isAuthBool = false;
+    var user = {};
+
+    Service.register = function (reg_data) {
+        var promesse_register = $http({
+            method: 'POST',
+            url: '/data-api/register/',
+            data: reg_data,
+            contentType: 'application/json'
+        });
+
+        return promesse_register.then(function (response) {
+            this.login(reg_data.username, reg_data.password);
+        }, function (response) {
+            console.log(response);
+            window.alert(response.data.username);
+        });
+
+    };
+
+    Service.update = function (modified_data) {
+
+        var promesse_update = $http({
+            method: 'POST',
+            url: '/data-api/users/',
+            data: modified_data,
+            contentType: 'application/json'
+        });
+
+
+        return promesse_update.then(function (response) {
+            console.log('Données de l\'utilisateur modifiée.');
+        }, function (response) {
+            console.log('Erreur en enregistrant les données de l\'utilisateur.');
+            console.log(response);
+        });
+
+    };
+
+    Service.login = function (email, password) {
+        var auth_header = 'Basic ' + btoa(email + ':' + password);
+
+        var promesse_login = $http({
+            method: 'POST',
+            url: '/auth/',
+            headers: {'Authorization': auth_header}
+        });
+
+        return promesse_login.then(function (response) {
+            console.log('Utilisateur authentifié avec succès.');
+            isAuthBool = true;
+            user = response.data;
+        }, function (response) {
+            console.log('Erreur dans l\'authentification');
+            console.log(response);
+        });
+
+    };
+
+    Service.logout = function () {
+        var promesse_logout = $http({
+            method: 'DELETE',
+            url: '/auth/'
+        });
+
+        return promesse_logout.then(function (response) {
+            console.log('Utilisateur déconnecté avec succès.');
+            isAuthBool = false;
+        }, function(response){
+            console.log('Une erreur est survenue durant la déconnexion.');
+            console.log(response);
+        });
+    };
+
+    Service.isAuthenticated = function () {
+        return isAuthBool;
+    };
+
+    Service.reloadUser = function () {
+        var promesse_reload = $http({
+            method: 'GET',
+            url: '/data-api/users/'
+        });
+
+        return promesse_reload.then(function (response) {
+            console.log('Reload des données utilisateurs réussi.');
+            user = response.data;
+        }, function (response) {
+            console.log('Erreur lors du reload des données utlisateurs.');
+            console.log(response);
+        });
+
+    };
+
+    Service.getLocalUser = function () {
+        return user;
+    };
+
+    return Service;
+
+});
