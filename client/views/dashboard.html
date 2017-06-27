@@ -19,14 +19,16 @@
         </div>
 
         <div id="outer-dashboard" class="col-xs-offset-1 col-xs-10 col-sm-5 col-md-6">
-            <wg-grid columns="30" rows="30" style="width: 100%; height: 100%;">
-              <wg-widget wg-resizable wg-movable editable="true" position="{ top: 2, left: 4, height: 6, width: 8 }">
-                <div class="widget" style="background-color: rgb(140, 198, 0);"></div>
-              </wg-widget>
-                <wg-widget wg-resizable wg-movable editable="true"  position="{ top: 13, left: 7, height: 2, width: 2 }">
-                <div class="widget" style="background-color: rgb(140, 198, 130);"></div>
-              </wg-widget>
-            </wg-grid>
+            <a ui-sref="assessment.scoring1">
+              <div class="wg-dashboard">
+                 I - Je prend conscience de l'impact sur mon quotidien
+              </div>
+            </a>
+            <a ui-sref="dashboard">
+              <div class="wg-dashboard-disabled">
+                 II - Je qualifie mon acouphène
+              </div>
+            </a>
         </div>
     </div>
 

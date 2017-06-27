@@ -11,6 +11,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
+        .state('error', {
+            url: '/error',
+            templateUrl: prefixURL + 'error.html',
+            controller: 'HomeController'
+        })
         .state('dashboard', {
             url: '/dashboard',
             templateUrl: prefixURL + 'dashboard.html',
@@ -24,6 +29,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('settings.sum', {
             url: '/settings',
             templateUrl: prefixURL + 'settings.sum.html',
+            controller: 'AccountController'
+        })
+        .state('settings.edit', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.edit.html',
             controller: 'AccountController'
         })
         .state('login', {

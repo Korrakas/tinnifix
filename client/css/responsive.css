@@ -75,4 +75,20 @@
         margin-top: 60px;
         margin-bottom: 40px;
     }
+
+    .title-settings {
+        margin-top: 12px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .content-settings {
+        margin-top: 17px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+@media(min-width: 1441px) {
+    #outer-page {
+        background-size: cover;
+    }
 }

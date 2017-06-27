@@ -3,11 +3,17 @@
         <h1 style="margin-top: 16%; font-weight: 900" class="col-xs-offset-1"> Paramètres du compte </h1>
     </div>
 
-    <div id="inner-assessment" class="col-xs-offset-1 col-xs-9" style="border: solid">
-        <div ui-view class="col-xs-12 col-sm-8" style="border: solid" autoscroll="true"></div>
-        <div class="col-xs-12 col-sm-4">
-            <a ui-sref="settings" id="Placeholder" class="btn btn-sm animated-button generic-main-btn-four">Placeholder</a>
+    <div id="inner-assessment" class="col-md-offset-1 col-md-9 col-xs-12 col-sm-12">
+
+        <hr>
+
+        <div ui-view class="col-xs-12 col-sm-8" autoscroll="true"></div>
+
+        <div class="col-xs-12 col-sm-4" id="settings-btn">
+            <a ui-sref="settings.edit" class="btn btn-sm animated-button generic-main-btn-three">Modifier les informations</a>
+            <a ui-sref="settings.sum" class="btn btn-sm animated-button generic-main-btn-three disabled">Modifier le mot de passe</a>
         </div>
+        
     </div>
 
 </div>
