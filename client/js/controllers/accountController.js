@@ -9,4 +9,9 @@ mainApp.controller('AccountController', function ($scope, $http, AuthService, Re
             $scope.user = response.data;
         }
     );
+
+    $scope.submitForm = function () {
+        RegisterService.update($scope.user);
+        $state.go('settings.sum');
+    };
 });
