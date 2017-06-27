@@ -206,7 +206,7 @@ html, body {
 }
 
 
-#outer-assessment {
+#outer-page {
     background-image: url(../images/header-cut.png);
     background-size: contain;
     background-repeat: no-repeat;
@@ -241,7 +241,7 @@ html, body {
     text-align: center;
 }
 
-input[type="text"] {
+input[type="text"], input[type="email"], input[type="password"] {
     padding: 10px;
     border: none;
     border-bottom: solid 2px #c9c9c9;
@@ -250,8 +250,19 @@ input[type="text"] {
     box-shadow: none;
 }
 input[type="text"]:focus,
-input[type="text"].focus {
+input[type="text"].focus, input[type="email"]:focus, input[type="password"]:focus {
     border-bottom: solid 2px #969696;
     outline: 0 !important;
     box-shadow: none !important;
+}
+
+.login-form {
+    margin-top: 20%;
+    padding: 30px;
+    text-align: center;
+}
+.log-area {
+    padding: 30px;
+    margin-bottom: 25px;
+    margin-top: 25px;
 }

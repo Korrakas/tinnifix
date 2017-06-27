@@ -65,4 +65,14 @@
         padding: 25px 25px 25px 60px !important;
         height: initial !important;
     }
+
+    .log-area {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #profil-dashboard {
+        margin-top: 60px;
+        margin-bottom: 40px;
+    }
 }

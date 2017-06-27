@@ -1,0 +1,88 @@
+#profil-dashboard {
+    background-color: #64255e;
+    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+}
+#profil-dashboard .row {
+    position: relative;
+    top : -50px;
+
+    text-align: center;
+}
+.profil-pic {
+    padding: 0;
+
+    border: 11px solid #000000;
+    border-radius: 50%;
+}
+.profil-title, .profil-undertitle {
+    text-align: center;
+    font-weight: 900;
+    color: white;
+}
+.profil-title {
+    font-size: xx-large;
+}
+.profil-undertitle {
+    font-size: large;
+}
+
+.profil-row-2 {
+    background-image: url("../images/blurrywallpaper.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#outer-dashboard {
+    height: 800px;
+    padding: 0;
+    background: transparent;
+    -webkit-box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
+    -moz-box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
+    box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
+}
+
+.wg-widget {
+
+}
+
+@-webkit-keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+@-moz-keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+@keyframes shine {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
