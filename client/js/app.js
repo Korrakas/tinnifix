@@ -21,6 +21,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'settings.html',
             controller: 'AccountController'
         })
+        .state('settings.sum', {
+            url: '/settings',
+            templateUrl: prefixURL + 'settings.sum.html',
+            controller: 'AccountController'
+        })
         .state('login', {
             url: '/login',
             templateUrl: prefixURL + 'login.html',
