@@ -78,13 +78,15 @@ class UserView(APIView):
 
 
 class AuthView(APIView):
-    authentication_classes = (authentication.QuietBasicAuthentication,)
+    #authentication_classes = (authentication.QuietBasicAuthentication,)
 
     def post(self, request, *args, **kwargs):
         if not request.user.is_anonymous():
+            print(request.user)
             login(request, request.user)
             return Response(serializers.UserSerializer(request.user).data)
         else:
+            print(request.user)
             Response(status=status.HTTP_401_UNAUTHORIZED)
 
     def delete(self, request, *args, **kwargs):
