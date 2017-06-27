@@ -15,6 +15,7 @@
     "bootstrap-sass": "^3.3.7",
     "angularjs-slider": "^6.2.2",
     "bootstrap-toggle": "^2.2.2",
-    "angular-widget-grid": "^0.3.0"
+    "angular-widget-grid": "^0.3.0",
+    "jquery-ui": "^1.12.1"
   }
 }
