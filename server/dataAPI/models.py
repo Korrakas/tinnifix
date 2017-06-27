@@ -12,6 +12,9 @@ class Profile(models.Model):
     gender = models.CharField(max_length=30, blank=True)
     hasPayed = models.BooleanField(default=False)
 
+    def __str__(self):
+        return self.user.__str__()
+
 
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
