@@ -2,6 +2,10 @@
 
 mainApp.controller('LogController', function ($scope, $http, AccountService, $state) {
 
+    if (AccountService.isAuthenticated()) {
+        return $state.go('dashboard');
+    }
+
     $scope.submitFormLogin = function () {
         AccountService.login($scope.username, $scope.password).then(function () {
             console.log('Logged in.');

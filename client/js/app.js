@@ -70,6 +70,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/sc2',
             templateUrl: prefixURL + 'scoring2.html'
         })
+        .state('scoringEnd', {
+            url: '/score',
+            templateUrl: prefixURL + 'scoringEnd.html',
+            controller: 'ScoringController'
+        })
         ;
 });
 

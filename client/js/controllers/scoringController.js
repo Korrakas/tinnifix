@@ -3,6 +3,7 @@
 mainApp.controller('ScoringController', function ($scope, $http, ScoreService, AccountService, $state) {
 
     $scope.curr_page = 1;
+    $scope.score = 1337;
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
@@ -16,7 +17,6 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
         }
         else if ($state.current.name === 'scoring.scoring2') {
             $scope.validation();
-            $state.go('dashboard');
         }
     };
     $scope.prevPage = function () {
@@ -27,23 +27,10 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
         }
     };
 
-    /*
-    $scope.validation = function () {
-        $scope.submitForm();
-        if (AccountService.isAuthenticated()) {
-            TinnitusEvaluationService.sendTinnitusEval();
-            $state.go('dashboard');
-        }
-        else {
-            $state.go('subscribe');
-        }
-    };
-    */
-
     $scope.validation = function () {
         if (AccountService.isAuthenticated()) {
             ScoreService.sendScore().then(function () {
-                $state.go('dashboard');
+                $state.go('scoringEnd');
             });
         }
     };
@@ -91,6 +78,10 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                 $scope.scoring_data.evalImpact = $scope.slEV.value;
             }
         }
+    };
+
+    $scope.isConnected = function () {
+        return AccountService.isAuthenticated();
     };
 
 });

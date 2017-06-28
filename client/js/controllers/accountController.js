@@ -10,6 +10,7 @@ mainApp.controller('AccountController', function ($scope, $http, AccountService,
 
     AccountService.reloadUser().then(function () {
         $scope.user = AccountService.getLocalUser();
+        $scope.copy = angular.copy($scope.user);
     });
 
     $scope.submitForm = function () {
@@ -20,8 +21,4 @@ mainApp.controller('AccountController', function ($scope, $http, AccountService,
         });
     };
 
-    $scope.isDisabled = false;
-    $scope.disableButton = function () {
-        $scope.isDisabled = true;
-    };
 });
