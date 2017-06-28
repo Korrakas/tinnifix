@@ -1,71 +1,23 @@
 <div id="assessment-box">
     <p class="title-assessment-page">
-        Les acouphènes peuvent avoir des impacts très différents
-        sur de nombreux aspects de notre vie.
-        <br><br>
-        Pour chaque activité, précisez si les acouphènes ne représentent pas de gêne,
-        s’ils la gênent, ou s’ils l’empêchent complètement.
+        La semaine dernière ...
     </p>
-    <br>
-    <br>
-
-    <!-- 0 | 0 0 0 0 | 0 0 | 0 0 | 0 0 | 0 -->
-
-    <div class="table-qcm">
-        <div class="row" style="text-align: center">
-            <p class="col-sm-offset-4 col-sm-2"> Pas de gêne </p>
-            <p class="col-sm-2"> Gêne modérée </p>
-            <p class="col-sm-2"> Gêne forte </p>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Concentration </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualFocus" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualFocus" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualFocus" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Sommeil </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSleep" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSleep" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSleep" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Activité calme </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSlack" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSlack" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSlack" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Travailler </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualWork" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualWork" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualWork" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Faire du sport </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSport" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSport" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSport" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Au restaurant </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualEat" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualEat" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualEat" ng-value="2"></div>
-        </div>
-        <hr>
-        <div class="row">
-            <p class="col-sm-offset-1 col-sm-3"> Activité sociale </p>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSocial" ng-value="0"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSocial" ng-value="1"></div>
-            <div class="case-qcm col-sm-2"> <input type='radio' ng-model="assessment_data.qualSocial" ng-value="2"></div>
-        </div>
+    <hr>
+    <p class="question-name">Vous êtes-vous senti en contrôle vis-à-vis de vos acouphènes ?</p>
+    <div class="slider-container">
+        <rzslider rz-slider-model="slCTRL.value"
+          rz-slider-options="slCTRL.options"></rzslider>
     </div>
-
+    <hr>
+    <p class="question-name">Etait-ce difficile d'ignorer vos acouphènes ?</p>
+    <div class="slider-container">
+        <rzslider rz-slider-model="slIGN.value"
+          rz-slider-options="slIGN.options"></rzslider>
+    </div>
+    <hr>
+    <p class="question-name">Vous êtes vous senti relaxé, sans anxiété ?</p>
+    <div class="slider-container">
+        <rzslider rz-slider-model="slANX.value"
+          rz-slider-options="slANX.options"></rzslider>
+    </div>
 </div>

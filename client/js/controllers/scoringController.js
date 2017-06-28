@@ -38,7 +38,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
         options: {
             floor: 0,
             ceil: 100,
-            step: 5,
+            step: 10,
             onChange: function () {
                 $scope.scoring_data.cons = $scope.slTC.value;
             }
@@ -49,7 +49,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
         options: {
             floor: 0,
             ceil: 100,
-            step: 5,
+            step: 10,
             onChange: function () {
                 $scope.scoring_data.gene = $scope.slTG.value;
             }
@@ -61,6 +61,14 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             floor: 0,
             ceil: 10,
             step: 1,
+            translate: function (value) {
+                if (value === 0)
+                    return 'Sommeil agité';
+                else if (value === 10)
+                    return 'Sommeil relaxant';
+                else
+                    return value;
+            },
             onChange: function () {
                 $scope.scoring_data.evalVol = $scope.slEG.value;
             }
@@ -74,6 +82,63 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             step: 1,
             onChange: function () {
                 $scope.scoring_data.evalImpact = $scope.slEV.value;
+            }
+        }
+    };
+    $scope.slCTRL = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1,
+            translate: function (value) {
+                if (value === 0)
+                    return 'En perte de contrôle';
+                else if (value === 10)
+                    return 'En contrôle total';
+                else
+                    return value;
+            },
+            onChange: function () {
+                $scope.scoring_data.evalVol = $scope.slEG.value;
+            }
+        }
+    };
+    $scope.slIGN = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1,
+            translate: function (value) {
+                if (value === 0)
+                    return 'Très difficile';
+                else if (value === 10)
+                    return 'Très facile';
+                else
+                    return value;
+            },
+            onChange: function () {
+                $scope.scoring_data.evalVol = $scope.slEG.value;
+            }
+        }
+    };
+    $scope.slANX = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1,
+            translate: function (value) {
+                if (value === 0)
+                    return 'Très anxieux';
+                else if (value === 10)
+                    return 'Parfaitement relaxé';
+                else
+                    return value;
+            },
+            onChange: function () {
+                $scope.scoring_data.evalVol = $scope.slEG.value;
             }
         }
     };
