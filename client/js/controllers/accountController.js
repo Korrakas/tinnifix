@@ -4,6 +4,10 @@ var mainApp = angular.module('mainApp');
 
 mainApp.controller('AccountController', function ($scope, $http, AccountService, SoundGeneratorService, $state, $log) {
 
+    if (!AccountService.isAuthenticated()) {
+        return $state.go('error');
+    }
+
     AccountService.reloadUser().then(function () {
         $scope.user = AccountService.getLocalUser();
     });

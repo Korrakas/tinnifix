@@ -16,9 +16,10 @@
                     </a>
                 </li>
                 <li><a ui-sref="home">Accueil</a></li>
-                <li><a ui-sref="login">Connexion</a></li>
-                <li><a ui-sref="register">Inscription</a></li>
-                <li><a ui-sref="dashboard">Dashboard</a></li>
+                <li><a ui-sref="login" ng-if="!isConnected()">Connexion</a></li>
+                <li><a ui-sref="register" ng-if="!isConnected()">Inscription</a></li>
+                <li><a ui-sref="dashboard" ng-if="isConnected()">Dashboard</a></li>
+                <li><a ui-sref="home" ng-if="isConnected()" ng-click="logout()">Déconnexion</a></li>
             </ul>
         </div>
 </nav>
