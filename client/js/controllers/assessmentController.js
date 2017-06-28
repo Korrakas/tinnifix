@@ -1,4 +1,6 @@
-mainApp.controller('DiagController', function ($scope, $http, AuthService, RegisterService, SoundGeneratorService, $state) {
+/*jshint strict:false, devel:true */
+
+mainApp.controller('AssessmentController', function ($scope, $http, AccountService, SoundGeneratorService, TinnitusEvaluationService, $state) {
 
     $scope.showOther = false;
     $scope.showBand = false;
@@ -39,7 +41,7 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
             $scope.curr_page = 2;
         }
         else if ($state.current.name === 'assessment.scoring2' || $state.current.name === 'assessment.eval2') {
-            $state.go('home')
+            $state.go('dashboard');
         }
     };
     $scope.prevPage = function () {
@@ -54,7 +56,7 @@ mainApp.controller('DiagController', function ($scope, $http, AuthService, Regis
     };
     $scope.validation = function () {
         $scope.submitForm();
-        if (AuthService.isAuthenticated()) {
+        if (AccountService.isAuthenticated()) {
             TinnitusEvaluationService.sendTinnitusEval();
             $state.go('dashboard');
         }

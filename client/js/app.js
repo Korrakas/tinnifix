@@ -49,27 +49,32 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state ('assessment', {
             url: '/diag',
             templateUrl: prefixURL + 'assessment.html',
-            controller: 'DiagController'
+            controller: 'AssessmentController'
         })
         .state('assessment.eval1', {
             url: '/eval1',
-            templateUrl: prefixURL + 'evaluation1.html',
-            controller: 'DiagController'
+            templateUrl: prefixURL + 'evaluation1.html'
+           //controller: 'DiagController'
         })
         .state('assessment.eval2', {
             url: '/eval2',
-            templateUrl: prefixURL + 'evaluation2.html',
-            controller: 'DiagController'
+            templateUrl: prefixURL + 'evaluation2.html'
+            //controller: 'DiagController'
         })
-        .state('assessment.scoring1', {
+        .state('scoring', {
+            url: '/scoring',
+            templateUrl: prefixURL + 'scoring.html',
+            controller: 'ScoringController'
+        })
+        .state('scoring.scoring1', {
             url: '/sc1',
-            templateUrl: prefixURL + 'scoring1.html',
-            controller: 'DiagController'
+            templateUrl: prefixURL + 'scoring1.html'
+            //controller: 'DiagController'
         })
-        .state('assessment.scoring2', {
+        .state('scoring.scoring2', {
             url: '/sc2',
-            templateUrl: prefixURL + 'scoring2.html',
-            controller: 'DiagController'
+            templateUrl: prefixURL + 'scoring2.html'
+            //controller: 'DiagController'
         })
         ;
 });
