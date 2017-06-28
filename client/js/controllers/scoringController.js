@@ -7,32 +7,30 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
-
     };
 
     $scope.nextPage = function () {
-        if ($state.current.name === 'scoring.scoring1') {
-            $state.go('scoring.scoring2');
-            $scope.curr_page = 2;
-        }
-        else if ($state.current.name === 'scoring.scoring2') {
+        if ($state.current.name === 'scoring.scoring4') {
             $scope.validation();
         }
+        else {
+            $state.go('scoring.scoring' + ($scope.curr_page + 1));
+            $scope.curr_page = $scope.curr_page + 1;
+        }
+
     };
     $scope.prevPage = function () {
-
-        if ($state.current.name === 'scoring.scoring2') {
-            $state.go('scoring.scoring1');
-            $scope.curr_page = 1;
-        }
+        $state.go('scoring.scoring' + ($scope.curr_page - 1));
+        $scope.curr_page -= 1;
     };
 
     $scope.validation = function () {
         if (AccountService.isAuthenticated()) {
             ScoreService.sendScore().then(function () {
-                $state.go('scoringEnd');
+                console.log("data sent");
             });
         }
+        $state.go('scoringEnd');
     };
 
     $scope.slTC = {
