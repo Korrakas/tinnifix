@@ -1,6 +1,6 @@
 /*jshint strict:false, devel:true */
 
-mainApp.controller('ScoringController', function ($scope, $http, AccountService, SoundGeneratorService, TinnitusEvaluationService, $state) {
+mainApp.controller('ScoringController', function ($scope, $http, ScoreService, AccountService, $state) {
 
     $scope.curr_page = 1;
 
@@ -38,6 +38,14 @@ mainApp.controller('ScoringController', function ($scope, $http, AccountService,
         }
     };
     */
+
+    $scope.validation = function () {
+        if (AccountService.isAuthenticated()) {
+            ScoreService.sendScore().then(function () {
+                $state.go('dashboard');
+            });
+        }
+    };
 
     $scope.slTC = {
         value: 0,

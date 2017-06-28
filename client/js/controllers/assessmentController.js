@@ -48,7 +48,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         }
     };
     $scope.validation = function () {
-        $scope.submitForm();
+        $scope.submitForm(); // Ca fait quoi ça ?
         if (AccountService.isAuthenticated()) {
             TinnitusEvaluationService.sendTinnitusEval();
             $state.go('dashboard');

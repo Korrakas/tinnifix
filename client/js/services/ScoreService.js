@@ -10,7 +10,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
     var scores = {};
 
     Service.sendScore = function(){
-        $http({
+        return $http({
             method: 'POST',
             url: '/data-api/scores/',
             data: {'score':45},
