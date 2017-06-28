@@ -5,7 +5,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.factory('AuthService', function ($http, $state, TinnitusEvaluationService) {
+mainApp.factory('_old_AuthService', function ($http, $state, TinnitusEvaluationService) {
     var Service = {};
     var isAuth = false;
     var user = {};

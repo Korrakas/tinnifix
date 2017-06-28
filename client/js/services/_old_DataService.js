@@ -4,7 +4,7 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('DataService', function ($http) {
+mainApp.factory('_old_DataService', function ($http) {
     var Service = {};
     var user = {};
 

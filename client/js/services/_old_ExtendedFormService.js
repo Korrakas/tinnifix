@@ -4,7 +4,7 @@
 
 var mainApp = angular.module('mainApp');
 
-mainApp.factory('ExtendedFormService', function () {
+mainApp.factory('_old_ExtendedFormService', function () {
     "use strict";
     var Service = {};
     var local_data = {};

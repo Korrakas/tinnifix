@@ -5,7 +5,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.factory('RegisterService', function ($http, AuthService, $state, TinnitusEvaluationService) {
+mainApp.factory('_old_RegisterService', function ($http, AuthService, $state, TinnitusEvaluationService) {
     var Service = {};
 
     Service.register = function (reg_data) {
