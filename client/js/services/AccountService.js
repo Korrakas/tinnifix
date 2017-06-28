@@ -52,7 +52,6 @@ mainApp.factory('AccountService', function ($http, $q) {
     Service.login = function (email, password) {
         var auth_header = "Basic " + btoa(email + ':' + password);
 
-
         var promesse_login = $http({
             method: 'POST',
             url: '/auth/',
