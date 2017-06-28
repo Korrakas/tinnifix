@@ -11,6 +11,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'home.html',
             controller: 'HomeController'
         })
+        .state('navbar', {
+            url: '/nav',
+            templateUrl: prefixURL + 'navbar.html',
+            controller: 'HomeController'
+        })
         .state('error', {
             url: '/error',
             templateUrl: prefixURL + 'error.html',
@@ -28,13 +33,11 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('settings.sum', {
             url: '/settings',
-            templateUrl: prefixURL + 'settings.sum.html',
-            controller: 'AccountController'
+            templateUrl: prefixURL + 'settings.sum.html'
         })
         .state('settings.edit', {
             url: '/settings',
-            templateUrl: prefixURL + 'settings.edit.html',
-            controller: 'AccountController'
+            templateUrl: prefixURL + 'settings.edit.html'
         })
         .state('login', {
             url: '/login',
@@ -54,12 +57,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('assessment.eval1', {
             url: '/eval1',
             templateUrl: prefixURL + 'evaluation1.html'
-           //controller: 'DiagController'
         })
         .state('assessment.eval2', {
             url: '/eval2',
             templateUrl: prefixURL + 'evaluation2.html'
-            //controller: 'DiagController'
         })
         .state('scoring', {
             url: '/scoring',
@@ -69,12 +70,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('scoring.scoring1', {
             url: '/sc1',
             templateUrl: prefixURL + 'scoring1.html'
-            //controller: 'DiagController'
         })
         .state('scoring.scoring2', {
             url: '/sc2',
             templateUrl: prefixURL + 'scoring2.html'
-            //controller: 'DiagController'
         })
         ;
 });
