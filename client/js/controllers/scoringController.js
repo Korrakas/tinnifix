@@ -15,6 +15,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             $scope.curr_page = 2;
         }
         else if ($state.current.name === 'scoring.scoring2') {
+            $scope.validation();
             $state.go('dashboard');
         }
     };

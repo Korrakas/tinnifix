@@ -21,7 +21,6 @@ mainApp.factory('AccountService', function ($http, $q) {
         });
 
         return promesse_register.then(function (response) {
-            console.log('avant envoi sur login');
             return Service.login(reg_data.username, reg_data.password);
         }, function (response) {
             console.log(response);
@@ -53,15 +52,12 @@ mainApp.factory('AccountService', function ($http, $q) {
     Service.login = function (email, password) {
         var auth_header = "Basic " + btoa(email + ':' + password);
 
-        console.log(email);
-        console.log(password);
 
         var promesse_login = $http({
             method: 'POST',
             url: '/auth/',
             headers: {'Authorization': auth_header}
         });
-        console.log(auth_header);
 
         return promesse_login.then(function (response) {
             console.log('Utilisateur authentifié avec succès.');

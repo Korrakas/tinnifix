@@ -12,7 +12,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
     Service.sendScore = function(){
         return $http({
             method: 'POST',
-            url: '/data-api/scores/',
+            url: '/data-api/score/',
             data: {'score':45},
             contentType: 'application/json'
         }).then(function (response) {
@@ -26,7 +26,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
     Service.reloadScores = function () {
         return $http({
             method: 'GET',
-            url: '/data-api/scores/'
+            url: '/data-api/score/'
         }).then(function (response) {
             console.log('Scores récupérés avec succès du serveur.');
             console.log(response);
