@@ -12,6 +12,11 @@ class TinnitusEvaluationSerializer(serializers.ModelSerializer):  # TODO : à fi
                   'qualEat', 'qualSocial', 'cons', 'gene', 'evalVol',
                   'evalImpact', 'created_at')
 
+class ScoreEntrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ScoreEntry
+        fields = ('score', 'created_at')
+
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:

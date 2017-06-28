@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 
 from . import authentication
 from . import serializers
-from .models import TinnitusEvaluation
+from .models import TinnitusEvaluation, ScoreEntry
 
 
 class RegisterView(APIView):
@@ -111,6 +111,21 @@ class TinnitusEvaluationView(APIView):
             print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
 
+class ScoreView(APIView):
+    def get(self, request):
+        score_entries = ScoreEntry.objects.filter(user=request.user)
+        eval_scores = serializers.ScoreEntry(score_entries)
+        return Response(eval_scores.data)
+
+    def post(self, request):
+        score_entry = ScoreEntry.objects.create(user=request.user)
+        score_seri = serializers.ScoreEntrySerializer(score_entry, data=request.data)
+        if score_seri.is_valid():
+            score_seri.save()
+            return Response(score_seri.data)
+        else:
+            print(score_seri.errors)
+        return Response(status=status.HTTP_400_BAD_REQUEST)
 
 translation_dict = {
     'type': {

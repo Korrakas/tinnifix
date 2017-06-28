@@ -47,3 +47,10 @@ class TinnitusEvaluation(models.Model):
     evalVol = models.IntegerField(blank=True, null=True)
     evalImpact = models.IntegerField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class ScoreEntry(models.Model):
+    user = models.ForeignKey(User)
+
+    score = models.IntegerField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
