@@ -12,7 +12,7 @@ from .models import TinnitusEvaluation
 
 class RegisterView(APIView):
     def post(self, request):
-        # print(request.data)
+        print(request.data)
         user_data = request.data
         user_data['email'] = user_data['username']
         password = user_data['password']
@@ -78,7 +78,7 @@ class UserView(APIView):
 
 
 class AuthView(APIView):
-    #authentication_classes = (authentication.QuietBasicAuthentication,)
+    authentication_classes = (authentication.QuietBasicAuthentication,)
 
     def post(self, request, *args, **kwargs):
         if not request.user.is_anonymous():

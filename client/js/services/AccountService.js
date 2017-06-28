@@ -6,7 +6,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.factory('AccountService', function ($http, $state) {
+mainApp.factory('AccountService', function ($http, $q) {
 
     var Service = {};
     var isAuthBool = false;
@@ -21,10 +21,11 @@ mainApp.factory('AccountService', function ($http, $state) {
         });
 
         return promesse_register.then(function (response) {
-            this.login(reg_data.username, reg_data.password);
+            console.log('avant envoi sur login');
+            return Service.login(reg_data.username, reg_data.password);
         }, function (response) {
             console.log(response);
-            window.alert(response.data.username);
+            //return $q.reject();
         });
 
     };
@@ -44,18 +45,23 @@ mainApp.factory('AccountService', function ($http, $state) {
         }, function (response) {
             console.log('Erreur en enregistrant les données de l\'utilisateur.');
             console.log(response);
+            return $q.reject();
         });
 
     };
 
     Service.login = function (email, password) {
-        var auth_header = 'Basic ' + btoa(email + ':' + password);
+        var auth_header = "Basic " + btoa(email + ':' + password);
+
+        console.log(email);
+        console.log(password);
 
         var promesse_login = $http({
             method: 'POST',
             url: '/auth/',
             headers: {'Authorization': auth_header}
         });
+        console.log(auth_header);
 
         return promesse_login.then(function (response) {
             console.log('Utilisateur authentifié avec succès.');
@@ -64,6 +70,7 @@ mainApp.factory('AccountService', function ($http, $state) {
         }, function (response) {
             console.log('Erreur dans l\'authentification');
             console.log(response);
+            return $q.reject();
         });
 
     };
@@ -80,6 +87,7 @@ mainApp.factory('AccountService', function ($http, $state) {
         }, function(response){
             console.log('Une erreur est survenue durant la déconnexion.');
             console.log(response);
+            return $q.reject();
         });
     };
 
@@ -99,6 +107,7 @@ mainApp.factory('AccountService', function ($http, $state) {
         }, function (response) {
             console.log('Erreur lors du reload des données utlisateurs.');
             console.log(response);
+            return $q.reject();
         });
 
     };
