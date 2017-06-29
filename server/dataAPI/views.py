@@ -1,3 +1,4 @@
+import requests, json
 from django.contrib.auth import login, logout
 from django.contrib.auth.models import User
 from rest_framework import status
@@ -24,6 +25,17 @@ class RegisterView(APIView):
                 profile_serializer.save()
             user.set_password(password)
             user.save()
+            json_for_mailchimp = json.dumps({'email_address': user_data['email'],
+                                             'status':'subscribed',
+                                             'merge_fields':
+                                                 {'LNAME':user_data['last_name'],
+                                                  'FNAME':user_data['first_name']}
+                                             })
+            r = requests.post('https://us14.api.mailchimp.com/3.0/lists/83888ab324/members',
+                              auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                              data=json_for_mailchimp)
+            print(r.status_code)
+            print(r.json())
 
             return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
@@ -112,6 +124,7 @@ class TinnitusEvaluationView(APIView):
             print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
 
+
 class ScoreView(APIView):
     def get(self, request):
         score_entries = ScoreEntry.objects.filter(user=request.user)
@@ -128,16 +141,17 @@ class ScoreView(APIView):
             print(score_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
 
+
 translation_dict = {
     'type': {
-        0:'sifflement',
-        1:'bruit',
-        2:'autre'
+        0: 'sifflement',
+        1: 'bruit',
+        2: 'autre'
     },
     'side': {
-        0:'gauche',
-        1:'droite',
-        2:'deux cotés'
+        0: 'gauche',
+        1: 'droite',
+        2: 'deux cotés'
     },
     'temp': {
         0: 'en permanence',
@@ -157,12 +171,14 @@ for label in quals:
     }
 
 import copy
+
+
 def transforme(data):
     d = copy.deepcopy(data)
     for key in d:
         try:
             d[key] = translation_dict[key][d[key]]
-        except KeyError: # si la donnée n'a pas besoin d'être changée, on n'y touche pas.
+        except KeyError:  # si la donnée n'a pas besoin d'être changée, on n'y touche pas.
             pass
 
     return d
