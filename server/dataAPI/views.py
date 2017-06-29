@@ -24,7 +24,7 @@ class RegisterView(APIView):
                 profile_serializer.save()
             user.set_password(password)
             user.save()
-            return Response(data=(user_serializer.data))
+            return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
             return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -114,7 +114,7 @@ class TinnitusEvaluationView(APIView):
 class ScoreView(APIView):
     def get(self, request):
         score_entries = ScoreEntry.objects.filter(user=request.user)
-        eval_scores = serializers.ScoreEntry(score_entries)
+        eval_scores = serializers.ScoreEntrySerializer(score_entries)
         return Response(eval_scores.data)
 
     def post(self, request):

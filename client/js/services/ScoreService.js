@@ -8,8 +8,9 @@ var mainApp = angular.module('mainApp');
 mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
     var Service = {};
     var scores = {};
+    var last_score;
 
-    Service.sendScore = function(){
+    Service.sendScore = function(score){
         return $http({
             method: 'POST',
             url: '/data-api/score/',
@@ -39,6 +40,10 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
 
     Service.getLocalScores = function () {
         return scores;
+    };
+
+    Service.pushScore = function (score) {
+        last_score = score;
     };
 
     return Service;
