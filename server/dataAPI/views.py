@@ -24,6 +24,7 @@ class RegisterView(APIView):
                 profile_serializer.save()
             user.set_password(password)
             user.save()
+
             return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
             return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
