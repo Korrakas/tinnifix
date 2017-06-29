@@ -22,10 +22,13 @@ html, body {
     margin: 0px;
     padding: 0px;
     overflow-x: hidden;
+    background-color: #f6f9fc;
 }
 
-.container {
+.container-fluid {
     margin: 0;
+    display:block;
+    overflow:auto;
 }
 
 .jumbotron h1 {
@@ -227,7 +230,7 @@ html, body {
     font-size: 2vw;
 }
 .question-name {
-    font-size: 2vw;
+    font-size: 1.3vw;
 }
 .question-list {
     width: 50%;

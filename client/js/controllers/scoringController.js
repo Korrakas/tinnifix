@@ -40,7 +40,18 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             ceil: 100,
             step: 10,
             onChange: function () {
-                $scope.scoring_data.cons = $scope.slTC.value;
+                $scope.scoring_data.p2q1 = $scope.slTC.value;
+            }
+        }
+    };
+    $scope.slEV = {
+        value: 0,
+        options: {
+            floor: 0,
+            ceil: 10,
+            step: 1,
+            onChange: function () {
+                $scope.scoring_data.p2q2 = $scope.slEV.value;
             }
         }
     };
@@ -51,7 +62,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             ceil: 100,
             step: 10,
             onChange: function () {
-                $scope.scoring_data.gene = $scope.slTG.value;
+                $scope.scoring_data.p2q3 = $scope.slTG.value;
             }
         }
     };
@@ -70,18 +81,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                     return value;
             },
             onChange: function () {
-                $scope.scoring_data.evalVol = $scope.slEG.value;
-            }
-        }
-    };
-    $scope.slEV = {
-        value: 0,
-        options: {
-            floor: 0,
-            ceil: 10,
-            step: 1,
-            onChange: function () {
-                $scope.scoring_data.evalImpact = $scope.slEV.value;
+                $scope.scoring_data.p2q4 = $scope.slEG.value;
             }
         }
     };
@@ -100,7 +100,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                     return value;
             },
             onChange: function () {
-                $scope.scoring_data.evalVol = $scope.slEG.value;
+                $scope.scoring_data.p4q1 = $scope.slEG.value;
             }
         }
     };
@@ -119,7 +119,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                     return value;
             },
             onChange: function () {
-                $scope.scoring_data.evalVol = $scope.slEG.value;
+                $scope.scoring_data.p4q2 = $scope.slEG.value;
             }
         }
     };
@@ -138,7 +138,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                     return value;
             },
             onChange: function () {
-                $scope.scoring_data.evalVol = $scope.slEG.value;
+                $scope.scoring_data.p4q3 = $scope.slEG.value;
             }
         }
     };

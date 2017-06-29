@@ -56,7 +56,6 @@
         width: 100%;
     }
     .question-name {
-        font-size: 5vw;
         margin-bottom: 0;
     }
     #assessment-box ul li label {
@@ -84,5 +83,27 @@
     .content-settings {
         margin-top: 17px !important;
         margin-bottom: 12px !important;
+    }
+}
+
+@media(max-width: 1440px) {
+    .question-name {
+        font-size: 3vw;
+    }
+}
+
+@media(min-width: 1441px) {
+    #score-title {
+        font-size: 3vw;
+        margin-top: 10% !important;
+    }
+    .title-assessment-page {
+        font-size: 1.5vw;
+    }
+    #title-sc {
+        margin-top: initial !important;
+    }
+    #desc-sc {
+        font-size: 1.2vw;
     }
 }
