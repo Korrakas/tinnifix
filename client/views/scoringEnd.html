@@ -1,8 +1,11 @@
 <div class="container-fluid" id="outer-page">
-    <div class="col-xs-12" style="text-align: center; margin-top: 18%">
+    <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 18%">
         <h1 id="title-sc">Votre score :</h1>
         <h1 id="nb-sc">{{score}}</h1>
-        <h2 id="desc-sc">¯\_(ツ)_/¯</h2>
+        <hr>
+        <h2 id="desc-sc-1" ng-show="score > 1 && score < 1000">¯\_(ツ)_/¯ <br> Classe 1 </h2>
+        <h2 id="desc-sc-2" ng-show="score > 1001 && score < 2000">¯\_(ツ)_/¯ <br> Classe 2 </h2>
+        <h2 id="desc-sc-3" ng-show="score > 2001 && score < 3000">¯\_(ツ)_/¯ <br> Classe 3 </h2>
         <div ng-if="!isConnected()">
             <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
                 <p class="title-assessment-page"> Déjà un compte ? </p>
