@@ -9,4 +9,6 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
             $scope.user = AccountService.getLocalUser();
         }
     );
+
+    $scope.endTime = 1451628000000;
 });

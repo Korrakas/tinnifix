@@ -12,8 +12,10 @@ def index(request):
                    "bootstrap/dist/js/bootstrap.min.js",
                    "angularjs-slider/dist/rzslider.js",
                    "jquery-ui/jquery-ui.js",
-                   "angular-widget-grid/angular-widget-grid.min.js"
-
+                   "angular-widget-grid/angular-widget-grid.min.js",
+                   "humanize-duration/humanize-duration.js",
+                   "moment/moment.js",
+                   "angular-timer/dist/angular-timer.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",

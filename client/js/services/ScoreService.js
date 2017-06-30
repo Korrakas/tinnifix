@@ -14,7 +14,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
         return $http({
             method: 'POST',
             url: '/data-api/score/',
-            data: {'score':45},
+            data: {'score':score},
             contentType: 'application/json'
         }).then(function (response) {
             console.log('Score envoyé au serveur avec succès.');

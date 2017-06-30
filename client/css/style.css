@@ -270,7 +270,7 @@ input[type="text"].focus, input[type="email"]:focus, input[type="password"]:focu
     margin-top: 25px;
 }
 
-#title-sc {
+#title-sc, #choice-sc-title {
     font-weight: 900;
 }
 #nb-sc {

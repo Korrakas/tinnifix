@@ -7,9 +7,36 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
+        $scope.scoring_data.p1q1 = 1;
+        $scope.scoring_data.p1q2 = 1;
+        $scope.scoring_data.p1q3 = 1;
+        $scope.scoring_data.p1q4 = 1;
+        $scope.scoring_data.p1q5 = 1;
+        $scope.scoring_data.p1q6 = 1;
+        $scope.scoring_data.p1q7 = 1;
+
+        $scope.scoring_data.p2q1 = 0;
+        $scope.scoring_data.p2q2 = 0;
+        $scope.scoring_data.p2q3 = 0;
+        $scope.scoring_data.p2q4 = 0;
+
+        $scope.scoring_data.p3q1 = 1;
+        $scope.scoring_data.p3q2 = 1;
+        $scope.scoring_data.p3q3 = 1;
+        $scope.scoring_data.p3q4 = 1;
+        $scope.scoring_data.p3q5 = 1;
+        $scope.scoring_data.p3q6 = 1;
+        $scope.scoring_data.p3q7 = 1;
+
+        $scope.scoring_data.p4q1 = 0;
+        $scope.scoring_data.p4q2 = 0;
+        $scope.scoring_data.p4q3 = 0;
     };
 
+    $scope.initialiseValeurs();
+
     $scope.nextPage = function () {
+        console.log($scope.scoring_data);
         if ($state.current.name === 'scoring.scoring4') {
             $scope.validation();
         }
@@ -25,12 +52,17 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
     };
 
     $scope.validation = function () {
+        $scope.score = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
+        $scope.score = $scope.score + ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
+        $scope.score = $scope.score + $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
+        $scope.score = $scope.score + $scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3;
+        $scope.score = 100 - $scope.score;
         if (AccountService.isAuthenticated()) {
-            ScoreService.sendScore().then(function () {
+            ScoreService.sendScore($scope.score).then(function () {
                 console.log("data sent");
             });
         }
-        $state.go('scoringEnd');
+        $state.go('scoringEnd', {score:$scope.score});
     };
 
     $scope.slTC = {
@@ -141,10 +173,6 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                 $scope.scoring_data.p4q3 = $scope.slEG.value;
             }
         }
-    };
-
-    $scope.isConnected = function () {
-        return AccountService.isAuthenticated();
     };
 
 });

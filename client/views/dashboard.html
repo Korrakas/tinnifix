@@ -1,19 +1,29 @@
 <div class="container-fluid" id="outer-page">
 
-    <div class="row">
         <h1 style="margin-top: 16%; font-weight: 900" class="col-xs-offset-1"></h1>
-    </div>
         <div id="profil-dashboard" class="col-md-3 col-sm-offset-1 col-sm-4 col-xs-10 col-xs-offset-1">
-            <div class="row profil-row-1">
-                <img src="static/images/BeepBeep.jpg" class="profil-pic col-xs-offset-3 col-xs-6">
-                <p class="profil-title col-xs-12"> {{user.first_name}} {{user.last_name}} </p>
-                <p class="profil-undertitle col-xs-12"> {{user.email}} </p>
+            <div class="row">
+                <div class="row profil-row-1">
+                    <div class="profil-content">
+                        <img src="static/images/BeepBeep.jpg" class="profil-pic col-xs-offset-3 col-xs-6">
+                        <p class="profil-title col-xs-12"> {{user.first_name}} {{user.last_name}} </p>
+                        <p class="profil-undertitle col-xs-12"> {{user.email}} </p>
+                    </div>
+                </div>
+                <div class="row profil-row-2">
+                        <a ui-sref="dashboard" class="profil-btn col-xs-10 col-xs-offset-1">Placeholder</a>
+                        <p class="profil-title col-xs-12"> Placeholder </p>
+                        <p class="profil-undertitle col-xs-12"> Infos diverses </p>
+                        <a ui-sref="settings.sum" class="profil-btn col-xs-10 col-xs-offset-1">Paramètres</a>
+                </div>
             </div>
-            <div class="row profil-row-2">
-                <a ui-sref="dashboard" class="profil-btn col-xs-10 col-xs-offset-1">Placeholder</a>
-                <p class="profil-title col-xs-12"> Placeholder </p>
-                <p class="profil-undertitle col-xs-12"> Infos diverses </p>
-                <a ui-sref="settings.sum" class="profil-btn col-xs-10 col-xs-offset-1">Paramètres</a>
+            <div class="row space-buffer">
+                <div class="row profil-row-3">
+                    <p class="profil-title col-xs-12"> 1337 </p>
+                    <p class="profil-undertitle col-xs-12"> Votre score </p>
+                    <p class="profil-title col-xs-12"> Over9000 </p>
+                    <p class="profil-undertitle col-xs-12"> Votre objectif </p>
+                </div>
             </div>
         </div>
 
@@ -31,6 +41,7 @@
                 <a ui-sref="dashboard" class="col-xs-10">
                   <div class="wg-dashboard-disabled">
                       <p>II - Je qualifie mon acouphène</p>
+                      <p>Disponible dans : <timer end-time="1499774400000">{{days}} days, {{hours}} hours, {{minutes}} minutes, {{seconds}} seconds.</timer></p>
                   </div>
                 </a>
             </div>
@@ -84,4 +95,5 @@
                 </a>
             </div>
         </div>
+
 </div>

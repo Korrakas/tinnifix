@@ -1,4 +1,4 @@
-var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid']);
+var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid', 'timer']);
 
 mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var STATIC_URL = '/static/';
@@ -81,7 +81,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('scoringEnd', {
             url: '/score',
             templateUrl: prefixURL + 'scoringEnd.html',
-            controller: 'ScoringController'
+            controller: 'ResultController',
+            params: {
+                score: null
+            }
         })
         ;
 });
