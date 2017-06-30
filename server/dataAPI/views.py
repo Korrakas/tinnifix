@@ -36,7 +36,9 @@ class RegisterView(APIView):
                               data=json_for_mailchimp)
             print(r.status_code)
             print(r.json())
-
+            r = requests.post('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members',
+                              auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                              data=json_for_mailchimp)
             return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
             return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)

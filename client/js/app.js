@@ -44,7 +44,7 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'register.html',
             controller: 'LogController'
         })
-        .state ('assessment', {
+        .state('assessment', {
             url: '/diag',
             templateUrl: prefixURL + 'assessment.html',
             controller: 'AssessmentController'
@@ -86,6 +86,12 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 score: null
             }
         })
-        ;
+    ;
+});
+
+mainApp.run(function ($rootScope) {
+    $rootScope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+        document.body.scrollTop = 0;
+    });
 });
 

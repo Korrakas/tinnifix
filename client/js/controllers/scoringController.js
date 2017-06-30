@@ -5,6 +5,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
     $scope.curr_page = 1;
     $scope.score = 1337;
 
+
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
         $scope.scoring_data.p1q1 = 1;
@@ -41,8 +42,8 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             $scope.validation();
         }
         else {
-            $state.go('scoring.scoring' + ($scope.curr_page + 1));
             $scope.curr_page = $scope.curr_page + 1;
+            $state.go('scoring.scoring' + ($scope.curr_page));
         }
 
     };
