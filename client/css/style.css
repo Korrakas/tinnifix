@@ -21,7 +21,8 @@ html, body {
     height: 100%;
     margin: 0px;
     padding: 0px;
-    overflow-x: hidden;
+    /*overflow-x: hidden; // WTF ?
+     */
     background-color: #f6f9fc;
 }
 

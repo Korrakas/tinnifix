@@ -155,7 +155,7 @@ a.animated-button.next {
 a.animated-button.next:hover {
 	color: #000 !important;
 	background-color: transparent;
-	text-shadow: nthree;
+	text-shadow: none;
 }
 a.animated-button.next:hover:before {
 	left: 0%;
