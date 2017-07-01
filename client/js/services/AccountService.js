@@ -126,7 +126,6 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
                 return $state.go('error');
             });
         }
-
     };
 
     return Service;
