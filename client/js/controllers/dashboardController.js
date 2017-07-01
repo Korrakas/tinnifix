@@ -1,9 +1,7 @@
 /*jshint strict:false, devel:true */
 
 mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state, $sce) {
-    if (!AccountService.isAuthenticated()) {
-        return $state.go('error');
-    }
+    AccountService.checkIfConnected();
 
     $scope.my_score =
         $scope.my_objective =

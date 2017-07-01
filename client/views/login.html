@@ -5,9 +5,11 @@
         <hr>
         <div class="form-group">
             <input ng-model="username" type="email" placeholder="Votre Email" class="form-control log-area" rows="1"/>
-            <input ng-model="password" type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1"/>
+            <input ng-keyup="$event.keyCode == 13 && submitFormLogin()" ng-model="password" type="password"
+                   placeholder="Votre Mot de passe" class="form-control log-area" rows="1"/>
         </div>
-        <a href="javascript:{}" ng-click="submitFormLogin()" id="diag-btn" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
+        <a href="javascript:{}" ng-click="submitFormLogin()" id="diag-btn"
+           class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
     </div>
 
     <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">

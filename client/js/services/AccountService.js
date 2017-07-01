@@ -6,7 +6,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.factory('AccountService', function ($http, $q) {
+mainApp.factory('AccountService', function ($http, $q, $state) {
 
     var Service = {};
     var isAuthBool = false;
@@ -109,6 +109,18 @@ mainApp.factory('AccountService', function ($http, $q) {
 
     Service.getLocalUser = function () {
         return user;
+    };
+
+    Service.checkIfConnected = function () {
+        return $http({ // On teste si on est sur une session authentifiée.
+            method: 'POST',
+            url: '/auth/'
+        }).then(function (response) {
+            isAuthBool = true;
+            return 0;
+        }, function () {
+            return $state.go('error');
+        });
     };
 
     return Service;
