@@ -79,7 +79,7 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
         return promesse_logout.then(function (response) {
             console.log('Utilisateur déconnecté avec succès.');
             isAuthBool = false;
-        }, function(response){
+        }, function (response) {
             console.log('Une erreur est survenue durant la déconnexion.');
             console.log(response);
             return $q.reject();
@@ -112,15 +112,21 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
     };
 
     Service.mustBeConnected = function () {
-        return $http({ // On teste si on est sur une session authentifiée.
-            method: 'POST',
-            url: '/auth/'
-        }).then(function (response) {
-            isAuthBool = true;
-            return 0;
-        }, function () {
-            return $state.go('error');
-        });
+        if (isAuthBool) {
+            return 0; // User déjà connecté par ailleurs
+        }
+        else {
+            return $http({ // On teste si on est sur une session authentifiée.
+                method: 'POST',
+                url: '/auth/'
+            }).then(function (response) { // Si oui, on le marque comme tel et on continue.
+                isAuthBool = true;
+                return 0;
+            }, function () { // Sinon, légitime de demander à l'utilisateur de se connecter.
+                return $state.go('error');
+            });
+        }
+
     };
 
     return Service;
