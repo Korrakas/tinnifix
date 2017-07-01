@@ -34,7 +34,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
             console.log('Scores récupérés avec succès du serveur.');
             console.log(response);
             scores = response.data;
-            last_score = response.data[0];
+            last_score = response.data[0].score;
         }, function(response){
             console.log("Erreur lors de la récupération des scores sur le serveur.");
             console.log(response);
@@ -75,7 +75,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
             console.log('Objectifs récupérés avec succès du serveur.');
             console.log(response);
             objectives = response.data;
-            last_objective = response.data[0];
+            last_objective = response.data[0].objective;
         }, function(response){
             console.log("Erreur lors de la récupération des objectifs sur le serveur.");
             console.log(response);
