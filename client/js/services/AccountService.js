@@ -111,7 +111,7 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
         return user;
     };
 
-    Service.checkIfConnected = function () {
+    Service.mustBeConnected = function () {
         return $http({ // On teste si on est sur une session authentifiée.
             method: 'POST',
             url: '/auth/'

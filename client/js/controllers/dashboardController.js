@@ -1,7 +1,7 @@
 /*jshint strict:false, devel:true */
 
 mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state, $sce) {
-    AccountService.checkIfConnected();
+    AccountService.mustBeConnected();
 
     $scope.my_score =
         $scope.my_objective =
