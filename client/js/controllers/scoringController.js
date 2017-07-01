@@ -63,7 +63,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
                 console.log("data sent");
             });
         }
-        $state.go('scoringEnd', {score:$scope.score});
+        $state.go('scoringEnd', {score: $scope.score});
     };
 
     $scope.slTC = {

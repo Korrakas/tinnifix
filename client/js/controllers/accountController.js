@@ -8,7 +8,7 @@ mainApp.controller('AccountController', function ($scope, $http, AccountService,
         return $state.go('error');
     }
 
-    AccountService.reloadUser().then(function () {
+    AccountService.loadUser().then(function () {
         $scope.user = AccountService.getLocalUser();
         $scope.copy = angular.copy($scope.user);
     });

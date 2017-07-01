@@ -1,18 +1,23 @@
 /*jshint strict:false, devel:true */
 
-mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state) {
+mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state, $sce) {
     if (!AccountService.isAuthenticated()) {
         return $state.go('error');
     }
 
-    AccountService.reloadUser().then(function () {
+    $scope.my_score =
+        $scope.my_objective =
+            $sce.trustAsHtml('<img src = "static/images/spin.svg" / >');
+
+
+    AccountService.loadUser().then(function () {
             $scope.user = AccountService.getLocalUser();
         }
     );
 
-    ScoreService.reloadScores().then(function () {
+    ScoreService.loadScores().then(function () {
         $scope.scores = ScoreService.getLocalScores();
-        console.log($scope.scores);
+        $scope.my_score = ScoreService.getLocalLastScore();
     });
 
     $scope.endTime = 1451628000000;
