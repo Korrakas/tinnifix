@@ -14,7 +14,11 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     ScoreService.loadScores().then(function () {
         $scope.scores = ScoreService.getLocalScores();
         $scope.my_score = ScoreService.getLocalLastScore();
-        console.log($scope.my_score);
+    });
+
+    ScoreService.loadObjectives().then(function () {
+        $scope.objectives = ScoreService.getLocalObjectives();
+        $scope.my_objective = ScoreService.getLocalLastObjective();
     });
 
     $scope.endTime = 1451628000000;
