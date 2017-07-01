@@ -24,7 +24,7 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
             return Service.login(reg_data.username, reg_data.password);
         }, function (response) {
             console.log(response);
-            //return $q.reject();
+            return $q.reject();
         });
 
     };
