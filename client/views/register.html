@@ -5,10 +5,14 @@
         <hr>
         <div class="form-group" name="registerForm" ng-submit="submitFormRegister()">
             <form>
-                <input ng-focus="true" type="email" placeholder="Votre Email" class="form-control log-area" rows="1" required ng-model="username"/>
-                <input type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1" required ng-model="password"/>
-                <input type="text" placeholder="Votre Nom" class="form-control log-area" rows="1" required ng-model="last_name"/>
-                <input type="text" placeholder="Votre Prénom" class="form-control log-area" rows="1" required ng-model="first_name"/>
+                <input ng-focus="true" type="email" placeholder="Votre Email" class="form-control log-area" rows="1"
+                       required ng-model="username" name="email"/>
+                <input type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1" required
+                       ng-model="password"/>
+                <input type="text" placeholder="Votre Nom" class="form-control log-area" rows="1" required
+                       ng-model="last_name" name="lname"/>
+                <input type="text" placeholder="Votre Prénom" class="form-control log-area" rows="1" required
+                       ng-model="first_name" name="fname"/>
                 <button type="submit" class="btn btn-sm animated-button generic-main-btn-three">S'enregistrer</button>
             </form>
         </div>
