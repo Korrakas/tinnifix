@@ -53,14 +53,16 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
     };
 
     $scope.validation = function () {
-        $scope.score = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
-        $scope.score += ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
-        $scope.score += $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
-        $scope.score += $scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3;
-        $scope.score = 100 - $scope.score;
+        var a,b;
+        a = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
+        b = ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
+        a += $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
+        b += 30 - ($scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3);
+        //$scope.score = $scope.score;
+        $scope.score = Math.round((70*a+56*b)/(70*56)*100);
         if (AccountService.isAuthenticated()) {
             ScoreService.sendScore($scope.score).then(function () {
-                console.log("data sent");
+                console.log("Score envoyé sur le serveur.");
             });
         }
         else {
@@ -160,44 +162,44 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             }
         }
     };
-    /*$scope.slANX = {
-     value: 0,
-     options: {
-     floor: 0,
-     ceil: 10,
-     step: 1,
-     translate: function (value) {
-     if (value === 0)
-     return 'Très anxieux';
-     else if (value === 10)
-     return 'Parfaitement relaxé';
-     else
-     return value;
-     },
-     onChange: function () {
-     $scope.scoring_data.p4q3 = $scope.slEG.value;
-     }
-     }
-     };*/
     $scope.slANX = {
-        //value: 0,
+        value: 0,
         options: {
-            //showTicksValues: true,
-            stepsArray: [
-                {value: 1, legend: 'Très anxieux'},
-                {value: 2, legend: ''},
-                {value: 3},
-                {value: 4},
-                {value: 5},
-                {value: 6},
-                {value: 7},
-                {value: 8},
-                {value: 9},
-                {value: 10, legend: 'Parfaitement relaxé'}
-            ],
+            floor: 0,
+            ceil: 10,
+            step: 1,
+            translate: function (value) {
+                if (value === 0)
+                    return 'Très anxieux';
+                else if (value === 10)
+                    return 'Parfaitement relaxé';
+                else
+                    return value;
+            },
             onChange: function () {
                 $scope.scoring_data.p4q3 = $scope.slEG.value;
             }
         }
     };
+    /*$scope.slANX = {
+     //value: 0,
+     options: {
+     //showTicksValues: true,
+     stepsArray: [
+     {value: 0, legend: 'Très anxieux'},
+     {value: 2},
+     {value: 3},
+     {value: 4},
+     {value: 5},
+     {value: 6},
+     {value: 7},
+     {value: 8},
+     {value: 9},
+     {value: 10, legend: 'Parfaitement relaxé'}
+     ],
+     onChange: function () {
+     $scope.scoring_data.p4q3 = $scope.slEG.value;
+     }
+     }
+     };*/
 });
