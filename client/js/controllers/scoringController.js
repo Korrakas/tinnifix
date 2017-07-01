@@ -8,26 +8,26 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
-        $scope.scoring_data.p1q1 = 1;
-        $scope.scoring_data.p1q2 = 1;
-        $scope.scoring_data.p1q3 = 1;
-        $scope.scoring_data.p1q4 = 1;
-        $scope.scoring_data.p1q5 = 1;
-        $scope.scoring_data.p1q6 = 1;
-        $scope.scoring_data.p1q7 = 1;
+        $scope.scoring_data.p1q1 = 0;
+        $scope.scoring_data.p1q2 = 0;
+        $scope.scoring_data.p1q3 = 0;
+        $scope.scoring_data.p1q4 = 0;
+        $scope.scoring_data.p1q5 = 0;
+        $scope.scoring_data.p1q6 = 0;
+        $scope.scoring_data.p1q7 = 0;
 
         $scope.scoring_data.p2q1 = 0;
         $scope.scoring_data.p2q2 = 0;
         $scope.scoring_data.p2q3 = 0;
         $scope.scoring_data.p2q4 = 0;
 
-        $scope.scoring_data.p3q1 = 1;
-        $scope.scoring_data.p3q2 = 1;
-        $scope.scoring_data.p3q3 = 1;
-        $scope.scoring_data.p3q4 = 1;
-        $scope.scoring_data.p3q5 = 1;
-        $scope.scoring_data.p3q6 = 1;
-        $scope.scoring_data.p3q7 = 1;
+        $scope.scoring_data.p3q1 = 0;
+        $scope.scoring_data.p3q2 = 0;
+        $scope.scoring_data.p3q3 = 0;
+        $scope.scoring_data.p3q4 = 0;
+        $scope.scoring_data.p3q5 = 0;
+        $scope.scoring_data.p3q6 = 0;
+        $scope.scoring_data.p3q7 = 0;
 
         $scope.scoring_data.p4q1 = 0;
         $scope.scoring_data.p4q2 = 0;
