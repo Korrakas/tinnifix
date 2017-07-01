@@ -6,7 +6,7 @@
 var mainApp = angular.module('mainApp');
 
 
-mainApp.factory('AccountService', function ($http, $q, $state) {
+mainApp.factory('AccountService', function ($http, $q, $state, ScoreService) {
 
     var Service = {};
     var isAuthBool = false;
@@ -50,6 +50,7 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
     };
 
     Service.login = function (email, password) {
+
         var auth_header = "Basic " + btoa(email + ':' + password);
 
         var promesse_login = $http({
@@ -62,6 +63,7 @@ mainApp.factory('AccountService', function ($http, $q, $state) {
             console.log('Utilisateur authentifié avec succès.');
             isAuthBool = true;
             user = response.data;
+            ScoreService.sendPendingData();
         }, function (response) {
             console.log('Erreur dans l\'authentification');
             console.log(response);

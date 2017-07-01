@@ -16,7 +16,8 @@ def index(request):
                    "humanize-duration/humanize-duration.js",
                    "moment/moment.js",
                    "angular-timer/dist/angular-timer.js",
-                   "angular-sanitize/angular-sanitize.min.js"
+                   "angular-sanitize/angular-sanitize.min.js",
+                   "angular-cookies/angular-cookies.min.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",

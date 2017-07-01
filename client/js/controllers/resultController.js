@@ -5,4 +5,6 @@ mainApp.controller('ResultController', function ($scope, $http, ScoreService, Ac
     $scope.isConnected = function () {
         return AccountService.isAuthenticated();
     };
+
+
 });

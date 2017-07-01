@@ -54,14 +54,18 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.validation = function () {
         $scope.score = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
-        $scope.score = $scope.score + ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
-        $scope.score = $scope.score + $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
-        $scope.score = $scope.score + $scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3;
+        $scope.score += ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
+        $scope.score += $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
+        $scope.score += $scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3;
         $scope.score = 100 - $scope.score;
         if (AccountService.isAuthenticated()) {
             ScoreService.sendScore($scope.score).then(function () {
                 console.log("data sent");
             });
+        }
+        else {
+            ScoreService.delayScore($scope.score);
+            console.log("Score placé en attente (cookie) jusqu'à connexion.");
         }
         $state.go('scoringEnd', {score: $scope.score});
     };
@@ -181,7 +185,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             //showTicksValues: true,
             stepsArray: [
                 {value: 1, legend: 'Très anxieux'},
-                {value: 2, legend:'hihi'},
+                {value: 2, legend: ''},
                 {value: 3},
                 {value: 4},
                 {value: 5},
