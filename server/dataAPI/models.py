@@ -54,3 +54,16 @@ class ScoreEntry(models.Model):
     score = models.IntegerField(blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.score)
+
+class ObjectiveEntry(models.Model):
+    user = models.ForeignKey(User)
+
+    objective = models.IntegerField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.objective)

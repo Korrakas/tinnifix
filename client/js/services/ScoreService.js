@@ -9,6 +9,8 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
     var Service = {};
     var scores = {};
     var last_score;
+    var objectives = {};
+    var last_objective;
 
     Service.sendScore = function(score){
         return $http({
@@ -24,7 +26,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
         });
     };
 
-    Service.reloadScores = function () {
+    Service.loadScores = function () {
         return $http({
             method: 'GET',
             url: '/data-api/score/'
@@ -32,6 +34,7 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
             console.log('Scores récupérés avec succès du serveur.');
             console.log(response);
             scores = response.data;
+            last_score = response.data[0];
         }, function(response){
             console.log("Erreur lors de la récupération des scores sur le serveur.");
             console.log(response);
@@ -42,8 +45,49 @@ mainApp.factory('ScoreService', function ($http) { // TODO OOOOOO !!!!!
         return scores;
     };
 
+    Service.getLocalLastScore = function () {
+        return last_score;
+    };
+
     Service.pushScore = function (score) {
         last_score = score;
+    };
+
+    Service.sendObjective = function (objective) {
+        return $http({
+            method: 'POST',
+            url: '/data-api/objective/',
+            data: {'objective':objective},
+            contentType: 'application/json'
+        }).then(function (response) {
+            console.log('Objectif envoyé au serveur avec succès.');
+        }, function(response){
+            console.log("Erreur lors de l'envoi de l'objectif.");
+            console.log(response);
+        });
+    };
+
+    Service.loadObjectives = function () {
+        return $http({
+            method: 'GET',
+            url: '/data-api/objective/'
+        }).then(function (response) {
+            console.log('Objectifs récupérés avec succès du serveur.');
+            console.log(response);
+            objectives = response.data;
+            last_objective = response.data[0];
+        }, function(response){
+            console.log("Erreur lors de la récupération des objectifs sur le serveur.");
+            console.log(response);
+        });
+    };
+
+    Service.getLocalObjectives = function () {
+        return objectives;
+    };
+
+    Service.getLocalLastObjective = function () {
+        return last_objective;
     };
 
     return Service;

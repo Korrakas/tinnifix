@@ -7,5 +7,6 @@ urlpatterns = [
     url(r'^register/$', RegisterView.as_view()),
     url(r'^users/$', UserView.as_view()),
     url(r'^users/pay/$', PaymentView.as_view()),
-    url(r'^score/$', ScoreView.as_view())
+    url(r'^score/$', ScoreView.as_view()),
+    url(r'objective/$', ObjectiveView.as_view())
 ]

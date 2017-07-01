@@ -156,24 +156,44 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             }
         }
     };
+    /*$scope.slANX = {
+     value: 0,
+     options: {
+     floor: 0,
+     ceil: 10,
+     step: 1,
+     translate: function (value) {
+     if (value === 0)
+     return 'Très anxieux';
+     else if (value === 10)
+     return 'Parfaitement relaxé';
+     else
+     return value;
+     },
+     onChange: function () {
+     $scope.scoring_data.p4q3 = $scope.slEG.value;
+     }
+     }
+     };*/
     $scope.slANX = {
-        value: 0,
+        //value: 0,
         options: {
-            floor: 0,
-            ceil: 10,
-            step: 1,
-            translate: function (value) {
-                if (value === 0)
-                    return 'Très anxieux';
-                else if (value === 10)
-                    return 'Parfaitement relaxé';
-                else
-                    return value;
-            },
+            //showTicksValues: true,
+            stepsArray: [
+                {value: 1, legend: 'Très anxieux'},
+                {value: 2, legend:'hihi'},
+                {value: 3},
+                {value: 4},
+                {value: 5},
+                {value: 6},
+                {value: 7},
+                {value: 8},
+                {value: 9},
+                {value: 10, legend: 'Parfaitement relaxé'}
+            ],
             onChange: function () {
                 $scope.scoring_data.p4q3 = $scope.slEG.value;
             }
         }
     };
-
 });

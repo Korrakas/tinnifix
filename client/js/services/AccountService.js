@@ -90,7 +90,7 @@ mainApp.factory('AccountService', function ($http, $q) {
         return isAuthBool;
     };
 
-    Service.reloadUser = function () {
+    Service.loadUser = function () {
         var promesse_reload = $http({
             method: 'GET',
             url: '/data-api/users/'

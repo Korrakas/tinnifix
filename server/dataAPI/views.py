@@ -8,7 +8,7 @@ from rest_framework.views import APIView
 
 from . import authentication
 from . import serializers
-from .models import TinnitusEvaluation, ScoreEntry
+from .models import *
 
 
 class RegisterView(APIView):
@@ -93,7 +93,7 @@ class UserView(APIView):
 
 
 class AuthView(APIView):
-    authentication_classes = (authentication.QuietBasicAuthentication,)
+    authentication_classes = (authentication.QuietBasicAuthentication, SessionAuthentication)
 
     def post(self, request, *args, **kwargs):
         if not request.user.is_anonymous():
@@ -129,8 +129,8 @@ class TinnitusEvaluationView(APIView):
 
 class ScoreView(APIView):
     def get(self, request):
-        score_entries = ScoreEntry.objects.filter(user=request.user)
-        eval_scores = serializers.ScoreEntrySerializer(score_entries)
+        score_entries = ScoreEntry.objects.filter(user=request.user).order_by('-created_at')
+        eval_scores = serializers.ScoreEntrySerializer(score_entries, many=True)
         return Response(eval_scores.data)
 
     def post(self, request):
@@ -140,8 +140,24 @@ class ScoreView(APIView):
             score_seri.save()
             return Response(score_seri.data)
         else:
-            print(score_seri.errors)
-        return Response(status=status.HTTP_400_BAD_REQUEST)
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+class ObjectiveView(APIView):
+    def get(self, request):
+        objective_entries = ObjectiveEntry.objects.filter(user=request.user).order_by('-created_at')
+        objective_seri = serializers.ObjectiveEntrySerializer(objective_entries, many=True)
+        return Response(objective_seri.data)
+
+    def post(self, request):
+        obj_entry = ObjectiveEntry.objects.create(user=request.user)
+        obj_seri = serializers.ObjectiveEntrySerializer(obj_entry, data=request.data)
+        if obj_seri.is_valid():
+            obj_seri.save()
+            return Response(obj_seri.data)
+        else:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
 
 
 translation_dict = {
