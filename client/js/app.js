@@ -147,14 +147,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             views: {
                 'content': {
                     templateUrl: prefixURL + 'scoringEnd.html',
-                    controller: 'ResultController',
-                    params: {score: null}
+                    controller: 'ResultController'
                 },
                 'navbar': {
                     templateUrl: prefixURL + 'navbar.html',
                     controller: 'NavbarController'
                 }
-            }
+            },
+            params: {score: null}
         })
     ;
 });
