@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" sizes="144x144" href="static/favicon/apple-icon-144x144.png">
     <link rel="apple-touch-icon" sizes="152x152" href="static/favicon/apple-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="static/favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="static/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="static/favicon/android-icon-192x192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="static/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="96x96" href="static/favicon/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="static/favicon/favicon-16x16.png">
@@ -44,14 +44,17 @@
 
 </head>
 <body>
+<div id="app" class="container-fluid">
 
-    <div ui-view="navbar" ></div>
+    <div id="navbar" ui-view="navbar"></div>
 
-    <div ui-view="content" autoscroll="true"></divui-view>
+    <div id="content" ui-view="content" autoscroll="true"></div>
 
-    <footer>
+        <footer>
 
-    </footer>
+        </footer>
+    </div>
+</div>
 
 </body>
 </html>

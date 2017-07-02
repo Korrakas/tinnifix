@@ -26,20 +26,21 @@ def index(request):
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js"
                  ]
-    custom_css = ["css/style.css",
+    custom_css = ["css/latofonts.css",
+                  "css/style.css",
                   "css/buttons.css",
                   "css/links.css",
                   "css/responsive.css",
                   "css/radiobutton.css",
                   "css/rzslider.css",
-                  "css/dashboard.css"
+                  "css/dashboard.css",
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
     services_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'services'))
     for p in controllers_js:
-        custom_js.append(str("js/controllers/"+p))
+        custom_js.append(str("js/controllers/" + p))
     for p in services_js:
-        custom_js.append(str("js/services/"+p))
+        custom_js.append(str("js/services/" + p))
 
     return render(request, 'deliver/index.html', locals())
