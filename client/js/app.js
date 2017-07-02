@@ -8,23 +8,55 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
     $stateProvider
         .state('home', {
             url: '/',
-            templateUrl: prefixURL + 'home.html',
-            controller: 'HomeController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'home.html',
+                    controller: 'HomeController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('error', {
             url: '/error',
-            templateUrl: prefixURL + 'error.html',
-            controller: 'HomeController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'error.html',
+                    controller: 'HomeController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('dashboard', {
             url: '/dashboard',
-            templateUrl: prefixURL + 'dashboard.html',
-            controller: 'DashboardController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'dashboard.html',
+                    controller: 'DashboardController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('settings', {
             url: '/settings',
-            templateUrl: prefixURL + 'settings.html',
-            controller: 'AccountController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'settings.html',
+                    controller: 'AccountController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('settings.sum', {
             url: '/settings',
@@ -36,18 +68,42 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('login', {
             url: '/login',
-            templateUrl: prefixURL + 'login.html',
-            controller: 'LogController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'login.html',
+                    controller: 'LogController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('register', {
             url: '/register',
-            templateUrl: prefixURL + 'register.html',
-            controller: 'LogController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'register.html',
+                    controller: 'LogController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('assessment', {
             url: '/diag',
-            templateUrl: prefixURL + 'assessment.html',
-            controller: 'AssessmentController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'assessment.html',
+                    controller: 'AssessmentController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('assessment.eval1', {
             url: '/eval1',
@@ -59,8 +115,16 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('scoring', {
             url: '/scoring',
-            templateUrl: prefixURL + 'scoring.html',
-            controller: 'ScoringController'
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'scoring.html',
+                    controller: 'ScoringController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
         })
         .state('scoring.scoring1', {
             url: '/sc1',
@@ -80,10 +144,16 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('scoringEnd', {
             url: '/score',
-            templateUrl: prefixURL + 'scoringEnd.html',
-            controller: 'ResultController',
-            params: {
-                score: null
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'scoringEnd.html',
+                    controller: 'ResultController',
+                    params: {score: null}
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
             }
         })
     ;

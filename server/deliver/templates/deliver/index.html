@@ -45,9 +45,9 @@
 </head>
 <body>
 
-    <div ng-include="'static/views/navbar.html'"></div>
+    <div ui-view="navbar" ></div>
 
-    <ui-view autoscroll="true"></ui-view>
+    <div ui-view="content" autoscroll="true"></divui-view>
 
     <footer>
 
