@@ -44,16 +44,15 @@
 
 </head>
 <body>
-<div id="app" class="container-fluid">
+<div id="navbar" ui-view="navbar"></div>
+<div id="app" class="container">
+    <div id="content" ui-view="content" autoscroll="true">
 
-    <div id="navbar" ui-view="navbar"></div>
-
-    <div id="content" ui-view="content" autoscroll="true"></div>
-
-        <footer>
-
-        </footer>
     </div>
+    <footer>
+
+    </footer>
+</div>
 </div>
 
 </body>

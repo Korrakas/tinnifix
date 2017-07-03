@@ -1,4 +1,4 @@
-mainApp.controller('settingsController', function ($scope, AuthService, $state, RegisterService, TinnitusEvaluationService) {
+mainApp.controller('_old_settingsController', function ($scope, AuthService, $state, RegisterService, TinnitusEvaluationService) {
     if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }
