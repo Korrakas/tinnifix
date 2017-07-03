@@ -96,11 +96,17 @@
     margin-top: 10px;
     font-size: 20px !important;
 }
-.inner-wg {
+.inner-wg-title {
     border: solid;
     border-color: white;
     padding: 10px;
-    border-width: thin
+    border-width: thin;
+    color: white;
+}
+
+.inner-wg-content {
+    color: black;
+    font-size: 20px;
 }
 
 @-webkit-keyframes shine {
@@ -141,4 +147,10 @@
     opacity: 0;
     left: 100%;
   }
+}
+
+.panel {
+    background: transparent;
+    border: none;
+    box-shadow: none !important;
 }
