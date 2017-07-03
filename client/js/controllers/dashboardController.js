@@ -3,7 +3,7 @@
 mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state, $sce) {
     AccountService.mustBeConnected();
 
-    $scope.my_score = $scope.my_objective = '<img src = "static/images/spin.svg" / >';
+    $scope.my_score = $scope.my_objective = '<img src = "static/images/ring.svg" width="45px" / >';
 
 
     AccountService.loadUser().then(function () {

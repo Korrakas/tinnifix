@@ -34,6 +34,7 @@ def index(request):
                   "css/radiobutton.css",
                   "css/rzslider.css",
                   "css/dashboard.css",
+                  "css/navbar.css"
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
