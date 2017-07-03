@@ -37,7 +37,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
     $scope.initialiseValeurs();
 
     $scope.nextPage = function () {
-        console.log($scope.scoring_data);
+        console.log($state.current.name);
         if ($state.current.name === 'scoring.scoring4') {
             $scope.validation();
         }

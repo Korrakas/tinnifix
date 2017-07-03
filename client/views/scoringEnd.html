@@ -1,5 +1,5 @@
 <div class="container-fluid" id="outer-page">
-    <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 18%">
+    <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 15%">
         <h1 id="title-sc">Votre score :</h1>
         <h1 id="nb-sc">{{score+'%'}}</h1>
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
@@ -34,18 +34,18 @@
                 <h1 id="choice-sc-title">Choisir un objectif</h1>
                 <div class="col-xs-12 col-sm-4">
                     <h2> bla bla bla </h2>
-                    <a class="btn btn-sm animated-button generic-main-btn-one"
+                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
                        ng-click="validateObjective(score+10)">{{score + 10}}</a>
                 </div>
                 <div class="col-xs-12 col-sm-4">
                     <h2> bla bla bla </h2>
-                    <a class="btn btn-sm animated-button generic-main-btn-one"
+                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
                        ng-click="validateObjective(score+20)">{{score + 20}}</a>
                 </div>
 
                 <div class="col-xs-12 col-sm-4">
                     <h2> bla bla bla </h2>
-                    <a class="btn btn-sm animated-button generic-main-btn-one"
+                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
                        ng-click="validateObjective(score+30)">{{score + 30}}</a>
                 </div>
                 <div ng-if="objective">{{objective}}</div>
@@ -59,7 +59,7 @@
                 <hr>
                 <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
             </div>
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
+            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
                 <p class="title-assessment-page"> Pas encore de compte ? </p>
                 <hr>
                 <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three">Inscription</a>

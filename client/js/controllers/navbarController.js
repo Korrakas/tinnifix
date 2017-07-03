@@ -14,14 +14,16 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
         }
     };
 
-    $scope.showFade = false;
+    $scope.navtoggle = true;
 
     $scope.openNav = function() {
         document.getElementById("mySidenav").style.width = "320px";
+        $scope.navtoggle = false;
     };
 
     $scope.closeNav = function() {
         document.getElementById("mySidenav").style.width = "0";
+        $scope.navtoggle = true;
     };
 
     AccountService.loadUser().then(function () {
