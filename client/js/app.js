@@ -156,6 +156,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             },
             params: {score: null}
         })
+        .state('credits', {
+            url: '/ccu',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'credits.html',
+                    controller: 'HomeController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
     ;
 });
 

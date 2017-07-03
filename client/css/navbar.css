@@ -73,3 +73,11 @@
     background: rgba(255, 255, 255, 0.1);
     margin-bottom: 20px;
 }
+
+#credit {
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    font-size: 18px;
+}
