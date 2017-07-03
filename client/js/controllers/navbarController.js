@@ -8,7 +8,7 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
         return AccountService.isAuthenticated();
     };
     $scope.logout = function () {
-        if (confirm("sure to dc")) {
+        if (confirm("Êtes vous sûr de vouloir vous déconnecter ?")) {
             AccountService.logout();
             $state.go('home');
         }

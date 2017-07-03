@@ -49,7 +49,7 @@
     .sidenav a {font-size: 18px;}
 }
 
-.menu-icon {
+#menuToggle {
     position: fixed;
     top: 0;
     right: 0;
