@@ -27,7 +27,8 @@ html, body {
 }
 
 #app {
-    margin-top: 100px;
+    margin: 0 !important;
+    padding: 0 !important;
 
 }
 
@@ -41,10 +42,10 @@ html, body {
 }
 
 .container-fluid {
-    /*margin: 0;
+    margin: 0;
     display:block;
     overflow:auto;
-    padding:0;*/
+    padding:0;
 }
 
 .jumbotron h1 {
@@ -78,11 +79,6 @@ html, body {
 
 #landing-hero {
     border-radius: 0;
-    padding-top: 20%; /* Hauteur / largeur * 100 */
-    /*background-image: url(../images/header-couleur-IMT.png);
-    */
-    background-size: contain;
-    background-repeat: no-repeat;
     position: relative;
 }
 #landing-hero:before {

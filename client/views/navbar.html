@@ -1,25 +1,20 @@
-<nav class="navbar navbar-inverse navbar-static-top" role="navigation" ng-controller="HomeController">
-    <div class="container" style="width: 100%">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-        </div>
-        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-            <ul class="nav navbar-nav borderXwidth container-nav">
-                <li>
-                    <a id="IMTlink" class="menu-element" href="https://immersivetherapy.fr" target="_blank">
-                        <img src="static/images/LogoTitleHorizontal.png" height="50px">
-                    </a>
-                </li>
-                <li><a ui-sref="home">Accueil</a></li>
-                <li><a ui-sref="login" ng-if="!isConnected()">Connexion</a></li>
-                <li><a ui-sref="register" ng-if="!isConnected()">Inscription</a></li>
-                <li><a ui-sref="dashboard" ng-if="isConnected()">Dashboard</a></li>
-                <li><a ui-sref="home" ng-if="isConnected()" ng-click="logout()">Déconnexion</a></li>
-            </ul>
-        </div>
-</nav>
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" ng-click="closeNav()">&times;</a>
+    <div class="resume row" ng-if="isConnected()">
+        <img src="static/images/blankprofil.png" width="50px" class="menu-pic col-xs-4"/>
+        <p>{{user.first_name}} {{user.last_name}}</p>
+        <p>{{my_score}} score</p>
+    </div>
+    <a ui-sref="home"><span class="glyphicon glyphicon-home" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Accueil</a>
+    <a ui-sref="login" ng-if="!isConnected()"><span class="glyphicon glyphicon-log-in" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Connexion</a>
+    <a ui-sref="register" ng-if="!isConnected()"><span class="glyphicon glyphicon-edit" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Inscription</a>
+    <a ui-sref="dashboard" ng-if="isConnected()"><span class="glyphicon glyphicon-object-align-top" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Dashboard</a>
+    <a href="" ng-if="isConnected()" ng-click="logout()">
+        <span class="glyphicon glyphicon-log-out" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Déconnexion
+    </a>
+</div>
+
+<!-- Use any element to open the sidenav -->
+<span id="menuToggle" ng-click="openNav()">
+    <img src="static/images/menu_icon.png" width="50px" class="menu-icon"/>
+</span>
