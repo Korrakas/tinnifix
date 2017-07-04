@@ -24,7 +24,9 @@ def index(request):
                     "angular-widget-grid/angular-widget-grid.css"
                     ]
     custom_js = ["js/app.js",
-                 "js/unsavedChanges.js"
+                 "js/unsavedChanges.js",
+                 "js/raphael-2.1.4.min.js",
+                 "js/justgage.js"
                  ]
     custom_css = ["css/latofonts.css",
                   "css/style.css",
