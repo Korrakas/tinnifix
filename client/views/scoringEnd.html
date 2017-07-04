@@ -1,6 +1,6 @@
 <div class="container-fluid" id="outer-page">
     <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
-        <h1 id="title-sc">Votre score de bien-être auditif :</h1>
+        <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
         <h1 id="nb-sc">{{score}}</h1>
 
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
@@ -8,55 +8,60 @@
         <div id="my_score" ng-show="score != null">
             <div ng-show="score <= 22">
                 <h2>Classe E</h2>
-                <p>Vous acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
+                <p class="question-name">Vous acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
                     penser.</p>
             </div>
             <div ng-show="score > 22 && score <= 42">
                 <h2>Classe D</h2>
-                <p>Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
+                <p class="question-name">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
             </div>
             <div ng-show="score > 42 && score <= 62">
                 <h2>Classe C</h2>
-                <p>Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
+                <p class="question-name">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
                     pour les laisser de côté.</p>
             </div>
             <div ng-show="score > 63 && score <= 82">
                 <h2>Classe B</h2>
-                <p>Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
+                <p class="question-name">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
             </div>
             <div ng-show="score > 82 && score <= 100">
                 <h2>Classe A</h2>
-                <p>Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
+                <p class="question-name">Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
             </div>
         </div>
         <hr>
         <div>
             <div class="col-xs-12" ng-show="score != null && score < 100">
-                <h1 id="choice-sc-title">Choisir un objectif : <div ng-if="objective">{{objective}}</div></h1>
+                <h1 id="choice-sc-title">Choisir un objectif : {{choice_obj}}</h1>
                 <div class="col-xs-12 col-sm-4" ng-show="(score + 10) <= 100">
                     <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+10)">{{score + 10}}</a>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 10">
+                    </div>
                 </div>
                 <div class="col-xs-12 col-sm-4" ng-show="(score + 20) <= 100">
                     <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+20)">{{score + 20}}</a>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 20">
+                    </div>
                 </div>
                 <div class="col-xs-12 col-sm-4" ng-show="(score + 30) <= 100">
                     <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+30)">{{score + 30}}</a>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 30">
+                    </div>
                 </div>
                 <div class="col-xs-12 col-sm-4" ng-show="(score + 20) >= 100">
                     <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(100)">100</a>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="100">
+                    </div>
                 </div>
                 <div class="col-xs-12 col-sm-4" ng-show="(score + 20) <= 100 && (score + 30) >= 100">
                     <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(100)">100</a>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="100">
+                    </div>
                 </div>
             </div>
 
@@ -76,9 +81,9 @@
         <div ng-if="isConnected()">
 
             <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
-                <p class="title-assessment-page"> Vers le tableau de bord </p>
+                <p class="title-assessment-page"> Vers votre Espace Perso </p>
                 <hr>
-                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three">Terminer</a>
+                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three" ng-click="validateObjective(choice_obj)">Terminer</a>
             </div>
         </div>
     </div>

@@ -4,7 +4,7 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.curr_page = 1;
     $scope.score = -1;
-
+    $scope.choice_obj = 0;
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
