@@ -1,8 +1,8 @@
-<div class="container-fluid" id="outer-page">
+<div class="container-fluid" id="outer-page" ng-show="!dataLoading">
 
     <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
         <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
-        <div id="gauge" style="width:400px; height:320px; display: block; margin: auto"></div>
+        <div id="gauge" style="width:400px; height:320px; display: block; margin: auto" ng-show="score != null"></div>
 
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
             le test</a>

@@ -1,18 +1,21 @@
 mainApp.controller('ResultController', function ($scope, $http, ScoreService, AccountService, $state, $stateParams) {
     $scope.score = $stateParams.score;
 
+    window.onbeforeunload = function(event) {
+        return ' ';
+    }
+
       var g = new JustGage({
           id: "gauge",
           value: $scope.score,
           min: 0,
           max: 100,
-          title: "Score",
           customSectors: [{
-            color : "#75D500",
+            color : "#C21100",
             lo : 0,
             hi : 22
           },{
-            color : "#ACD200",
+            color : "#CA8000",
             lo : 22,
             hi : 42
           },{
@@ -20,14 +23,14 @@ mainApp.controller('ResultController', function ($scope, $http, ScoreService, Ac
             lo : 42,
             hi : 62
           },{
-              color : "#CA8000",
+              color : "#ACD200",
             lo : 62,
             hi : 82
           },{
-              color : "#C21100",
+              color : "#75D500",
             lo : 82,
             hi : 100
-          }],
+          }]
       });
 
     $scope.isConnected = function () {
