@@ -245,6 +245,7 @@ input[type="text"].focus, input[type="email"]:focus, input[type="password"]:focu
 
 #title-sc, #choice-sc-title {
     font-weight: 900;
+    font-size: 24px !important;
 }
 #nb-sc {
     font-weight: 900;
@@ -313,3 +314,6 @@ ul.progress_bar li:before{
     z-index: 2;
 }
 
+#about h2 {
+    text-align: center;
+}

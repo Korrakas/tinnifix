@@ -169,6 +169,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('about', {
+            url: '/about',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'about.html',
+                    controller: 'HomeController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
     ;
 });
 

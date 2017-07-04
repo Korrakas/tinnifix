@@ -1,5 +1,7 @@
-.profil-row-1, .profil-row-2 {
-    background-color: #64255e;
+.profil-row-1 {
+    background-image: url("../images/bg-profil.png");
+    background-repeat: no-repeat;
+    background-size: cover;
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
@@ -29,9 +31,14 @@
 }
 
 .profil-row-2 {
-    background-image: url("../images/blurrywallpaper.jpg");
+    /*background-image: url("../images/blurrywallpaper.jpg");
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: cover;*/
+    background-color: #64255e;
+    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    text-align: center;
 }
 .profil-row-3 {
     background-color: #64255e;
@@ -72,7 +79,9 @@
 
 /* from: http://stackoverflow.com/questions/796087/make-a-div-into-a-link */
 .wg-dashboard {
-    background: rgba(100, 37, 94, 1);
+    background-image: url("../images/blurrywallpaper.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
     padding: 3%;
     margin-bottom: 2%;
     width: 100%;

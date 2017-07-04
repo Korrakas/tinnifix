@@ -7,7 +7,7 @@
                     <div class="profil-content">
                         <img src="static/images/blankprofil.png" class="profil-pic col-xs-offset-3 col-xs-6">
                         <p class="profil-title col-xs-12"> {{user.first_name}} {{user.last_name}} </p>
-                        <p class="profil-undertitle col-xs-12"> {{user.email}} </p>
+                        <p class="profil-undertitle col-xs-12"> {{user.username}} </p>
                     </div>
                 </div>
                 <div class="row profil-row-2">
@@ -19,10 +19,10 @@
             </div>
             <div class="row space-buffer">
                 <div class="row profil-row-3">
-                    <p class="profil-title col-xs-12" ng-bind-html="my_score"></p>
                     <p class="profil-undertitle col-xs-12"> Votre score </p>
-                    <p class="profil-title col-xs-12" ng-bind-html="my_objective"></p>
+                    <p class="profil-title col-xs-12" ng-bind-html="my_score"></p>
                     <p class="profil-undertitle col-xs-12"> Votre objectif </p>
+                    <p class="profil-title col-xs-12" ng-bind-html="my_objective"></p>
                 </div>
             </div>
         </div>
@@ -38,8 +38,8 @@
                 <div id="collapse1" class="collapse inner-wg-content">
                     <p>Explications de l'étape</p>
                     <hr>
-                    <p><strong>Votre score :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
-                    <p><strong>Votre objectif :</strong><p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas encore fait le test.</p></p>
+                    <p><strong>Bien-être actuel :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
+                    <p><strong>Bien-être visé :</strong><p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas encore fait le test.</p></p>
                     <!--<p><strong>Date du dernier test</strong> : </p>-->
                     <hr>
                     <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>

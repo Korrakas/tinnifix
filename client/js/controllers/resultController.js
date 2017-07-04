@@ -3,7 +3,7 @@ mainApp.controller('ResultController', function ($scope, $http, ScoreService, Ac
 
     window.onbeforeunload = function(event) {
         return ' ';
-    }
+    };
 
       var g = new JustGage({
           id: "gauge",
