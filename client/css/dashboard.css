@@ -34,7 +34,7 @@
     background-size: cover;
 }
 .profil-row-3 {
-    background-color: #a2579c;
+    background-color: #64255e;
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
@@ -78,6 +78,7 @@
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
+    cursor: pointer;
 }
 .wg-dashboard:hover {
     -webkit-transform: scale(1.05);
