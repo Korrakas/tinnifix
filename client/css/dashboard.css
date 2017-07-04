@@ -9,7 +9,7 @@
 }
 .profil-content {
     position: relative;
-    top: -25px;
+    /*top: -25px;*/
 }
 .profil-pic {
     padding: 0;
@@ -34,14 +34,14 @@
     /*background-image: url("../images/blurrywallpaper.jpg");
     background-repeat: no-repeat;
     background-size: cover;*/
-    background-color: #64255e;
+    background-color: #66265e;
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     text-align: center;
 }
 .profil-row-3 {
-    background-color: #64255e;
+    background-color: #66265e;
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);

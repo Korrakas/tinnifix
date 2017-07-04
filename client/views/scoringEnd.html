@@ -2,32 +2,27 @@
 
     <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
         <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
-        <div id="gauge" style="width:400px; height:320px; display: block; margin: auto" ng-show="score != null"></div>
+        <div id="gauge" style="position: relative; top: -30px; width:400px; height:320px; display: block; margin: auto" ng-show="score != null"></div>
 
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
             le test</a>
         <div id="my_score" ng-show="score != null">
             <div ng-show="score <= 22">
-                <h2>Classe E</h2>
-                <p class="question-name">Vos acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
+                <p class="title-assessment-page">Vos acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
                     penser.</p>
             </div>
             <div ng-show="score > 22 && score <= 42">
-                <h2>Classe D</h2>
-                <p class="question-name">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
+                <p class="title-assessment-page">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
             </div>
             <div ng-show="score > 42 && score <= 62">
-                <h2>Classe C</h2>
-                <p class="question-name">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
+                <p class="title-assessment-page">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
                     pour les laisser de côté.</p>
             </div>
             <div ng-show="score > 63 && score <= 82">
-                <h2>Classe B</h2>
-                <p class="question-name">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
+                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
             </div>
             <div ng-show="score > 82 && score <= 100">
-                <h2>Classe A</h2>
-                <p class="question-name">Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
+                <p class="title-assessment-page">Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
             </div>
         </div>
         <hr>
