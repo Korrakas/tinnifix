@@ -201,17 +201,16 @@ html, body {
     display: inline-table;*/
 }
 .title-assessment-page {
-    font-size: 1.4vw;
+    font-size: medium;
 }
 .question-name {
-    font-size: 1.2vw;
+    font-size: medium;
 }
 .question-list {
     width: 50%;
 }
-
 .table-qcm p {
-    font-size: x-large;
+    font-size: medium;
 }
 
 .case-qcm {
