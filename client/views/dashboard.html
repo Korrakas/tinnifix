@@ -38,9 +38,9 @@
                 <div id="collapse1" class="collapse inner-wg-content">
                     <p>Explications de l'étape</p>
                     <hr>
-                    <p>Votre score :<p ng-bind-html="my_score_two"></p></p>
-                    <p>Votre objectif :<p ng-bind-html="my_objective_two"></p></p>
-                    <p><strong>Date du dernier test</strong> : </p>
+                    <p><strong>Votre score :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
+                    <p><strong>Votre objectif :</strong><p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas encore fait le test.</p></p>
+                    <!--<p><strong>Date du dernier test</strong> : </p>-->
                     <hr>
                     <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
                 </div>
@@ -127,7 +127,7 @@
               <div class="panel">
                 <div class="wg-dashboard-disabled" data-toggle="collapse" data-parent="#accordion" data-target="#collapse9">
                     <div class="inner-wg">
-                        <p>IX - Je fais un premier bilan de mon programme personnalisée</p>
+                        <p>IX - Je fais un premier bilan de mon programme personnalisé</p>
                     </div>
                 </div>
                 <div id="collapse9" class="collapse">

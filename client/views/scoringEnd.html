@@ -1,7 +1,8 @@
 <div class="container-fluid" id="outer-page">
     <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
-        <h1 id="title-sc">Votre score :</h1>
+        <h1 id="title-sc">Votre score de bien-être auditif :</h1>
         <h1 id="nb-sc">{{score}}</h1>
+
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
             le test</a>
         <div id="my_score" ng-show="score != null">
@@ -61,15 +62,15 @@
 
         </div>
         <div ng-if="!isConnected()">
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
-                <p class="title-assessment-page"> Déjà un compte ? </p>
-                <hr>
-                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
-            </div>
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
+            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%">
                 <p class="title-assessment-page"> Pas encore de compte ? </p>
                 <hr>
                 <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three">Inscription</a>
+            </div>
+            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
+                <p class="title-assessment-page"> Déjà un compte ? </p>
+                <hr>
+                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
             </div>
         </div>
         <div ng-if="isConnected()">
