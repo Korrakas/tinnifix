@@ -5,3 +5,5 @@ from .models import *
 
 admin.site.register(Profile)
 admin.site.register(TinnitusEvaluation)
+admin.site.register(ScoreEntry)
+admin.site.register(ObjectiveEntry)
