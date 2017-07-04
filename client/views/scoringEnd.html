@@ -9,20 +9,23 @@
         <div id="my_score" ng-show="score != null">
             <div ng-show="score <= 22">
                 <p class="title-assessment-page">Vos acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
-                    penser.</p>
+                    penser.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 22 && score <= 42">
-                <p class="title-assessment-page">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
+                <p class="title-assessment-page">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.
+                    <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 42 && score <= 62">
                 <p class="title-assessment-page">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
-                    pour les laisser de côté.</p>
+                    pour les laisser de côté.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 63 && score <= 82">
-                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
+                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.
+                <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 82 && score <= 100">
-                <p class="title-assessment-page">Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
+                <p class="title-assessment-page">Vous pouvez vivre sans être réellement impacté par vos acouphènes.
+                <br>Si vous le souhaitez vous pouvez continuer à utiliser TinniFix pour poursuivre l'amélioration de votre bien-être.</p>
             </div>
         </div>
         <hr>
@@ -76,10 +79,8 @@
         </div>
         <div ng-if="isConnected()">
 
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
-                <p class="title-assessment-page"> Vers votre Espace Perso </p>
-                <hr>
-                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three" ng-click="validateObjective(choice_obj)">Terminer</a>
+            <div class="login-form col-sm-8 col-sm-offset-2 col-xs-12" style="margin-top: 5%">
+                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three" ng-click="validateObjective(choice_obj)">Vers votre Espace Perso</a>
             </div>
         </div>
     </div>
