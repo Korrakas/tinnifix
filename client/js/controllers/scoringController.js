@@ -3,8 +3,8 @@
 mainApp.controller('ScoringController', function ($scope, $http, ScoreService, AccountService, $state) {
 
     $scope.curr_page = 1;
-    $scope.score = 1337;
-
+    $scope.score = -1;
+    $scope.choice_obj = 0;
 
     $scope.initialiseValeurs = function () {
         $scope.scoring_data = {};
@@ -54,12 +54,12 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
 
     $scope.validation = function () {
         var a,b;
-        a = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
-        b = ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
-        a += $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
-        b += 30 - ($scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3);
-        //$scope.score = $scope.score;
-        $scope.score = Math.round((70*a+56*b)/(70*56)*100);
+        $scope.score = $scope.scoring_data.p1q1 + $scope.scoring_data.p1q2 + $scope.scoring_data.p1q3 + $scope.scoring_data.p1q4 + $scope.scoring_data.p1q5 + $scope.scoring_data.p1q6 + $scope.scoring_data.p1q7;
+        $scope.score += ($scope.scoring_data.p2q1 / 10) + $scope.scoring_data.p2q2 + ($scope.scoring_data.p2q3 / 10) + ( 10 - $scope.scoring_data.p2q4);
+        $scope.score += $scope.scoring_data.p3q1 + $scope.scoring_data.p3q2 + $scope.scoring_data.p3q3 + $scope.scoring_data.p3q4 + $scope.scoring_data.p3q5 + $scope.scoring_data.p3q6 + $scope.scoring_data.p3q7;
+        $scope.score += 30 - ($scope.scoring_data.p4q1 + $scope.scoring_data.p4q2 + $scope.scoring_data.p4q3);
+        $scope.score = 100 - (Math.round(($scope.score * 100) / 126));
+        //$scope.score = Math.round((70*a+56*b)/(70*56)*100);
         if (AccountService.isAuthenticated()) {
             ScoreService.sendScore($scope.score).then(function () {
                 console.log("Score envoyé sur le serveur.");

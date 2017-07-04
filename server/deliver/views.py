@@ -24,7 +24,9 @@ def index(request):
                     "angular-widget-grid/angular-widget-grid.css"
                     ]
     custom_js = ["js/app.js",
-                 "js/unsavedChanges.js"
+                 "js/unsavedChanges.js",
+                 "js/raphael-2.1.4.min.js",
+                 "js/justgage.js"
                  ]
     custom_css = ["css/latofonts.css",
                   "css/style.css",
@@ -34,7 +36,8 @@ def index(request):
                   "css/radiobutton.css",
                   "css/rzslider.css",
                   "css/dashboard.css",
-                  "css/navbar.css"
+                  "css/navbar.css",
+                  "css/gauge.css"
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))

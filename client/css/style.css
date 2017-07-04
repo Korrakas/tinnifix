@@ -180,7 +180,7 @@ html, body {
     width: 100%;
     border-radius: 0;
     background-image: url(../images/footer-cut.png);
-    background-size: cover;
+    background-size: contain;
     background-repeat: no-repeat;
 }
 #offset-footer {
@@ -201,17 +201,16 @@ html, body {
     display: inline-table;*/
 }
 .title-assessment-page {
-    font-size: 2vw;
+    font-size: large;
 }
 .question-name {
-    font-size: 1.3vw;
+    font-size: medium;
 }
 .question-list {
     width: 50%;
 }
-
 .table-qcm p {
-    font-size: x-large;
+    font-size: medium;
 }
 
 .case-qcm {
@@ -246,6 +245,7 @@ input[type="text"].focus, input[type="email"]:focus, input[type="password"]:focu
 
 #title-sc, #choice-sc-title {
     font-weight: 900;
+    font-size: 24px !important;
 }
 #nb-sc {
     font-weight: 900;
@@ -314,3 +314,6 @@ ul.progress_bar li:before{
     z-index: 2;
 }
 
+#about h2 {
+    text-align: center;
+}

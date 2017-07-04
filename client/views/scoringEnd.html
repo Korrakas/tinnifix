@@ -1,74 +1,86 @@
-<div class="container-fluid" id="outer-page">
-    <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 15%">
-        <h1 id="title-sc">Votre score :</h1>
-        <h1 id="nb-sc">{{score+'%'}}</h1>
+<div class="container-fluid" id="outer-page" ng-show="!dataLoading">
+
+    <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
+        <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
+        <div id="gauge" style="position: relative; top: -30px; width:400px; height:320px; display: block; margin: auto" ng-show="score != null"></div>
+
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
             le test</a>
-        <div id="my_score">
+        <div id="my_score" ng-show="score != null">
             <div ng-show="score <= 22">
-                <h2>Classe E</h2>
-                <p>Vous acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
-                    penser.</p>
+                <p class="title-assessment-page">Vos acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
+                    penser.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 22 && score <= 42">
-                <h2>Classe D</h2>
-                <p>Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.</p>
+                <p class="title-assessment-page">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.
+                    <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 42 && score <= 62">
-                <h2>Classe C</h2>
-                <p>Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
-                    pour les laisser de côté.</p>
+                <p class="title-assessment-page">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
+                    pour les laisser de côté.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 63 && score <= 82">
-                <h2>Classe B</h2>
-                <p>Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.</p>
+                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.
+                <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 82 && score <= 100">
-                <h2>Classe A</h2>
-                <p>Vous pouvez vivre sans être réellement impacté par vos acouphènes.</p>
+                <p class="title-assessment-page">Vous pouvez vivre sans être réellement impacté par vos acouphènes.
+                <br>Si vous le souhaitez vous pouvez continuer à utiliser TinniFix pour poursuivre l'amélioration de votre bien-être.</p>
             </div>
         </div>
         <hr>
         <div>
-            <div class="col-xs-12">
-                <h1 id="choice-sc-title">Choisir un objectif : <div ng-if="objective">{{objective}}</div></h1>
-                <div class="col-xs-12 col-sm-4">
-                    <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+10)">{{score + 10}}</a>
+            <div class="col-xs-12" ng-show="score != null && score < 100">
+                <h1 id="choice-sc-title">Choisir un objectif : {{choice_obj}}</h1>
+                <div class="col-xs-12 col-sm-4" ng-show="(score + 10) < 100">
+                    <h2> {{score + 10}} </h2>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 10">
+                    </div>
                 </div>
-                <div class="col-xs-12 col-sm-4">
-                    <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+20)">{{score + 20}}</a>
+                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) < 100">
+                    <h2> {{score + 20}} </h2>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 20">
+                    </div>
                 </div>
-
-                <div class="col-xs-12 col-sm-4">
-                    <h2> bla bla bla </h2>
-                    <a href="" class="btn btn-sm animated-button generic-main-btn-one"
-                       ng-click="validateObjective(score+30)">{{score + 30}}</a>
+                <div class="col-xs-12 col-sm-4" ng-show="(score + 30) < 100">
+                    <h2> {{score + 30}} </h2>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="score + 30">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) >= 100">
+                    <h2> 100 </h2>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="100">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) < 100 && (score + 30) >= 100">
+                    <h2> 100 </h2>
+                    <div class="table-qcm">
+                        <input type='radio' ng-model="choice_obj" ng-value="100">
+                    </div>
                 </div>
             </div>
 
         </div>
         <div ng-if="!isConnected()">
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
-                <p class="title-assessment-page"> Déjà un compte ? </p>
-                <hr>
-                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
-            </div>
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
+            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%">
                 <p class="title-assessment-page"> Pas encore de compte ? </p>
                 <hr>
                 <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three">Inscription</a>
             </div>
+            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
+                <p class="title-assessment-page"> Déjà un compte ? </p>
+                <hr>
+                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
+            </div>
         </div>
         <div ng-if="isConnected()">
 
-            <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 5%">
-                <p class="title-assessment-page"> Vers le tableau de bord </p>
-                <hr>
-                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three">Terminer</a>
+            <div class="login-form col-sm-8 col-sm-offset-2 col-xs-12" style="margin-top: 5%">
+                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three" ng-click="validateObjective(choice_obj)">Vers votre Espace Perso</a>
             </div>
         </div>
     </div>

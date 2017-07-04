@@ -32,6 +32,6 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
 
     ScoreService.loadScores().then(function () {
         $scope.scores = ScoreService.getLocalScores();
-        $scope.my_score = ScoreService.getLocalLastScore()+'%';
+        $scope.my_score = ScoreService.getLocalLastScore();
     });
 });
