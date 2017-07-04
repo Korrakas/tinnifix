@@ -2,30 +2,39 @@
 
     <div class="col-sm-8 col-sm-offset-2 col-xs-12" style="text-align: center; margin-top: 5%">
         <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
-        <div id="gauge" style="position: relative; top: -30px; width:400px; height:320px; display: block; margin: auto" ng-show="score != null"></div>
+        <div id="gauge" style="position: relative; top: -30px; width:400px; height:320px; display: block; margin: auto"
+             ng-show="score != null"></div>
 
         <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-two" ng-show="score == null">Faire
             le test</a>
         <div id="my_score" ng-show="score != null">
             <div ng-show="score <= 22">
-                <p class="title-assessment-page">Vos acouphènes ne vous quittent pas, et il vous est difficile de traverser une journée sans y
-                    penser.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
+                <p class="title-assessment-page">Vos acouphènes ne vous quittent pas, et il vous est difficile de
+                    traverser une journée sans y
+                    penser.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du
+                    programme TinniFix.</p>
             </div>
             <div ng-show="score > 22 && score <= 42">
                 <p class="title-assessment-page">Vos acouphènes vous gênent régulièrement durant votre vie quotidienne.
-                    <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
+                    <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme
+                    TinniFix.</p>
             </div>
             <div ng-show="score > 42 && score <= 62">
-                <p class="title-assessment-page">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez à vous concentrer suffisamment
-                    pour les laisser de côté.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
+                <p class="title-assessment-page">Vos acouphènes sont présents même en milieu bruyant, mais vous arrivez
+                    à vous concentrer suffisamment
+                    pour les laisser de côté.<br>Nous vous invitons à choisir un objectif et à découvrir les différentes
+                    activités du programme TinniFix.</p>
             </div>
             <div ng-show="score > 63 && score <= 82">
-                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à en faire abstraction.
-                <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme TinniFix.</p>
+                <p class="title-assessment-page">Vos acouphènes surgissent souvent dans votre vie, mais vous arrivez à
+                    en faire abstraction.
+                    <br>Nous vous invitons à choisir un objectif et à découvrir les différentes activités du programme
+                    TinniFix.</p>
             </div>
             <div ng-show="score > 82 && score <= 100">
                 <p class="title-assessment-page">Vous pouvez vivre sans être réellement impacté par vos acouphènes.
-                <br>Si vous le souhaitez vous pouvez continuer à utiliser TinniFix pour poursuivre l'amélioration de votre bien-être.</p>
+                    <br>Si vous le souhaitez vous pouvez continuer à utiliser TinniFix pour poursuivre l'amélioration de
+                    votre bien-être.</p>
             </div>
         </div>
         <hr>
@@ -69,18 +78,21 @@
             <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%">
                 <p class="title-assessment-page"> Pas encore de compte ? </p>
                 <hr>
-                <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three">Inscription</a>
+                <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three"
+                   ng-click="validateObjective(choice_obj)">Inscription</a>
             </div>
             <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12" style="margin-top: 1%; margin-bottom: 10%;">
                 <p class="title-assessment-page"> Déjà un compte ? </p>
                 <hr>
-                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three">Connexion</a>
+                <a ui-sref="login" class="btn btn-sm animated-button generic-main-btn-three"
+                   ng-click="validateObjective(choice_obj)">Connexion</a>
             </div>
         </div>
         <div ng-if="isConnected()">
 
             <div class="login-form col-sm-8 col-sm-offset-2 col-xs-12" style="margin-top: 5%">
-                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three" ng-click="validateObjective(choice_obj)">Vers votre Espace Perso</a>
+                <a ui-sref="dashboard" class="btn btn-sm animated-button generic-main-btn-three"
+                   ng-click="validateObjective(choice_obj)">Vers votre Espace Perso</a>
             </div>
         </div>
     </div>
