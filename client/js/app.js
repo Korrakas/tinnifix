@@ -182,6 +182,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('learn', {
+            url: '/learn',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'learn.html',
+                    controller: 'LearningController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
     ;
 });
 

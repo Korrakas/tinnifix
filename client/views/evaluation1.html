@@ -4,55 +4,41 @@
     <hr>
 
     <p class="question-name">Vous entendez votre acouphène ...</p>
-    <ul class="question-list">
-      <li>
-        <input type="radio" id="acSide0" ng-model="assessment_data.side" ng-value="0">
-        <label for="acSide0">Dans l'oreille droite.</label>
-        <div class="check"></div>
-      </li>
-      <li>
-        <input type="radio" id="acSide1" ng-model="assessment_data.side" ng-value="1">
-        <label for="acSide1">Dans l'oreille gauche.</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-      <li>
-        <input type="radio" id="acSide2" ng-model="assessment_data.side" ng-value="2">
-        <label for="acSide2">Des deux côtés.</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-    </ul>
+    <div style="display: grid">
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.side" ng-value="0"> <p class="label-qcm">Dans l'oreille droite.</p>
+        </div>
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.side" ng-value="1"> <p class="label-qcm">Dans l'oreille gauche.</p>
+        </div>
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.side" ng-value="2"> <p class="label-qcm">Des deux côtés.</p>
+        </div>
+    </div>
 
     <hr>
 
     <p class="question-name">Vous entendez votre acouphène...</p>
-    <ul class="question-list">
-      <li>
-        <input type="radio" id="acTemp0" ng-model="assessment_data.temp" ng-value="0">
-        <label for="acTemp0">En permanence.</label>
-        <div class="check"></div>
-      </li>
-      <li>
-        <input type="radio" id="acTemp1" ng-model="assessment_data.temp" ng-value="1">
-        <label for="acTemp1">Par intermittence.</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-    </ul>
+    <div style="display: grid">
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.temp" ng-value="0"> <p class="label-qcm">En permanence.</p>
+        </div>
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.temp" ng-value="1"> <p class="label-qcm">En intermittence.</p>
+        </div>
+    </div>
 
     <hr>
 
     <p class="question-name">Souffrez vous d'hyperacousie ?</p>
-    <ul class="question-list">
-      <li>
-        <input type="radio" id="hypac0" ng-model="assessment_data.hypac" ng-value="0">
-        <label for="hypac0">Non</label>
-        <div class="check"></div>
-      </li>
-      <li>
-        <input type="radio" id="hypac1" ng-model="assessment_data.hypac" ng-value="1">
-        <label for="hypac1">Oui</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-    </ul>
+    <div style="display: grid">
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.hypac" ng-value="0"> <p class="label-qcm">Oui.</p>
+        </div>
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.hypac" ng-value="1"> <p class="label-qcm">Non.</p>
+        </div>
+    </div>
 
 
 </div>

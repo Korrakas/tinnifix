@@ -7,40 +7,34 @@
     <hr>
 
     <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
-    <ul class="question-list">
-      <li>
-        <input type="radio" ng-value="0" id="typ0" ng-model="assessment_data.type" ng-click="showOther=false; showBand=false; toggleSource(0); playPause()">
-        <label for="typ0">J'entend un sifflement.</label>
-        <div class="check"></div>
-      </li>
-      <li>
-        <input type="radio" ng-value="1" id="typ1" ng-model="assessment_data.type" ng-click="showOther=false; showBand=true; toggleSource(1); playPause()">
-        <label for="typ1">J'entend un bruit comme un chuintement.</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-      <li>
-        <input type="radio" ng-value="2" id="typ2" ng-model="assessment_data.type" ng-click="showOther=true; showBand=true; playPause()">
-        <label for="typ2">Autre</label>
-        <div class="check"><div class="inside"></div></div>
-      </li>
-        <li>
-            <div class="form-group" ng-show="showOther" ng-model="showOther" style="padding: 10px">
-                <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
-            </div>
-        </li>
-    </ul>
+    <div style="display: grid">
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.type" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playPause()">
+            <p class="label-qcm">J'entend un sifflement.</p>
+        </div>
+
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.type" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playPause()">
+            <p class="label-qcm">J'entend un bruit comme un chuintement.</p>
+        </div>
+
+        <div class="table-qcm table-eval">
+            <input type='radio' ng-model="assessment_data.type" ng-value="2" ng-click="showOther=true; showBand=true; playPause()">
+            <p class="label-qcm">Autre.</p>
+        </div>
+
+    <div class="form-group" ng-show="showOther" ng-model="showOther" style="padding: 10px">
+        <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
+    </div>
 
     <hr>
 
     <div class="row">
         <p class="question-name col-xs-10"> Lancez le son, et réglez le au plus proche de votre acouphène : </p>
-        <div class="onoffswitch col-xs-offset-10">
-            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" checked ng-click="playPause()">
-            <label class="onoffswitch-label" for="myonoffswitch">
-                <span class="onoffswitch-inner"></span>
-                <span class="onoffswitch-switch"></span>
-            </label>
-        </div>
+        <label class="switch">
+            <input type="checkbox" ng-click="playPause()">
+            <div class="slider"></div>
+        </label>
     </div>
     <hr>
 
