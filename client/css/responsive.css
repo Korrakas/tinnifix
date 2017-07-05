@@ -84,6 +84,17 @@
         margin-top: 17px !important;
         margin-bottom: 12px !important;
     }
+
+    #expl-sc {
+        position: initial;
+    }
+
+    .label-mobile {
+        display: initial;
+    }
+    .header-xscreen {
+        display: none;
+    }
 }
 
 @media(max-width: 1440px) {

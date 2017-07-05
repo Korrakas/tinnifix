@@ -47,31 +47,31 @@
         <div>
             <div class="col-xs-12" ng-show="score != null && score < 100">
                 <h1 id="choice-sc-title">Choisir un objectif : {{choice_obj}}</h1>
-                <div class="col-xs-12 col-sm-4" ng-show="(score + 10) < 100">
+                <div class="col-xs-12 col-sm-4 col-xs-4" ng-show="(score + 10) < 100">
                     <h2> {{score + 10}} </h2>
                     <div class="table-qcm">
                         <input type='radio' ng-model="choice_obj" ng-value="score + 10">
                     </div>
                 </div>
-                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) < 100">
+                <div class="col-xs-12 col-sm-4 col-xs-4" ng-show="(score + 20) < 100">
                     <h2> {{score + 20}} </h2>
                     <div class="table-qcm">
                         <input type='radio' ng-model="choice_obj" ng-value="score + 20">
                     </div>
                 </div>
-                <div class="col-xs-12 col-sm-4" ng-show="(score + 30) < 100">
+                <div class="col-xs-12 col-sm-4 col-xs-4" ng-show="(score + 30) < 100">
                     <h2> {{score + 30}} </h2>
                     <div class="table-qcm">
                         <input type='radio' ng-model="choice_obj" ng-value="score + 30">
                     </div>
                 </div>
-                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) >= 100">
+                <div class="col-xs-12 col-sm-4 col-xs-4" ng-show="(score + 20) >= 100">
                     <h2> 100 </h2>
                     <div class="table-qcm">
                         <input type='radio' ng-model="choice_obj" ng-value="100">
                     </div>
                 </div>
-                <div class="col-xs-12 col-sm-4" ng-show="(score + 20) < 100 && (score + 30) >= 100">
+                <div class="col-xs-12 col-sm-4 col-xs-4" ng-show="(score + 20) < 100 && (score + 30) >= 100">
                     <h2> 100 </h2>
                     <div class="table-qcm">
                         <input type='radio' ng-model="choice_obj" ng-value="100">
