@@ -195,6 +195,32 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('games', {
+            url: '/games',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'games.html',
+                    controller: 'GamesController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
+        .state('stats', {
+            url: '/stats',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'stats.html',
+                    controller: 'DashboardController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
     ;
 });
 
