@@ -2,6 +2,9 @@
 
 mainApp.controller('LogController', function ($scope, $http, AccountService, $state) {
 
+    $scope.password = '';
+    $scope.verify_password = '';
+
     if (AccountService.isAuthenticated()) {
         return $state.go('dashboard');
     }
@@ -16,6 +19,9 @@ mainApp.controller('LogController', function ($scope, $http, AccountService, $st
     };
 
     $scope.submitFormRegister = function () {
+        if ($scope.password !== $scope.verify_password) {
+            return
+        }
         var reg_data = {
             username: $scope.username,
             password: $scope.password,

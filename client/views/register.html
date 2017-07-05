@@ -3,15 +3,19 @@
     <div class="login-form col-sm-4 col-sm-offset-4 col-xs-12">
         <p class="title-assessment-page"> Créer un compte </p>
         <hr>
-        <div class="form-group" name="registerForm" ng-submit="submitFormRegister()">
+        <div class="form-group" name="registerForm" id="registerForm" ng-submit="submitFormRegister()">
             <form>
-                <input ng-focus="true" type="email" placeholder="Votre Email" class="form-control log-area" rows="1"
+                <input ng-focus="true" type="email" placeholder="Votre Email" class="form-control log-area col-xs-12" rows="1"
                        required ng-model="username" name="email"/>
-                <input type="password" placeholder="Votre Mot de passe" class="form-control log-area" rows="1" required
+                <input type="password" placeholder="Votre Mot de passe" class="form-control log-area col-xs-12" rows="1" required
                        ng-model="password"/>
-                <input type="text" placeholder="Votre Nom" class="form-control log-area" rows="1" required
+                <input type="password" placeholder="Confirmez le mot de passe" class="form-control log-area col-xs-11" rows="1" required
+                       ng-model="verify_password"/>
+                <div class="col-xs-1" style="padding-top: 15px;" ng-show="(password == verify_password) && password !== ''">OK</div>
+                <div class="col-xs-1" style="padding-top: 15px;" ng-show="(password !== verify_password) && password !== ''">KO</div>
+                <input type="text" placeholder="Votre Nom" class="form-control log-area col-xs-12" rows="1" required
                        ng-model="last_name" name="lname"/>
-                <input type="text" placeholder="Votre Prénom" class="form-control log-area" rows="1" required
+                <input type="text" placeholder="Votre Prénom" class="form-control log-area col-xs-12" rows="1" required
                        ng-model="first_name" name="fname"/>
                 <button type="submit" class="btn btn-sm animated-button generic-main-btn-three">S'enregistrer</button>
             </form>
