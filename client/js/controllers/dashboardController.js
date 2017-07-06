@@ -16,6 +16,14 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         $scope.scores = ScoreService.getLocalScores();
         $scope.my_score = ScoreService.getLocalLastScore();
         $scope.score = ScoreService.getLocalLastScore();
+        $scope.labels = $.map($scope.scores, function(value, index) {
+            return value.created_at;
+        });
+        $scope.data = $.map($scope.scores, function(value, index) {
+            return value.score;
+        });
+        $scope.labels.reverse();
+        $scope.data.reverse();
     });
 
     ScoreService.loadObjectives().then(function () {
@@ -25,4 +33,23 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     });
 
     $scope.endTime = 1451628000000;
+
+
+    $scope.series = ['Series A', 'Series B'];
+    $scope.onClick = function (points, evt) {
+        console.log(points, evt);
+    };
+    $scope.datasetOverride = [{ yAxisID: 'y-axis-1' }];
+    $scope.options = {
+    scales: {
+      yAxes: [
+        {
+          id: 'y-axis-1',
+          type: 'linear',
+          display: true,
+          position: 'left'
+        }
+      ]
+    }
+  };
 });

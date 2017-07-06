@@ -1,4 +1,4 @@
-var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid', 'timer', 'ngSanitize', 'ngCookies']);
+var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid', 'timer', 'ngSanitize', 'ngCookies', 'chart.js']);
 
 mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var STATIC_URL = '/static/';

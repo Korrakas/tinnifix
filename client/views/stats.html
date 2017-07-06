@@ -1,4 +1,8 @@
-<div ng-repeat="(key, value) in scores">
+<!--<div ng-repeat="(key, value) in scores">
     Score : {{value.score}}<br>
     Date : {{value.created_at}}<br>
-</div>
+</div>-->
+<canvas id="line" class="chart chart-line" chart-data="data"
+chart-labels="labels" chart-series="series" chart-options="options"
+chart-dataset-override="datasetOverride" chart-click="onClick">
+</canvas>
