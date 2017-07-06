@@ -6,6 +6,48 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     $scope.my_score = $scope.my_objective = '<img src="static/images/ring.svg" width="45px" />';
     $scope.my_score_two = $scope.my_objective_two = '<img src="static/images/ring_purple.svg" width="45px" />';
 
+    $scope.initGauge = function (score) {
+        $scope.g = new JustGage({
+        id: "gauge",
+        value: score,
+        min: 0,
+        max: 100,
+        startAnimationTime: 2000,
+        startAnimationType: ">",
+        pointer: true,
+        pointerOptions: {
+            toplength: -15,
+            bottomlength: 10,
+            bottomwidth: 12,
+            color: '#8e8e93',
+            stroke: '#ffffff',
+            stroke_width: 3,
+            stroke_linecap: 'round'
+        },
+        customSectors: [
+            {color : "#C21100",
+            lo : 0,
+            hi : 22
+          },{
+            color : "#CA8000",
+            lo : 22,
+            hi : 42
+          },{
+            color : "#CEBA00",
+            lo : 42,
+            hi : 62
+          },{
+              color : "#ACD200",
+            lo : 62,
+            hi : 82
+          },{
+              color : "#75D500",
+            lo : 82,
+            hi : 100
+          }]
+      });
+    }
+
 
     AccountService.loadUser().then(function () {
             $scope.user = AccountService.getLocalUser();
@@ -19,7 +61,7 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         var months = {'01': 'Janvier', '02': 'Février', '03': 'Mars', '04': 'Avril',
              '06': 'Juin', '07': 'Juillet', 08: 'Aout',
             '09': 'Septembre', '10': 'Octobre', '11': 'Novembre', '12': 'Décembre'};
-        var fdate = dateParts[2] + ' ' + months[dateParts[1]] + ' ' + dateParts[0] + ' à ' + shortHour;
+        var fdate = dateParts[2] + '/' + dateParts[1] + '/' + dateParts[0];
         return fdate;
     }
 
@@ -36,6 +78,7 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         });
         $scope.labels.reverse();
         $scope.data.reverse();
+        $scope.initGauge($scope.score);
     });
 
     ScoreService.loadObjectives().then(function () {
@@ -46,4 +89,5 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
 
     $scope.endTime = 1451628000000;
 
+    $scope.colors = ['#5f2262', '#ff6384', '#ff8e72'];
 });

@@ -182,25 +182,4 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             }
         }
     };
-    /*$scope.slANX = {
-     //value: 0,
-     options: {
-     //showTicksValues: true,
-     stepsArray: [
-     {value: 0, legend: 'Très anxieux'},
-     {value: 2},
-     {value: 3},
-     {value: 4},
-     {value: 5},
-     {value: 6},
-     {value: 7},
-     {value: 8},
-     {value: 9},
-     {value: 10, legend: 'Parfaitement relaxé'}
-     ],
-     onChange: function () {
-     $scope.scoring_data.p4q3 = $scope.slEG.value;
-     }
-     }
-     };*/
 });
