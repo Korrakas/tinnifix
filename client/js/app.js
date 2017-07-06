@@ -195,6 +195,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('learn.learn1', {
+            url: '/page1',
+            templateUrl: prefixURL + 'learn1.html'
+        })
+        .state('learn.learn2', {
+            url: '/page2',
+            templateUrl: prefixURL + 'learn2.html'
+        })
         .state('games', {
             url: '/games',
             views: {
@@ -207,6 +215,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                     controller: 'NavbarController'
                 }
             }
+        })
+        .state('games.game1', {
+            url: '/game1',
+            templateUrl: prefixURL + 'game1.html'
+        })
+        .state('games.game2', {
+            url: '/game2',
+            templateUrl: prefixURL + 'game2.html'
         })
         .state('stats', {
             url: '/stats',

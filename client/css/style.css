@@ -331,3 +331,9 @@ ul.progress_bar li:before{
     text-align: center;
     display: initial;
 }
+
+#learn-view, #game-view {
+    border: solid;
+    margin-top: 30px;
+    height: 500px;
+}
