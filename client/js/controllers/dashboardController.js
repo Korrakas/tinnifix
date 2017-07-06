@@ -12,12 +12,24 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         }
     );
 
+    $scope.convertDate = function (date) {
+        var shortTimestamp = date.substring(0, 10);
+        var shortHour = date.substring(11, 16);
+        var dateParts = shortTimestamp.split("-");
+        var months = {'01': 'Janvier', '02': 'Février', '03': 'Mars', '04': 'Avril',
+             '06': 'Juin', '07': 'Juillet', 08: 'Aout',
+            '09': 'Septembre', '10': 'Octobre', '11': 'Novembre', '12': 'Décembre'};
+        var fdate = dateParts[2] + ' ' + months[dateParts[1]] + ' ' + dateParts[0] + ' à ' + shortHour;
+        return fdate;
+    }
+
     ScoreService.loadScores().then(function () {
         $scope.scores = ScoreService.getLocalScores();
         $scope.my_score = ScoreService.getLocalLastScore();
         $scope.score = ScoreService.getLocalLastScore();
+        $scope.last_date = $scope.convertDate($scope.scores[0].created_at);
         $scope.labels = $.map($scope.scores, function(value, index) {
-            return value.created_at;
+            return $scope.convertDate(value.created_at);
         });
         $scope.data = $.map($scope.scores, function(value, index) {
             return value.score;
@@ -34,22 +46,4 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
 
     $scope.endTime = 1451628000000;
 
-
-    $scope.series = ['Series A', 'Series B'];
-    $scope.onClick = function (points, evt) {
-        console.log(points, evt);
-    };
-    $scope.datasetOverride = [{ yAxisID: 'y-axis-1' }];
-    $scope.options = {
-    scales: {
-      yAxes: [
-        {
-          id: 'y-axis-1',
-          type: 'linear',
-          display: true,
-          position: 'left'
-        }
-      ]
-    }
-  };
 });

@@ -37,7 +37,7 @@
                     <hr>
                     <p><strong>Bien-être actuel :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
                     <p><strong>Bien-être visé :</strong><p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas défini votre objectif.</p></p>
-                    <!--<p><strong>Date du dernier test</strong> : </p>-->
+                    <p><strong>Date du dernier test :</strong><p ng-show="score != null">{{last_date}}</p><p ng-show="score == null">Vous n'avez pas encore fait de test.</p></p>
                     <hr>
                     <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
                 </div>
