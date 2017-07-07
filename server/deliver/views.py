@@ -19,7 +19,9 @@ def index(request):
                    "angular-sanitize/angular-sanitize.min.js",
                    "angular-cookies/angular-cookies.min.js",
                    "chart.js/dist/Chart.js",
-                   "angular-chart.js/dist/angular-chart.js"
+                   "angular-chart.js/dist/angular-chart.js",
+                   "angular-bootstrap/ui-bootstrap.js",
+                   "angular-bootstrap/ui-bootstrap-tpls.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",

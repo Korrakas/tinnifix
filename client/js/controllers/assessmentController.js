@@ -32,23 +32,26 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.nextPage = function () {
-        if ($state.current.name === 'assessment.eval1') {
-            $state.go('assessment.eval2');
-            $scope.curr_page = 2;
-        }
-        else if ($state.current.name === 'assessment.eval2') {
+        if ($state.current.name === 'assessment.eval3') {
             $state.go('dashboard');
+        }
+        else {
+            $scope.curr_page += 1;
+            $state.go('assessment.eval' + $scope.curr_page);
         }
     };
 
     $scope.prevPage = function () {
-        if ($state.current.name === 'assessment.eval2') {
-            $state.go('assessment.eval1');
-            $scope.curr_page = 1;
+        if ($state.current.name === 'assessment.eval3') {
+            $state.go('assessment.eval2');
         }
+        else if ($state.current.name === 'assessment.eval2') {
+            $state.go('assessment.eval1');
+        }
+
     };
+
     $scope.validation = function () {
-        $scope.submitForm(); // Ca fait quoi ça ?
         if (AccountService.isAuthenticated()) {
             TinnitusEvaluationService.sendTinnitusEval();
             $state.go('dashboard');
@@ -56,6 +59,28 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else {
             $state.go('subscribe');
         }
+    };
+
+    $scope.slstat = {
+        value: 14548,
+        options: {
+            floor: 1000,
+            ceil: 18000,
+            logScale: true,
+            readOnly: true,
+            ticksArray: [1050, 9584, 10220],
+            translate: function (value) {
+                if (value === 1000)
+                    return ' ';
+                else if (value === 18000)
+                    return ' ';
+                else
+                    return value;
+            },
+            ticksTooltip: function(value) {
+                return 'Date ' + value;
+            }
+         }
     };
 
     $scope.slfreq = {

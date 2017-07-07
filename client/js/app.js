@@ -1,4 +1,4 @@
-var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid', 'timer', 'ngSanitize', 'ngCookies', 'chart.js']);
+var mainApp = angular.module('mainApp', ['ui.router', 'unsavedChanges', 'rzModule', 'widgetGrid', 'timer', 'ngSanitize', 'ngCookies', 'chart.js', 'ui.bootstrap']);
 
 mainApp.config(function ($stateProvider, $urlRouterProvider) {
     var STATIC_URL = '/static/';
@@ -112,6 +112,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         .state('assessment.eval2', {
             url: '/eval2',
             templateUrl: prefixURL + 'evaluation2.html'
+        })
+        .state('assessment.eval3', {
+            url: '/eval3',
+            templateUrl: prefixURL + 'evaluationEnd.html'
         })
         .state('scoring', {
             url: '/scoring',
