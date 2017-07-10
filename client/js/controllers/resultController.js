@@ -1,8 +1,30 @@
-mainApp.controller('ResultController', function ($scope, $http, ScoreService, AccountService, $state, $stateParams) {
+mainApp.controller('ResultController', function ($scope, $http, ScoreService, AccountService, $state, $stateParams, TinnitusEvaluationService) {
     $scope.score = $stateParams.score;
 
     window.onbeforeunload = function(event) {
         return ' ';
+    };
+
+    $scope.slstat = {
+        value: 4543,
+        options: {
+            floor: 1000,
+            ceil: 18000,
+            logScale: true,
+            readOnly: true,
+            ticksArray: [1050, 9584, 10220],
+            translate: function (value) {
+                if (value === 1000)
+                    return ' ';
+                else if (value === 18000)
+                    return ' ';
+                else
+                    return value;
+            },
+            ticksTooltip: function(value) {
+                return 'Date ' + value;
+            }
+         }
     };
 
       var g = new JustGage({

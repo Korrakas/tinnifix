@@ -8,7 +8,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
-        $scope.assessment_data.frequence = 200;
+        $scope.assessment_data.frequence = 1001;
         $scope.assessment_data.evalVol = 5;
         $scope.assessment_data.evalImpact = 5;
         $scope.assessment_data.volume = 20;
@@ -32,23 +32,23 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.nextPage = function () {
-        if ($state.current.name === 'assessment.eval1') {
-            $state.go('assessment.eval2');
-            $scope.curr_page = 2;
+        $scope.curr_page += 1;
+        if ($state.current.name === 'assessment.eval2') {
+            $state.go('evalEnd');
         }
-        else if ($state.current.name === 'assessment.eval2') {
-            $state.go('dashboard');
+        else if ($state.current.name === 'assessment.eval1') {
+            $state.go('assessment.eval2');
         }
     };
 
     $scope.prevPage = function () {
+        $scope.curr_page -= 1;
         if ($state.current.name === 'assessment.eval2') {
             $state.go('assessment.eval1');
-            $scope.curr_page = 1;
         }
     };
+
     $scope.validation = function () {
-        $scope.submitForm(); // Ca fait quoi ça ?
         if (AccountService.isAuthenticated()) {
             TinnitusEvaluationService.sendTinnitusEval();
             $state.go('dashboard');
