@@ -34,18 +34,6 @@ class TinnitusEvaluation(models.Model):
     hypac = models.CharField(max_length=20, blank=True, null=True)
     frequence = models.IntegerField(blank=True, null=True)
     volume = models.IntegerField(blank=True, null=True)
-    qualFocus = models.CharField(max_length=20, blank=True, null=True)
-    qualSleep = models.CharField(max_length=20, blank=True, null=True)
-    qualSlack = models.CharField(max_length=20, blank=True, null=True)
-    qualWork = models.CharField(max_length=20, blank=True, null=True)
-    qualSport = models.CharField(max_length=20, blank=True, null=True)
-    qualEat = models.CharField(max_length=20, blank=True, null=True)
-    qualSocial = models.CharField(max_length=20, blank=True, null=True)
-
-    cons = models.IntegerField(blank=True, null=True)
-    gene = models.IntegerField(blank=True, null=True)
-    evalVol = models.IntegerField(blank=True, null=True)
-    evalImpact = models.IntegerField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
 class ScoreEntry(models.Model):

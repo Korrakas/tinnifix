@@ -7,10 +7,7 @@ class TinnitusEvaluationSerializer(serializers.ModelSerializer):  # TODO : à fi
     class Meta:
         model = TinnitusEvaluation
         fields = ('type', 'side', 'temp',
-                  'hypac', 'frequence', 'volume', 'qualFocus',
-                  'qualSleep', 'qualSlack', 'qualWork', 'qualSport',
-                  'qualEat', 'qualSocial', 'cons', 'gene', 'evalVol',
-                  'evalImpact', 'created_at')
+                  'hypac', 'frequence', 'volume',)
 
 
 class ScoreEntrySerializer(serializers.ModelSerializer):

@@ -1,6 +1,6 @@
-import requests, json
+import json
+import requests
 from django.contrib.auth import login, logout
-from django.contrib.auth.models import User
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
@@ -26,19 +26,20 @@ class RegisterView(APIView):
             user.set_password(password)
             user.save()
             json_for_mailchimp = json.dumps({'email_address': user_data['email'],
-                                             'status':'subscribed',
+                                             'status': 'subscribed',
                                              'merge_fields':
-                                                 {'LNAME':user_data['last_name'],
-                                                  'FNAME':user_data['first_name']}
+                                                 {'LNAME': user_data['last_name'],
+                                                  'FNAME': user_data['first_name']}
                                              })
-            r = requests.post('https://us14.api.mailchimp.com/3.0/lists/83888ab324/members',
+            """r = requests.post('https://us14.api.mailchimp.com/3.0/lists/83888ab324/members',
+                              auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                              data=json_for_mailchimp)
+                              """
+            r = requests.post('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members',
                               auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
                               data=json_for_mailchimp)
             print(r.status_code)
             print(r.json())
-            r = requests.post('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members',
-                              auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
-                              data=json_for_mailchimp)
             return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
             return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -111,8 +112,8 @@ class AuthView(APIView):
 
 class TinnitusEvaluationView(APIView):
     def get(self, request):
-        evaluation = TinnitusEvaluation.objects.filter(user=request.user).latest('id')
-        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation)
+        evaluation = TinnitusEvaluation.objects.filter(user=request.user)
+        eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
 
     def post(self, request):
@@ -142,6 +143,7 @@ class ScoreView(APIView):
         else:
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
+
 class ObjectiveView(APIView):
     def get(self, request):
         objective_entries = ObjectiveEntry.objects.filter(user=request.user).order_by('-created_at')
@@ -156,8 +158,6 @@ class ObjectiveView(APIView):
             return Response(obj_seri.data)
         else:
             return Response(status=status.HTTP_400_BAD_REQUEST)
-
-
 
 
 translation_dict = {
