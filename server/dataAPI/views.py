@@ -1,4 +1,6 @@
+import hashlib
 import json
+
 import requests
 from django.contrib.auth import login, logout
 from rest_framework import status
@@ -38,8 +40,6 @@ class RegisterView(APIView):
             r = requests.post('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members',
                               auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
                               data=json_for_mailchimp)
-            print(r.status_code)
-            print(r.json())
             return Response(status=status.HTTP_201_CREATED, data=(user_serializer.data))
         else:
             return Response(data=user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -81,14 +81,26 @@ class UserView(APIView):
         if request.user.is_authenticated():
             print(request.data)
             user = User.objects.get(username=request.user)
+            m = hashlib.md5(str(user.username).encode())
+            hex_mailchimp = m.hexdigest()
             user_seri = serializers.UserSerializer(user, data=request.data, partial=True)
             profil_seri = serializers.ProfileSerializer(user.profile, data=request.data, partial=True)
             if user_seri.is_valid() & profil_seri.is_valid():
                 profil_seri.save()
                 user_seri.save()
+                r = requests.patch('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members/' + hex_mailchimp,
+                                 auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                                 data=json.dumps({'email_address': user.username,
+                                                  'status': 'subscribed',
+                                                  'merge_fields':
+                                                      {'LNAME': user.last_name,
+                                                       'FNAME': user.first_name}
+                                                  })
+                                 )
                 return Response()
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
+
         else:
             return Response(status=status.HTTP_401_UNAUTHORIZED)
 
