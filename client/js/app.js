@@ -113,10 +113,18 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/eval2',
             templateUrl: prefixURL + 'evaluation2.html'
         })
-        .state('assessment.eval3', {
-            url: '/eval3',
-            templateUrl: prefixURL + 'evaluationEnd.html'
-        })
+        .state('evalEnd', {
+            url: '/eval',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'evaluationEnd.html',
+                    controller: 'ResultController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+        }})
         .state('scoring', {
             url: '/scoring',
             views: {

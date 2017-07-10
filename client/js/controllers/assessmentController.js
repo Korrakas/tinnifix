@@ -8,7 +8,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
-        $scope.assessment_data.frequence = 200;
+        $scope.assessment_data.frequence = 1001;
         $scope.assessment_data.evalVol = 5;
         $scope.assessment_data.evalImpact = 5;
         $scope.assessment_data.volume = 20;
@@ -32,23 +32,20 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.nextPage = function () {
-        if ($state.current.name === 'assessment.eval3') {
-            $state.go('dashboard');
+        $scope.curr_page += 1;
+        if ($state.current.name === 'assessment.eval2') {
+            $state.go('evalEnd');
         }
-        else {
-            $scope.curr_page += 1;
-            $state.go('assessment.eval' + $scope.curr_page);
+        else if ($state.current.name === 'assessment.eval1') {
+            $state.go('assessment.eval2');
         }
     };
 
     $scope.prevPage = function () {
-        if ($state.current.name === 'assessment.eval3') {
-            $state.go('assessment.eval2');
-        }
-        else if ($state.current.name === 'assessment.eval2') {
+        $scope.curr_page -= 1;
+        if ($state.current.name === 'assessment.eval2') {
             $state.go('assessment.eval1');
         }
-
     };
 
     $scope.validation = function () {
@@ -59,28 +56,6 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else {
             $state.go('subscribe');
         }
-    };
-
-    $scope.slstat = {
-        value: 14548,
-        options: {
-            floor: 1000,
-            ceil: 18000,
-            logScale: true,
-            readOnly: true,
-            ticksArray: [1050, 9584, 10220],
-            translate: function (value) {
-                if (value === 1000)
-                    return ' ';
-                else if (value === 18000)
-                    return ' ';
-                else
-                    return value;
-            },
-            ticksTooltip: function(value) {
-                return 'Date ' + value;
-            }
-         }
     };
 
     $scope.slfreq = {
