@@ -20,8 +20,6 @@ mainApp.factory('SoundGeneratorService', function () {
 
     var isUsed = '';
 
-    var isPaused = true;
-
     Service.initChaineAudio = function (gain_defaut) {
         gainNode = audioContext.createGain();
         gainNode.gain.value = gain_defaut * gain_correction;
@@ -58,26 +56,12 @@ mainApp.factory('SoundGeneratorService', function () {
         isUsed = 'bande';
     };
 
-    Service.playPause = function () {
+    Service.playSound = function () {
         if (isUsed === 'oscillator') {
-            if (isPaused) {
-                oscillatorNode.connect(gainNode);
-                isPaused = false;
-            }
-            else {
-                oscillatorNode.disconnect();
-                isPaused = true;
-            }
+            oscillatorNode.connect(gainNode);
         }
         else {
-            if (isPaused) {
-                biquadFilterNode.connect(gainNode);
-                isPaused = false;
-            }
-            else {
-                biquadFilterNode.disconnect();
-                isPaused = true;
-            }
+            biquadFilterNode.connect(gainNode);
         }
     };
 
