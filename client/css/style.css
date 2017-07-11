@@ -337,3 +337,17 @@ ul.progress_bar li:before{
     margin-top: 30px;
     height: 500px;
 }
+
+.deconf-choice {
+    border: solid !important;
+    color: black !important;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+}
+.deconf-choice:hover, .deconf-selected {
+    -webkit-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    transform: scale(1.05);
+    box-shadow: 0 0 21px rgba(33,33,33,1);
+}

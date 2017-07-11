@@ -30,22 +30,38 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             SoundGeneratorService.utiliseBandeSource();
         }
     };
+    
+    $scope.selectChoice = function (choice) {
+      if (choice == 1) {
+          $scope.selected1 = true;
+          $scope.selected2 = false;
+          $scope.selected3 = false;
+      }
+      else if (choice == 2) {
+          $scope.selected1 = false;
+          $scope.selected2 = true;
+          $scope.selected3 = false;
+      }
+      else if (choice == 3) {
+          $scope.selected1 = false;
+          $scope.selected2 = false;
+          $scope.selected3 = true;
+      }
+    };
 
     $scope.nextPage = function () {
         $scope.curr_page += 1;
-        if ($state.current.name === 'assessment.eval2') {
+        if ($state.current.name === 'assessment.eval3') {
             $state.go('evalEnd');
         }
-        else if ($state.current.name === 'assessment.eval1') {
-            $state.go('assessment.eval2');
+        else {
+            $state.go('assessment.eval' + $scope.curr_page);
         }
     };
 
     $scope.prevPage = function () {
         $scope.curr_page -= 1;
-        if ($state.current.name === 'assessment.eval2') {
-            $state.go('assessment.eval1');
-        }
+        $state.go('assessment.eval' + $scope.curr_page);
     };
 
     $scope.validation = function () {
@@ -144,6 +160,46 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         }
     };
 
-    $scope.playPause = SoundGeneratorService.playPause;
+    $scope.isplaying = false;
+    $scope.playSound = function () {
+        $scope.isplaying = true;
+        SoundGeneratorService.playSound();
+    };
+    $scope.stopSound = function () {
+        $scope.isplaying = false;
+        SoundGeneratorService.stopItAll();
+    };
+    $scope.toggleSound = function () {
+        if ($scope.isplaying == true)
+            $scope.stopSound();
+        else
+            $scope.playSound();
+    };
+    $scope.playSoundModified = function (value) {
+        if ($scope.showBand == true) {
+            SoundGeneratorService.setQBand($scope.slnoise.value);
+            SoundGeneratorService.setGain($scope.slvol.value / 20);
+        }
+        switch (value) {
+            case 1:
+                SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence + 1000);
+                $scope.playSound();
+                break;
+            case 2:
+                SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence + 3000);
+                $scope.playSound();
+                break;
+            case 3:
+                SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence + 6000);
+                $scope.playSound();
+                break;
+            default:
+                SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence);
+                $scope.playSound();
+        }
+    }
 
+    $scope.$on('$stateChangeStart', function (event, next, current) {
+        $scope.stopSound();
+    });
 });

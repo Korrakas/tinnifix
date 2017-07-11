@@ -9,17 +9,17 @@
     <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
     <div style="display: grid">
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playPause()">
-            <p class="label-qcm">J'entend un sifflement.</p>
+            <input type='radio' ng-model="assessment_data.type" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playSound()">
+            <p class="label-qcm">J'entends un sifflement.</p>
         </div>
 
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playPause()">
-            <p class="label-qcm">J'entend un bruit comme un chuintement.</p>
+            <input type='radio' ng-model="assessment_data.type" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playSound()">
+            <p class="label-qcm">J'entends un bruit comme un chuintement.</p>
         </div>
 
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="2" ng-click="showOther=true; showBand=true; playPause()">
+            <input type='radio' ng-model="assessment_data.type" ng-value="2" ng-click="showOther=true; showBand=true; stopSound()">
             <p class="label-qcm">Autre.</p>
         </div>
 
@@ -30,9 +30,9 @@
     <hr>
 
     <div class="row">
-        <p class="question-name col-xs-10"> Lancez le son, et réglez le au plus proche de votre acouphène : </p>
+        <p class="question-name col-xs-10"> Vous pouvez couper et relancer le son pour le régler le au plus proche de votre acouphène : </p>
         <label class="switch">
-            <input type="checkbox" ng-click="playPause()">
+            <input type="checkbox" ng-click="toggleSound()">
             <div class="slider"></div>
         </label>
     </div>

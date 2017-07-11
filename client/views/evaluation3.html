@@ -1,0 +1,28 @@
+<div id="assessment-box">
+    <p class="title-assessment-page">
+        Cette page est là pour vous aider à affiner votre résultat et vous assurer que le son est au plus proche de vos acouphènes.
+        <br><br>
+        Testez les différentes variations de la fréquence, puis selectionnez celle qui vous convient avant de terminer.
+    </p>
+
+    <hr>
+
+    <div class="row">
+        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(1)">
+            <div class="deconf-choice" ng-class="{'deconf-selected': selected1 == true}" ng-click="selectChoice(1)">
+                <p class="question-name">Freq + 1000</p>
+            </div>
+        </a>
+        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(2)">
+            <div class="deconf-choice" ng-class="{'deconf-selected': selected2 == true}"  ng-click="selectChoice(2)">
+                <p class="question-name">Freq + 3000</p>
+            </div>
+        </a>
+        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(3)">
+            <div class="deconf-choice" ng-class="{'deconf-selected': selected3 == true}"  ng-click="selectChoice(3)">
+                <p class="question-name">Freq + 6000</p>
+            </div>
+        </a>
+    </div>
+
+</div>
