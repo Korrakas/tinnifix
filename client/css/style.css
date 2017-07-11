@@ -339,15 +339,17 @@ ul.progress_bar li:before{
 }
 
 .deconf-choice {
-    border: solid !important;
-    color: black !important;
+    color: white !important;
     text-align: center;
     cursor: pointer;
+    background-color: #64255e;
     transition: all .2s ease-in-out;
+    padding: 5%;
+    padding-bottom: 2%;
 }
 .deconf-choice:hover, .deconf-selected {
-    -webkit-transform: scale(1.05);
-    -ms-transform: scale(1.05);
-    transform: scale(1.05);
+    -webkit-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    transform: scale(1.1);
     box-shadow: 0 0 21px rgba(33,33,33,1);
 }

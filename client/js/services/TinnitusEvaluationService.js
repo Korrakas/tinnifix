@@ -10,13 +10,13 @@ mainApp.factory('TinnitusEvaluationService', function ($http) {
     var ongoing_eval = false;
     var latest_eval = {};
 
-    Service.sendTinnitusEval = function(){
+    Service.sendTinnitusEval = function(evaldata){
         ongoing_eval = false;
         console.log("Sending DATA");
         $http({
             method: 'POST',
             url: '/data-api/tinnitus-eval/',
-            data: local_eval_data,
+            data: evaldata,
             contentType: 'application/json'
         }).then(function (response) {
             latest_eval = response.data;

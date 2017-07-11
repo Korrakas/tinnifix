@@ -128,7 +128,9 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                     templateUrl: prefixURL + 'navbar.html',
                     controller: 'NavbarController'
                 }
-        }})
+            },
+            params: {lastfreq: null}
+        })
         .state('scoring', {
             url: '/scoring',
             views: {

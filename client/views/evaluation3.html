@@ -8,21 +8,23 @@
     <hr>
 
     <div class="row">
-        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(1)">
+        <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(1)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected1 == true}" ng-click="selectChoice(1)">
-                <p class="question-name">Freq + 1000</p>
+                <p class="question-name"> Fréquence plus basse <br> (Freq / 2)</p>
             </div>
         </a>
-        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(2)">
+        <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(2)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected2 == true}"  ng-click="selectChoice(2)">
-                <p class="question-name">Freq + 3000</p>
+                <p class="question-name">Fréquence choisie <br> (Freq)</p>
             </div>
         </a>
-        <a ui-sref="" class="col-xs-4" ng-click="playSoundModified(3)">
+        <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(3)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected3 == true}"  ng-click="selectChoice(3)">
-                <p class="question-name">Freq + 6000</p>
+                <p class="question-name"> Fréquence plus haute <br> (Freq x 2)</p>
             </div>
         </a>
     </div>
+
+    <hr>
 
 </div>

@@ -1,18 +1,19 @@
 mainApp.controller('ResultController', function ($scope, $http, ScoreService, AccountService, $state, $stateParams, TinnitusEvaluationService) {
     $scope.score = $stateParams.score;
+    $scope.lastFreq = $stateParams.lastfreq;
 
     window.onbeforeunload = function(event) {
         return ' ';
     };
 
     $scope.slstat = {
-        value: 4543,
+        value: $scope.lastFreq,
         options: {
             floor: 1000,
             ceil: 18000,
             logScale: true,
-            readOnly: true,
-            ticksArray: [1050, 9584, 10220],
+            readOnly: true
+            /*ticksArray: [1050, 9584, 10220],
             translate: function (value) {
                 if (value === 1000)
                     return ' ';
@@ -23,7 +24,7 @@ mainApp.controller('ResultController', function ($scope, $http, ScoreService, Ac
             },
             ticksTooltip: function(value) {
                 return 'Date ' + value;
-            }
+            }*/
          }
     };
 
