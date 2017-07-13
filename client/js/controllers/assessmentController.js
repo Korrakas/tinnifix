@@ -162,6 +162,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.isplaying = false;
+    $scope.save = $scope.assessment_data.frequence;
     $scope.playSound = function () {
         $scope.isplaying = true;
         SoundGeneratorService.playSound();
@@ -177,29 +178,28 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             $scope.playSound();
     };
     $scope.playSoundModified = function (value) {
-        var save = $scope.assessment_data.frequence;
         if ($scope.showBand == true) {
             SoundGeneratorService.setQBand($scope.slnoise.value);
             SoundGeneratorService.setGain($scope.slvol.value / 20);
         }
         switch (value) {
             case 1:
-                SoundGeneratorService.setCentralFrequency(save / 2);
-                $scope.assessment_data.frequence = save / 2;
+                SoundGeneratorService.setCentralFrequency($scope.save / 2);
+                $scope.assessment_data.frequence = $scope.save / 2;
                 $scope.playSound();
                 break;
             case 2:
-                SoundGeneratorService.setCentralFrequency(save);
-                $scope.assessment_data.frequence = save;
+                SoundGeneratorService.setCentralFrequency($scope.save);
+                $scope.assessment_data.frequence = $scope.save;
                 $scope.playSound();
                 break;
             case 3:
-                SoundGeneratorService.setCentralFrequency(save * 2);
-                $scope.assessment_data.frequence = save * 2;
+                SoundGeneratorService.setCentralFrequency($scope.save * 2);
+                $scope.assessment_data.frequence = $scope.save * 2;
                 $scope.playSound();
                 break;
             default:
-                SoundGeneratorService.setCentralFrequency(save);
+                SoundGeneratorService.setCentralFrequency($scope.save);
                 $scope.playSound();
         }
     }
