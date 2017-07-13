@@ -9,18 +9,18 @@
     <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
     <div style="display: grid">
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playSound()">
-            <p class="label-qcm">J'entends un sifflement.</p>
+            <input type='radio' ng-model="assessment_data.type" id="q1" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playSound()">
+            <label for="q1" class="label-qcm">J'entends un sifflement.</label>
         </div>
 
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playSound()">
-            <p class="label-qcm">J'entends un bruit comme un chuintement.</p>
+            <input type='radio' ng-model="assessment_data.type" id="q2" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playSound()">
+            <label for="q2" class="label-qcm">J'entends un bruit comme un chuintement.</label>
         </div>
 
         <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" ng-value="2" ng-click="showOther=true; showBand=true; stopSound()">
-            <p class="label-qcm">Autre.</p>
+            <input type='radio' ng-model="assessment_data.type" id="q3" ng-value="2" ng-click="showOther=true; showBand=true; stopSound()">
+            <label for="q3" class="label-qcm">Autre.</label>
         </div>
 
     <div class="form-group" ng-show="showOther" ng-model="showOther" style="padding: 10px">

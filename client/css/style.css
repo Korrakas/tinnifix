@@ -321,7 +321,7 @@ ul.progress_bar li:before{
     display: inline-flex;
 }
 .label-qcm {
-    padding-top: 3px;
+    padding-top: 5px;
     padding-left: 5px;
 }
 .label-mobile {
