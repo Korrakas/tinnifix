@@ -3,7 +3,7 @@
     Date : {{value.created_at}}<br>
 </div>-->
 <row>
-    <div class="col-xs-12 col-md-8 col-md-offset-2" style="text-align:center;">
+    <div class="col-xs-12 col-md-8 col-md-offset-2" style="margin-top: 5%; margin-bottom: 5%; text-align:center;">
         <h1 id="title-sc" style="font-size: 24px;">Votre score de bien-être auditif :</h1>
             <div id="gauge" style="position: relative; top: -30px; width:400px; height:320px; display: block; margin: auto"
                  ng-show="score != null"></div>
@@ -46,9 +46,9 @@
                         votre bien-être.</p>
                 </div>
             </div>
+        <h3>Votre objectif : <p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas défini votre objectif.</p></h3>
         <hr>
-        <h2>Evolution de votre score : </h2>
-        <h3>Votre objectif : {{obj}}</h3>
+        <h1 id="title-sc" style="font-size: 24px;">Evolution de votre score :</h1>
         <canvas id="line" class="chart chart-line" chart-data="data"
             chart-labels="labels" chart-options="options" chart-colors="colors">
         </canvas>
