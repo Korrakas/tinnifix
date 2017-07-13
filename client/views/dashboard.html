@@ -16,9 +16,9 @@
             <div class="row space-buffer">
                 <div class="row profil-row-3">
                     <p class="profil-undertitle col-xs-12"> Votre score </p>
-                    <p class="profil-title col-xs-12" ng-bind-html="my_score"></p>
+                    <p class="profil-title col-xs-12" ng-show="score != null" style="font-size: medium">{{score}}<p class="profil-title" style="font-size: medium" ng-show="score == null">A définir</p></p>
                     <p class="profil-undertitle col-xs-12"> Votre objectif </p>
-                    <p class="profil-title col-xs-12" ng-bind-html="my_objective"></p>
+                    <p class="profil-title col-xs-12" ng-show="obj != null" style="font-size: medium">{{obj}}<p class="profil-title" style="font-size: medium" ng-show="obj == null">A définir</p></p>
                 </div>
             </div>
         </div>
@@ -101,39 +101,5 @@
                     A venir...
                 </div>
               </div>
-                <!--
-              <div class="panel">
-                <div class="wg-dashboard-disabled" data-toggle="collapse" data-parent="#accordion" data-target="#collapse7">
-                    <div class="inner-wg">
-                        <p>VII - Je participe à l'amélioration du projet Tinnifix</p>
-                    </div>
-                </div>
-                <div id="collapse7" class="collapse">
-                    A venir...
-                </div>
-              </div>
-
-              <div class="panel">
-                <div class="wg-dashboard-disabled" data-toggle="collapse" data-parent="#accordion" data-target="#collapse8">
-                    <div class="inner-wg">
-                        <p>VIII - Je me challenge</p>
-                    </div>
-                </div>
-                <div id="collapse8" class="collapse">
-                    A venir...
-                </div>
-              </div>
-
-              <div class="panel">
-                <div class="wg-dashboard-disabled" data-toggle="collapse" data-parent="#accordion" data-target="#collapse9">
-                    <div class="inner-wg">
-                        <p>IX - Je fais un premier bilan de mon programme personnalisé</p>
-                    </div>
-                </div>
-                <div id="collapse9" class="collapse">
-                    A venir...
-                </div>
-              </div>
-              <-->
             </div>
 </div>
