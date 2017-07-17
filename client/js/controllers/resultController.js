@@ -7,6 +7,12 @@ mainApp.controller('ResultController', function ($scope, $http, ScoreService, Ac
     });
     $scope.histFreq.reverse();
 
+    // Valeur par défaut d'objectif pour éviter d'avoir une ligne vide
+    if ($scope.score >= 90)
+        $scope.choice_obj = 100;
+    else
+        $scope.choice_obj = $scope.score + 10;
+
     window.onbeforeunload = function(event) {
         return ' ';
     };
