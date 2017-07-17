@@ -105,6 +105,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('assessment.eval0', {
+            url: '/eval0',
+            templateUrl: prefixURL + 'evaluation0.html'
+        })
         .state('assessment.eval1', {
             url: '/eval1',
             templateUrl: prefixURL + 'evaluation1.html'
