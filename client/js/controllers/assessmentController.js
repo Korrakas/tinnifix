@@ -5,7 +5,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
 
     $scope.showOther = false;
     $scope.showBand = false;
-    $scope.curr_page = 1;
+    $scope.curr_page = 0;
 
     $scope.initValues = function () {
         $scope.assessment_data = {};

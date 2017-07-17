@@ -105,6 +105,10 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('assessment.eval0', {
+            url: '/eval0',
+            templateUrl: prefixURL + 'evaluation0.html'
+        })
         .state('assessment.eval1', {
             url: '/eval1',
             templateUrl: prefixURL + 'evaluation1.html'
@@ -254,6 +258,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                     controller: 'NavbarController'
                 }
             }
+        })
+        .state('stats.scoring', {
+            url: '/stats-score',
+            templateUrl: prefixURL + 'stats.scoring.html'
+        })
+        .state('stats.eval', {
+            url: '/stats-eval',
+            templateUrl: prefixURL + 'stats.eval.html'
         })
     ;
 });

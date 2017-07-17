@@ -8,7 +8,7 @@
                         <!-- <img src="static/images/blankprofil.png" class="profil-pic col-xs-offset-3 col-xs-6"> -->
                         <p class="profil-title col-xs-12"> {{user.first_name}} {{user.last_name}} </p>
                         <p class="profil-undertitle col-xs-12"> {{user.username}} </p>
-                        <a ui-sref="stats" class="profil-btn col-xs-10 col-xs-offset-1">Statistiques</a>
+                        <a ui-sref="stats.scoring" class="profil-btn col-xs-10 col-xs-offset-1">Statistiques</a>
                         <a ui-sref="settings.sum" class="profil-btn col-xs-10 col-xs-offset-1">Paramètres</a>
                     </div>
                 </div>
@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 <div id="collapse1" class="collapse inner-wg-content">
-                    <p>Cette étape consiste en un questionnaire qui permet d’établir votre score de bien-être auditif et d’un choix de votre objectif personnel.
+                    <p>Calculez votre score de bien-être auditif en répondant à ce questionnaire qui ne dure pas plus de 5 minutes et définissez votre objectif personnel, que vous souhaiteriez atteindre en suivant TinniFix.
                         <br>Ce score vous permettra de suivre votre progrès concernant vos acouphènes tout au long du programme.</p>
                     <hr>
                     <p><strong>Bien-être actuel :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
@@ -51,9 +51,10 @@
                 </div>
                 <div id="collapse2" class="collapse inner-wg-content">
                     <p>Apprenez à comprendre votre acouphène et à le qualifier. Il ressort de ce test des informations importantes pour nous comme pour vous.
-                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des contextes différents, car les résultats peuvent changer.</p>
+                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des contextes différents, car les résultats peuvent changer.
+                    <br>Pour plus de précision, il peut être intéressant de réaliser l’évaluation de votre acouphène à un moment ou vous l’entendez.</p>
                     <hr>
-                    <a ui-sref="assessment.eval1" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
+                    <a ui-sref="assessment.eval0" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
                 </div>
               </div>
 
