@@ -30,7 +30,8 @@ ALLOWED_HOSTS = ['korrakas.pythonanywhere.com',
                  'localhost',
                  'tinnifix.immersivetherapy.fr',
                  '127.0.0.1',
-                 'preprod.immersivetherapy.fr']
+                 'preprod.immersivetherapy.fr',
+                 '147.135.192.82']
 
 
 # Application definition
