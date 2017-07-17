@@ -255,6 +255,14 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('stats.scoring', {
+            url: '/stats-score',
+            templateUrl: prefixURL + 'stats.scoring.html'
+        })
+        .state('stats.eval', {
+            url: '/stats-eval',
+            templateUrl: prefixURL + 'stats.eval.html'
+        })
     ;
 });
 

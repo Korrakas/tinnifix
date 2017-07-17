@@ -80,7 +80,7 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         $scope.data.reverse();
         $scope.initGauge($scope.score);
     });
-
+    
     ScoreService.loadObjectives().then(function () {
         $scope.objectives = ScoreService.getLocalObjectives();
         $scope.my_objective = ScoreService.getLocalLastObjective();
