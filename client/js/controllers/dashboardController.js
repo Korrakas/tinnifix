@@ -6,13 +6,34 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     $scope.my_score = $scope.my_objective = '<img src="static/images/ring.svg" width="45px" />';
     $scope.my_score_two = $scope.my_objective_two = '<img src="static/images/ring_purple.svg" width="45px" />';
 
-    $scope.data = TinnitusEvaluationService.getLatestEval();
-    $scope.histFreq = $.map($scope.data, function(value, index) {
-        return value.frequence;
-    });
-    $scope.histFreq.reverse();
-    console.log('DATA : ');
-    console.log($scope.data);
+    $scope.initStats = function () {
+        $scope.dataEval = TinnitusEvaluationService.getLatestEval();
+        $scope.histFreq = $.map($scope.dataEval, function(value, index) {
+            return value.frequence;
+        });
+        $scope.histFreq.reverse();
+        $scope.slstat = {
+            value: $scope.histFreq[0],
+            options: {
+                floor: 1000,
+                ceil: 18000,
+                logScale: true,
+                readOnly: true,
+                ticksArray: [$scope.histFreq[1], $scope.histFreq[2]],
+                translate: function (value) {
+                    if (value === 1000)
+                        return ' ';
+                    else if (value === 18000)
+                        return ' ';
+                    else
+                        return value;
+                },
+                ticksTooltip: function(value) {
+                    return value;
+                }
+             }
+        }
+    };
 
     $scope.initGauge = function (score) {
         $scope.g = new JustGage({
@@ -87,6 +108,7 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
         $scope.labels.reverse();
         $scope.data.reverse();
         $scope.initGauge($scope.score);
+        $scope.initStats();
     });
 
     ScoreService.loadObjectives().then(function () {
@@ -98,65 +120,4 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     $scope.endTime = 1451628000000;
 
     $scope.colors = ['#5f2262', '#ff6384', '#ff8e72'];
-});
-
-moment.locale('fr', {
-    months : 'janvier_février_mars_avril_mai_juin_juillet_août_septembre_octobre_novembre_décembre'.split('_'),
-    monthsShort : 'janv._févr._mars_avr._mai_juin_juil._août_sept._oct._nov._déc.'.split('_'),
-    monthsParseExact : true,
-    weekdays : 'dimanche_lundi_mardi_mercredi_jeudi_vendredi_samedi'.split('_'),
-    weekdaysShort : 'dim._lun._mar._mer._jeu._ven._sam.'.split('_'),
-    weekdaysMin : 'Di_Lu_Ma_Me_Je_Ve_Sa'.split('_'),
-    weekdaysParseExact : true,
-    longDateFormat : {
-        LT : 'HH:mm',
-        LTS : 'HH:mm:ss',
-        L : 'DD/MM/YYYY',
-        LL : 'D MMMM YYYY',
-        LLL : 'D MMMM YYYY HH:mm',
-        LLLL : 'dddd D MMMM YYYY HH:mm'
-    },
-    calendar : {
-        sameDay : '[Aujourd’hui à] LT',
-        nextDay : '[Demain à] LT',
-        nextWeek : 'dddd [à] LT',
-        lastDay : '[Hier à] LT',
-        lastWeek : 'dddd [dernier à] LT',
-        sameElse : 'L'
-    },
-    relativeTime : {
-        future : 'dans %s',
-        past : 'il y a %s',
-        s : 'quelques secondes',
-        m : 'une minute',
-        mm : '%d minutes',
-        h : 'une heure',
-        hh : '%d heures',
-        d : 'un jour',
-        dd : '%d jours',
-        M : 'un mois',
-        MM : '%d mois',
-        y : 'un an',
-        yy : '%d ans'
-    },
-    dayOfMonthOrdinalParse : /\d{1,2}(er|e)/,
-    ordinal : function (number) {
-        return number + (number === 1 ? 'er' : 'e');
-    },
-    meridiemParse : /PD|MD/,
-    isPM : function (input) {
-        return input.charAt(0) === 'M';
-    },
-    // In case the meridiem units are not separated around 12, then implement
-    // this function (look at locale/id.js for an example).
-    // meridiemHour : function (hour, meridiem) {
-    //     return /* 0-23 hour, given meridiem token and hour 1-12 */ ;
-    // },
-    meridiem : function (hours, minutes, isLower) {
-        return hours < 12 ? 'PD' : 'MD';
-    },
-    week : {
-        dow : 1, // Monday is the first day of the week.
-        doy : 4  // The week that contains Jan 4th is the first week of the year.
-    }
 });
