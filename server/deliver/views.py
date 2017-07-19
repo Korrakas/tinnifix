@@ -23,7 +23,7 @@ def index(request):
                    "angular-bootstrap/ui-bootstrap.js",
                    "angular-bootstrap/ui-bootstrap-tpls.js",
                    "easeljs/lib/easeljs-0.8.2.min.js",
-                   "tween.js/src/Tween.js",
+                   "TweenJS/lib/tweenjs-0.6.2.min.js"
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",
