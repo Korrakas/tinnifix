@@ -21,7 +21,9 @@ def index(request):
                    "chart.js/dist/Chart.js",
                    "angular-chart.js/dist/angular-chart.js",
                    "angular-bootstrap/ui-bootstrap.js",
-                   "angular-bootstrap/ui-bootstrap-tpls.js"
+                   "angular-bootstrap/ui-bootstrap-tpls.js",
+                   "easeljs/lib/easeljs-0.8.2.min.js",
+                   "tween.js/src/Tween.js",
                    ]
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",
