@@ -34,6 +34,7 @@ class TinnitusEvaluation(models.Model):
     hypac = models.CharField(max_length=20, blank=True, null=True)
     frequence = models.IntegerField(blank=True, null=True)
     volume = models.IntegerField(blank=True, null=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
 class ScoreEntry(models.Model):
