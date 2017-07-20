@@ -23,6 +23,6 @@
     "angular-chart.js": "^1.1.1",
     "angular-bootstrap": "^2.5.0",
     "easeljs": "^0.8.2",
-    "tween.js": "tweenjs#^16.6.0"
+    "TweenJS": "https://github.com/CreateJS/TweenJS.git#0.6.2"
   }
 }
