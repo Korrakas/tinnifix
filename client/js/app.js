@@ -240,7 +240,8 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
         })
         .state('games.game1', {
             url: '/game1',
-            templateUrl: prefixURL + 'game1.html'
+            templateUrl: prefixURL + 'game1.html',
+            controller: 'Game1Controller'
         })
         .state('games.game2', {
             url: '/game2',
