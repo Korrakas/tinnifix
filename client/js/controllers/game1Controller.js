@@ -347,4 +347,8 @@ mainApp.controller('Game1Controller', function ($scope) {
         }
     }
 
+    $scope.$on('$stateChangeStart', function (event, next, current) {
+        oscillator.disconnect();
+    });
+
 });
