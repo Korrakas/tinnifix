@@ -3,6 +3,27 @@
     <div class="slider-container">
         <rzslider rz-slider-model="slstat.value" rz-slider-options="slstat.options"></rzslider>
     </div>
+    <h1 id="title-sc" style="font-size: 24px;">Vos choix lors de la dernière évaluation :</h1>
+    <hr>
+    <p class="question-name">Vous entendez votre acouphène ...</p>
+    <p ng-if="dataEval[0].side == 0"> Dans l'oreille droite. </p>
+    <p ng-if="dataEval[0].side == 1"> Dans l'oreille gauche. </p>
+    <p ng-if="dataEval[0].side == 2"> Des deux côtés. s</p>
+    <hr>
+    <p class="question-name">Vous entendez votre acouphène...</p>
+    <p ng-if="dataEval[0].temp == 0"> En permanence. </p>
+    <p ng-if="dataEval[0].temp == 1"> En intermittence. </p>
+    <hr>
+    <p class="question-name">Souffrez vous d'hyperacousie ? <a href="https://fr.wikipedia.org/wiki/Hyperacousie" style="color: black;"><span class="glyphicon glyphicon-question-sign" aria-hidden="true" data-toggle="tooltip" title="Qu'est-ce que l'hyperacousie ?"></span></a></span></p>
+    <p ng-if="dataEval[0].hypac == 0"> Oui </p>
+    <p ng-if="dataEval[0].hypac == 1"> Non </p>
+    <hr>
+    <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
+    <p ng-if="dataEval[0].type == 0"> J'entends un sifflement. </p>
+    <p ng-if="dataEval[0].type == 1"> J'entends un bruit comme un chuintement. </p>
+    <p ng-if="dataEval[0].type == 2"> Autre... </p>
+    <hr>
+    <p class="question-name">La fréquence sélectionnée :</p>
+    <p>{{dataEval[0].frequence}}</p>
+
 </div>
-{{dataEval[0]}}
-{{dataEval[0].frequence}}
