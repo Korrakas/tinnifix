@@ -3,6 +3,8 @@
  */
 
 mainApp.controller('SoundpageController', function ($scope, $http, AccountService, $state) {
+    AccountService.mustBeConnected();
+    //TODO get actual sound from server
     /*if (!AuthService.isAuthenticated()) {
         return $state.go('error');
     }*/

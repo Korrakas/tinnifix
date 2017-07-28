@@ -95,6 +95,8 @@
     .header-xscreen {
         display: none;
     }
+
+
 }
 
 @media(max-width: 1440px) {

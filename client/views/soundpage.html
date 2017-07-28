@@ -1,6 +1,18 @@
-<p style="text-align: center"> Vous pouvez désormais démarrer l'écoute du son produit et adapté de vos réponses.</p>
+<p style="text-align: center" id="title-sc"> Vous pouvez désormais écouter le son produit à partir de vos réponses.</p>
 <audio loop id="player" ng-src="{{audioFile}}"></audio>
-<div style="text-align: center" class="buttons">
-    <button class="bg5" onclick="document.getElementById('player').play()">Play</button>
-    <button class="bg5" onclick="document.getElementById('player').pause()">Pause</button>
+<div class="slider-container col-sm-12 col-xs-12">
+    <rzslider rz-slider-model="slider.value"
+              rz-slider-options="slider.options"></rzslider>
+</div>
+<div style="text-align: center" class="col-sm-12 col-xs-12">
+    <div class="col-sm-offset-4 col-sm-2 col-xs-12">
+        <a href="" onclick="document.getElementById('player').play()" class="btn btn-sm animated-button generic-main-btn-four">
+            Play
+        </a>
+    </div>
+    <div class="col-sm-2 col-xs-12">
+        <a href="" onclick="document.getElementById('player').pause()" class="btn btn-sm animated-button generic-main-btn-four">
+            Pause
+        </a>
+    </div>
 </div>
