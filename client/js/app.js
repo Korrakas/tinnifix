@@ -268,6 +268,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/stats-eval',
             templateUrl: prefixURL + 'stats.eval.html'
         })
+        .state('soundpage', {
+            url: '/soundpage',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'soundpage.html',
+                    controller: 'SoundpageController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
     ;
 });
 
