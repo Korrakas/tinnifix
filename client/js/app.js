@@ -204,6 +204,39 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('infoGen', {
+            url: '/infoGen',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'infoGen.html',
+                    controller: 'InfoGenController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
+         .state('infoGen.info1', {
+            url: '/page1',
+            templateUrl: prefixURL + 'infoGen1.html'
+        })
+         .state('infoGen.info2', {
+            url: '/page1',
+            templateUrl: prefixURL + 'infoGen2.html'
+        })
+           .state('infoGen.info3', {
+            url: '/page1',
+            templateUrl: prefixURL + 'infoGen3.html'
+        })
+           .state('infoGen.info4', {
+            url: '/page1',
+            templateUrl: prefixURL + 'infoGen4.html'
+        })
+           .state('infoGen.info5', {
+            url: '/page1',
+            templateUrl: prefixURL + 'infoGen5.html'
+        })
         .state('learn', {
             url: '/learn',
             views: {

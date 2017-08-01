@@ -82,7 +82,7 @@
     background-image: url("../images/blurrywallpaper.jpg");
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 3%;
+    padding: 0.5%;
     margin-bottom: 2%;
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
@@ -97,7 +97,7 @@
 }
 .wg-dashboard-disabled {
     background: grey;
-    padding: 3%;
+    padding: 0.5%;
     margin-bottom: 2%;
     width: 100%;
     cursor: not-allowed;
@@ -107,16 +107,16 @@
     font-size: 20px !important;
 }
 .inner-wg-title {
-    border: solid;
-    border-color: white;
-    padding: 10px;
+   /* border: solid;
+    border-color: white;*/
+    padding: 5px;
     border-width: thin;
     color: white;
 }
 
 .inner-wg-content {
     color: black;
-    font-size: 20px;
+    font-size: 15px;
 }
 
 @-webkit-keyframes shine {
