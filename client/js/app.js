@@ -204,6 +204,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
+        .state('relaxSounds', {
+            url: '/relaxSounds',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'relaxSounds.html',
+                    controller: 'RelaxSoundsController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
         .state('infoGen', {
             url: '/infoGen',
             views: {
