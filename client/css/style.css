@@ -55,8 +55,17 @@ html, body {
 }
 .jumbotron h2 {
     font-weight: 700;
-    font-size: 2vw;
+    font-size: 5vh;
 }
+.jumbotron h3 {
+    font-weight: 700;
+    font-size: 3vmin;
+}
+
+.jumbotron p {
+    font-size: 2vmin;
+}
+
 
 .responsive-image {
     height: auto;

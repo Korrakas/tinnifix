@@ -219,7 +219,7 @@ a.animated-button.prev:before {
 a:hover, a:visited, a:link, a:active
 {
     text-decoration: none !important;
-    color: white;
+    color: #64255e;
 }
 
 .profil-btn {
@@ -228,8 +228,8 @@ a:hover, a:visited, a:link, a:active
     display: inline-block;
     position: relative;
     text-align: center;
-    color: white;
-    border: 1px solid white;
+    color: #64255e;
+    border: 1px solid #64255e;
     line-height: 3em;
     padding-left: 5em;
     padding-right: 5em;
@@ -241,9 +241,9 @@ a:hover, a:visited, a:link, a:active
     margin-bottom: 15px;
 }
 .profil-btn:hover {
-    color: white;
+    color: #64255e;
     box-shadow: 0 0 30px 0 rgba(100, 37, 94, 0.5);
-    background-color: #64255e;
+    background-color: white;
     -webkit-transition: all 0.2s ease-out;
     -moz-transition: all 0.2s ease-out;
     transition: all 0.2s ease-out;

@@ -1,5 +1,5 @@
 .profil-row-1 {
-    background-image: url("../images/bg-profil.png");
+   /* background-image: url("../images/bg-profil.png");*/
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
@@ -20,7 +20,7 @@
 .profil-title, .profil-undertitle {
     text-align: center;
     font-weight: 900;
-    color: white;
+    color: #66265e;
     margin-bottom: 0;
 }
 .profil-title {
@@ -30,18 +30,8 @@
     font-size: large;
 }
 
-.profil-row-2 {
-    /*background-image: url("../images/blurrywallpaper.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;*/
-    background-color: #66265e;
-    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    text-align: center;
-}
 .profil-row-3 {
-    background-color: #66265e;
+ /*   background-color: #66265e;*/
     -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
     box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
@@ -79,11 +69,11 @@
 
 /* from: http://stackoverflow.com/questions/796087/make-a-div-into-a-link */
 .wg-dashboard {
-    background-image: url("../images/blurrywallpaper.jpg");
+  /*  background-image: url("../images/blurrywallpaper.jpg");*/
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 0.5%;
-    margin-bottom: 2%;
+  /*  padding: 0.5%;*/
+ /*   margin-bottom: 2%;*/
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
@@ -93,26 +83,28 @@
     -webkit-transform: scale(1.05);
     -ms-transform: scale(1.05);
     transform: scale(1.05);
-    box-shadow: 0 0 21px rgba(33,33,33,1);
+    box-shadow: 0 0 21px rgba(100, 37, 94, 0.5);
 }
 .wg-dashboard-disabled {
     background: grey;
-    padding: 0.5%;
-    margin-bottom: 2%;
+ /*   padding: 0.5%;*/
+ /*   margin-bottom: 2%;*/
     width: 100%;
     cursor: not-allowed;
 }
 .wg-dashboard p, .wg-dashboard-disabled p {
-    margin-top: 10px;
+  /*  margin-top: 10px;*/
     font-size: 20px !important;
 }
 .inner-wg-title {
    /* border: solid;
     border-color: white;*/
-    padding: 5px;
+
+   /* padding: 5px;*/
     border-width: thin;
-    color: white;
+    color: #64255e;
 }
+
 
 .inner-wg-content {
     color: black;
@@ -160,7 +152,7 @@
 }
 
 .panel {
-    background: transparent;
+     background: transparent;
     border: none;
     box-shadow: none !important;
 }
