@@ -225,6 +225,27 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/page2',
             templateUrl: prefixURL + 'learn2.html'
         })
+        .state('infoTherapy', {
+            url: '/infoTherapy',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'infoTherapy.html',
+                    controller: 'InfoTherapyController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
+        .state('infoTherapy.info1', {
+            url: '/infoTherapy1',
+            templateUrl: prefixURL + 'infoTherapy1.html'
+        })
+        .state('infoTherapy.info2', {
+            url: '/infoTherapy2',
+            templateUrl: prefixURL + 'infoTherapy2.html'
+        })
         .state('games', {
             url: '/games',
             views: {
