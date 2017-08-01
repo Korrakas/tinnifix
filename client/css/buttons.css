@@ -123,7 +123,7 @@ a.animated-button.generic-main-btn-three:after, button.animated-button.generic-m
 a.animated-button.generic-main-btn-four {
 }
 a.animated-button.generic-main-btn-four:after {
-	background: #D24D57;
+	background: green; /*#D24D57;*/
 	opacity: .5;
 	-moz-transform: translateX(-50%) translateY(-50%);
 	-ms-transform: translateX(-50%) translateY(-50%);
@@ -136,7 +136,7 @@ a.animated-button.generic-main-btn-four:hover:after {
 }
 
 .generic-main-btn-one, .generic-main-btn-two, .generic-main-btn-three, .generic-main-btn-four {
-    background-color: rgba(245, 165, 132, 0.7);
+    background-color: rgb(102, 38, 94);
     width: 70%;
     margin: auto;
 }

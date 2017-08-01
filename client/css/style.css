@@ -362,3 +362,7 @@ ul.progress_bar li:before{
     transform: scale(1.1);
     box-shadow: 0 0 21px rgba(33,33,33,1);
 }
+
+.inner-wg-title > p > i {
+    margin-right: 10px;
+}

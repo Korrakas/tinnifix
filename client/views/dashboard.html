@@ -16,9 +16,11 @@
         <div class="row space-buffer">
             <div class="row profil-row-3">
                 <p class="profil-undertitle col-xs-12"> Votre score </p>
-                <p class="profil-title col-xs-12" ng-show="score != null" style="font-size: medium">{{score}}<p class="profil-title" style="font-size: medium" ng-show="score == null">A définir</p></p>
+                <p class="profil-title col-xs-12" ng-show="score != null" style="font-size: medium">{{score}}
+                <p class="profil-title" style="font-size: medium" ng-show="score == null">A définir</p></p>
                 <p class="profil-undertitle col-xs-12"> Votre objectif </p>
-                <p class="profil-title col-xs-12" ng-show="obj != null" style="font-size: medium">{{obj}}<p class="profil-title" style="font-size: medium" ng-show="obj == null">A définir</p></p>
+                <p class="profil-title col-xs-12" ng-show="obj != null" style="font-size: medium">{{obj}}
+                <p class="profil-title" style="font-size: medium" ng-show="obj == null">A définir</p></p>
             </div>
         </div>
     </div>
@@ -28,30 +30,48 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1">
                     <div class="inner-wg-title">
-                        <p>  	> &nbsp;Mon score de bien-être auditif</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Mon score de bien-être auditif
+                        </p>
                     </div>
                 </div>
                 <div id="collapse1" class="collapse inner-wg-content">
-                    <p>Calculez votre score de bien-être auditif en répondant à ce questionnaire qui ne dure pas plus de 5 minutes et définissez votre objectif personnel, que vous souhaiteriez atteindre en suivant TinniFix.
-                        <br>Ce score vous permettra de suivre votre progrès concernant vos acouphènes tout au long du programme.</p>
+                    <p>Calculez votre score de bien-être auditif en répondant à ce questionnaire qui ne dure pas plus de
+                        5 minutes et définissez votre objectif personnel, que vous souhaiteriez atteindre en suivant
+                        TinniFix.
+                        <br>Ce score vous permettra de suivre votre progrès concernant vos acouphènes tout au long du
+                        programme.</p>
                     <hr>
-                    <p><strong>Bien-être actuel :</strong><p ng-show="score != null">{{score}}</p><p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
-                    <p><strong>Bien-être visé :</strong><p ng-show="obj != null">{{obj}}</p><p ng-show="obj == null">Vous n'avez pas défini votre objectif.</p></p>
-                    <p><strong>Date du dernier test :</strong><p ng-show="score != null">{{last_date}}</p><p ng-show="score == null">Vous n'avez pas encore fait de test.</p></p>
+                    <p><strong>Bien-être actuel :</strong>
+                    <p ng-show="score != null">{{score}}</p>
+                    <p ng-show="score == null">Vous n'avez pas encore fait le test.</p></p>
+                    <p><strong>Bien-être visé :</strong>
+                    <p ng-show="obj != null">{{obj}}</p>
+                    <p ng-show="obj == null">Vous n'avez pas défini votre objectif.</p></p>
+                    <p><strong>Date du dernier test :</strong>
+                    <p ng-show="score != null">{{last_date}}</p>
+                    <p ng-show="score == null">Vous n'avez pas encore fait de test.</p></p>
                     <hr>
-                    <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
+                    <a ui-sref="scoring.scoring1" class="btn btn-sm animated-button generic-main-btn-four">Faire un
+                        test</a>
                 </div>
             </div>
 
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1i">
                     <div class="inner-wg-title">
-                        <p>  	> &nbsp;Statistiques sur les acouphènes</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Statistiques sur les acouphènes
+                        </p>
                     </div>
                 </div>
                 <div id="collapse1i" class="collapse inner-wg-content">
-                    <p>Cette rubrique va vous donner des informations générales sur les acouphènes telles que le nombre de personnes atteintes,
-                        les implications en terme de qualité de vie et quelques informations sur les solutions existantes.</p>
+                    <p>Cette rubrique va vous donner des informations générales sur les acouphènes telles que le nombre
+                        de personnes atteintes,
+                        les implications en terme de qualité de vie et quelques informations sur les solutions
+                        existantes.</p>
                     <hr>
                     <a ui-sref="infoGen" class="btn btn-sm animated-button generic-main-btn-four">S'informer</a>
                 </div>
@@ -60,12 +80,19 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1m">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp; Des musiques relaxantes</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Des musiques relaxantes
+                        </p>
                     </div>
                 </div>
                 <div id="collapse1m" class="collapse inner-wg-content">
-                    <p>Vous trouverez des musiques relaxantes sur cette page. Ces musiques vont vous permettent de vous focaliser sur des sons de la nature agréables, et éviter le silence qui a tendance à amplifier le phénomène d'acouphènes. N'hésitez pas à chercher sur Youtube d'autres musiques. Chacun a ses préférences. </p>
-                    <p>Il ne s'agit pas ici de sons personnalisés. Pour pouvoir personnaliser votre programme, rendez-vous dans la rubrique Acouphénométrie !</p>
+                    <p>Vous trouverez des musiques relaxantes sur cette page. Ces musiques vont vous permettent de vous
+                        focaliser sur des sons de la nature agréables, et éviter le silence qui a tendance à amplifier
+                        le phénomène d'acouphènes. N'hésitez pas à chercher sur Youtube d'autres musiques. Chacun a ses
+                        préférences. </p>
+                    <p>Il ne s'agit pas ici de sons personnalisés. Pour pouvoir personnaliser votre programme,
+                        rendez-vous dans la rubrique Acouphénométrie !</p>
 
                     <a ui-sref="relaxSounds" class="btn btn-sm animated-button generic-main-btn-four">Ecouter</a>
                 </div>
@@ -74,45 +101,61 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse2">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp;Mon acouphène</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Mon acouphène
+                        </p>
                     </div>
                 </div>
                 <div id="collapse2" class="collapse inner-wg-content">
-                    <p>Apprenez à comprendre votre acouphène et à le qualifier. Il ressort de ce test des informations importantes pour nous comme pour vous.
-                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des contextes différents, car les résultats peuvent changer.
-                        <br>Pour plus de précision, il peut être intéressant de réaliser l’évaluation de votre acouphène à un moment ou vous l’entendez.
+                    <p>Apprenez à comprendre votre acouphène et à le qualifier. Il ressort de ce test des informations
+                        importantes pour nous comme pour vous.
+                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des
+                        contextes différents, car les résultats peuvent changer.
+                        <br>Pour plus de précision, il peut être intéressant de réaliser l’évaluation de votre acouphène
+                        à un moment ou vous l’entendez.
                         <br>Vous pouvez suivre votre avancement sur la page de Statistiques.</p>
 
                     <h1> Acouphénométrie </h1>
                     <p>L'acouphénométrie est une mesure permettant de qualifier votre acouphène.
-                        Cette rubrique met en oeuvre un questionnaire qui permet de détecter son type, sa fréquence (en Hz) et son intensité.
-                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des contextes différents, car les résultats peuvent changer : vous pouvez avoir plusieurs acouphènes différents.
+                        Cette rubrique met en oeuvre un questionnaire qui permet de détecter son type, sa fréquence (en
+                        Hz) et son intensité.
+                        Il est important de refaire ce test plusieurs fois, à des horaires différents et dans des
+                        contextes différents, car les résultats peuvent changer : vous pouvez avoir plusieurs acouphènes
+                        différents.
                         Et il est plus simple de le faire au moment où vous avez votre acouphène.</p>
                     <video width="320" height="240" controls>
                         <source src="Acouphenometrie.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <hr>
-                    <a ui-sref="assessment.eval0" class="btn btn-sm animated-button generic-main-btn-four">Faire un test</a>
+                    <a ui-sref="assessment.eval0" class="btn btn-sm animated-button generic-main-btn-four">Faire un
+                        test</a>
                 </div>
             </div>
 
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse3">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp;L'oreille et son fonctionnement</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            L'oreille et son fonctionnement
+                        </p>
                         <!-- Ci dessous : timer commenté pour éviter d'afficher le "0/0/0/0" -->
                         <!-- <p>Disponible dans : <timer end-time="1500372000000">{{days}} jours, {{hours}} heures, {{minutes}} minutes, {{seconds}} secondes.</timer></p> -->
                     </div>
                 </div>
                 <div id="collapse3" class="collapse inner-wg-content">
                     <p>Les médecins s'accordent à dire que connaitre les mécanismes sous-jacents à sa pathologie est
-                        une étape crutiale vers la guérison. C'est d'ailleurs dans cette voie que s'est développée la thérapie
+                        une étape crutiale vers la guérison. C'est d'ailleurs dans cette voie que s'est développée la
+                        thérapie
                         XXX, qui donne des résultats de guérison de XXX. Dans le cadre des acouphènes,
                         il s'agit de bien comprendre que l'acouphène est un son parasite perçu par le cerveau
                         (et non par l'oreille) pour compenser une perte auditive. Cette rubrique a pour rôle de
-                        vous expliquer plus précisément le mécanisme de l'acouphène en distinguant les différents organes :
-                        l'oreille interne et le cerveau. Cela vous permettra aussi de comprendre le principe des thérapies
+                        vous expliquer plus précisément le mécanisme de l'acouphène en distinguant les différents
+                        organes :
+                        l'oreille interne et le cerveau. Cela vous permettra aussi de comprendre le principe des
+                        thérapies
                         sonores. Nous y reviendrons dans la rubrique Ma thérapie sonore personnalisée.</p>
                     <a ui-sref="learn" class="btn btn-sm animated-button generic-main-btn-four">S'informer</a>
 
@@ -122,12 +165,17 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse2m">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp; Mon premier son thérapeutique personnalisé</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Mon premier son thérapeutique personnalisé
+                        </p>
                     </div>
                 </div>
                 <div id="collapse2m" class="collapse inner-wg-content">
-                    <p> Vous avez effectué votre acouphénométrie ? Vous pouvez dès à présent commencer une écoute personnalisée.
-                        Votre premier son thérapeutique personnalisé est présent dans cette rubrique, et nous vous invitons à l'écouter en même temps que vos activités journalières.
+                    <p> Vous avez effectué votre acouphénométrie ? Vous pouvez dès à présent commencer une écoute
+                        personnalisée.
+                        Votre premier son thérapeutique personnalisé est présent dans cette rubrique, et nous vous
+                        invitons à l'écouter en même temps que vos activités journalières.
                         Pour une thérapie efficace, nous préconisons une écoute d'au moins 5 minutes par jour.</p>
                     <a ui-sref="soundpage" class="btn btn-sm animated-button generic-main-btn-four">Ecouter</a>
 
@@ -138,21 +186,30 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse4">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp;Mon audition</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Mon audition
+                        </p>
 
                     </div>
                 </div>
                 <div id="collapse4" class="collapse inner-wg-content">
                     <h1> Audiométrie </h1>
                     <p>L'audiométrie est la mesure de votre capacité auditive.</p>
-                    <p>L'axe vertical de l'audiogramme représente le volume sonore ou l'intensité qui est exprimé en décibel (dB).
-                        Plus vous descendez sur l'axe, plus le son est fort. Cela correspond à tourner le volume sonore d'une radio.
-                        Zéro décibel en haut de l'axe représente le son le plus bas qu'une personne peut normalement entendre, et n'indique pas que vous ne pouvez pas du tout entendre.</p>
+                    <p>L'axe vertical de l'audiogramme représente le volume sonore ou l'intensité qui est exprimé en
+                        décibel (dB).
+                        Plus vous descendez sur l'axe, plus le son est fort. Cela correspond à tourner le volume sonore
+                        d'une radio.
+                        Zéro décibel en haut de l'axe représente le son le plus bas qu'une personne peut normalement
+                        entendre, et n'indique pas que vous ne pouvez pas du tout entendre.</p>
 
                     <p>L'axe horizontal de l'audiogramme représente la fréquence sonore mesurée en Hertz (Hz).
-                        Les fréquences sonores augmentent graduellement au fur et à mesure que vous vous déplacez sur la droite de l'axe.
-                        Ce mouvement est comparable aux touches d'un piano, plus vous vous déplacez sur la droite et plus les tons sont élevés.
-                        Les fréquences comprissent entre 500 Hz et 3000 Hz sont considérées comme étant une conversation normale.</p>
+                        Les fréquences sonores augmentent graduellement au fur et à mesure que vous vous déplacez sur la
+                        droite de l'axe.
+                        Ce mouvement est comparable aux touches d'un piano, plus vous vous déplacez sur la droite et
+                        plus les tons sont élevés.
+                        Les fréquences comprissent entre 500 Hz et 3000 Hz sont considérées comme étant une conversation
+                        normale.</p>
 
                     <video width="320" height="240" controls>
                         <source src="Audiometrie.mp4" type="video/mp4">
@@ -164,33 +221,44 @@
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse5">
                     <div class="inner-wg-title  ">
-                        <p> 	> &nbsp; Mon accompagnement personnalisé</p>
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Mon accompagnement personnalisé
+                        </p>
                     </div>
                 </div>
                 <div id="collapse5" class="collapse inner-wg-content">
-                    <p>Cette rubrique va vous expliquer quels sont les mécanismes mis en oeuvre dans le cadre de vos activités personnalisées.</p>
-                    <a ui-sref="infoTherapy" class="btn btn-sm animated-button generic-main-btn-four">La thérapie sonore</a>
+                    <p>Cette rubrique va vous expliquer quels sont les mécanismes mis en oeuvre dans le cadre de vos
+                        activités personnalisées.</p>
+                    <a ui-sref="infoTherapy" class="btn btn-sm animated-button generic-main-btn-four">La thérapie
+                        sonore</a>
                 </div>
             </div>
 
             <div class="panel">
                 <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse6">
                     <div class="inner-wg-title">
-                        <p> 	> &nbsp; Les activités personnalisées</p>
-
+                        <p>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            Les activités personnalisées
+                        </p>
                     </div>
                 </div>
                 <div id="collapse6" class="collapse inner-wg-content">
                     <h1> La personnalisation de la thérapie sonore </h1>
-                    <p> Vous trouverez dans cette rubrique des activités pour écouter votre son thérapeutique personnalisé.
-                        Cette personnalisation est basée à la fois sur votre acouphénométrie, mais aussi sur votre audiométrie.
-                        Elle a pour but de stimuler les zones défaillantes de votre oreille interne afin de diminuer les mécanismes de compensation de votre cerveau.
-                        Pour une amélioration de votre qualité de vie sonore, nous préconisons une écoute d'au moins 5 minutes par jour.</p>
+                    <p> Vous trouverez dans cette rubrique des activités pour écouter votre son thérapeutique
+                        personnalisé.
+                        Cette personnalisation est basée à la fois sur votre acouphénométrie, mais aussi sur votre
+                        audiométrie.
+                        Elle a pour but de stimuler les zones défaillantes de votre oreille interne afin de diminuer les
+                        mécanismes de compensation de votre cerveau.
+                        Pour une amélioration de votre qualité de vie sonore, nous préconisons une écoute d'au moins 5
+                        minutes par jour.</p>
                     <video width="320" height="240" controls>
                         <source src="Audiometrie.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                      <a class="btn btn-sm animated-button generic-main-btn-four">Bientôt disponible</a>
+                    <a class="btn btn-sm animated-button generic-main-btn-four">Bientôt disponible</a>
                 </div>
             </div>
         </div>
