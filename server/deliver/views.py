@@ -28,7 +28,7 @@ def index(request):
     external_css = ["bootstrap/dist/css/bootstrap.min.css",
                     "bootstrap/dist/css/bootstrap-theme.min.css",
                     "angular-widget-grid/angular-widget-grid.css",
-                   "font-awesome/css/font-awesome.min.css"
+                    "font-awesome/css/font-awesome.min.css"
                     ]
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js",
