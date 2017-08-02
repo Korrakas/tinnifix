@@ -22,6 +22,12 @@ class ObjectiveEntrySerializer(serializers.ModelSerializer):
         fields = ('objective', 'created_at')
 
 
+class MesureEntrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MesureEntry
+        fields = ('frequency', 'volume', 'side',
+                  'result', 'created_at')
+
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User

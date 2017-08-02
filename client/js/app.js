@@ -292,6 +292,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             url: '/infoTherapy2',
             templateUrl: prefixURL + 'infoTherapy2.html'
         })
+        .state('audiometrie', {
+            url: '/audiometrie',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'audiometrie.html',
+                    controller: 'AudiometrieController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
         .state('games', {
             url: '/games',
             views: {

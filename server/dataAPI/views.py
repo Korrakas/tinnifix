@@ -171,6 +171,22 @@ class ObjectiveView(APIView):
         else:
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
+class MesureView(APIView):
+    def get(self, request):
+        mesure_entries = MesureEntry.objects.filter(user=request.user).order_by('-created_at')
+        mesure_seri = serializers.MesureEntrySerializer(mesure_entries, many=True)
+        return Response(mesure_seri.data)
+
+    def post(self, request):
+        mesure_entry = MesureEntry.objects.create(user=request.user)
+        formatted_data = transforme(request.data)
+        mesure_seri = serializers.MesureEntrySerializer(mesure_entry, data=formatted_data)
+        if mesure_seri.is_valid():
+            mesure_seri.save()
+            return Response(mesure_seri.data)
+        else:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 translation_dict = {
     'type': {
@@ -190,6 +206,10 @@ translation_dict = {
     'hypac': {
         0: 'oui',
         1: 'non'
+    },
+    'resultat': {
+        0: 'heard',
+        1: 'not heard'
     }
 }
 quals = ['qualFocus', 'qualSleep', 'qualSlack', 'qualWork', 'qualSport', 'qualEat', 'qualSocial']
