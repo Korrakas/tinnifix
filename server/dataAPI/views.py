@@ -173,11 +173,15 @@ class ObjectiveView(APIView):
 
 class MesureView(APIView):
     def get(self, request):
+        print("Coucou  GET : ")
+        print(request)
         mesure_entries = MesureEntry.objects.filter(user=request.user).order_by('-created_at')
         mesure_seri = serializers.MesureEntrySerializer(mesure_entries, many=True)
         return Response(mesure_seri.data)
 
     def post(self, request):
+        print("Coucou POST : ")
+        print(request)
         mesure_entry = MesureEntry.objects.create(user=request.user)
         formatted_data = transforme(request.data)
         mesure_seri = serializers.MesureEntrySerializer(mesure_entry, data=formatted_data)
