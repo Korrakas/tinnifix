@@ -242,7 +242,7 @@ a:hover, a:visited, a:link, a:active
 }
 .profil-btn:hover {
     color: #64255e;
-    box-shadow: 0 0 30px 0 rgba(100, 37, 94, 0.5);
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.5);
     background-color: white;
     -webkit-transition: all 0.2s ease-out;
     -moz-transition: all 0.2s ease-out;

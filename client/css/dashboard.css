@@ -1,41 +1,54 @@
 .profil-row-1 {
-   /* background-image: url("../images/bg-profil.png");*/
+    /* background-image: url("../images/bg-profil.png");*/
     background-repeat: no-repeat;
     background-size: cover;
-    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    -webkit-box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
+    box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
     text-align: center;
+    height: 100vh;
+    padding-top: 20%;
+    /*padding-top: 6%;*/
 }
+
+#profil-dashboard {
+    margin-top: -6%;
+}
+
 .profil-content {
     position: relative;
     /*top: -25px;*/
 }
+
 .profil-pic {
     padding: 0;
     margin-bottom: 15px;
     border: 11px solid #000000;
     border-radius: 50%;
 }
+
 .profil-title, .profil-undertitle {
     text-align: center;
     font-weight: 900;
     color: #66265e;
     margin-bottom: 0;
 }
+
 .profil-title {
     font-size: xx-large;
 }
+
 .profil-undertitle {
     font-size: large;
 }
 
 .profil-row-3 {
- /*   background-color: #66265e;*/
-    -webkit-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    -moz-box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
-    box-shadow: 0px 22px 27px -6px rgba(0,0,0,0.45);
+    /*   background-color: #66265e;*/
+    -webkit-box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
+    box-shadow: 0px 22px 27px -6px rgba(0, 0, 0, 0.45);
 }
+
 .space-buffer {
     margin-top: 40px;
 }
@@ -46,9 +59,9 @@
 }
 
 .wg-widget {
-    -webkit-box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
-    -moz-box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
-    box-shadow: 0px 17px 27px -6px rgba(0,0,0,0.45);
+    -webkit-box-shadow: 0px 17px 27px -6px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 0px 17px 27px -6px rgba(0, 0, 0, 0.45);
+    box-shadow: 0px 17px 27px -6px rgba(0, 0, 0, 0.45);
 }
 
 .title-settings {
@@ -69,90 +82,98 @@
 
 /* from: http://stackoverflow.com/questions/796087/make-a-div-into-a-link */
 .wg-dashboard {
-  /*  background-image: url("../images/blurrywallpaper.jpg");*/
+    /*  background-image: url("../images/blurrywallpaper.jpg");*/
     background-repeat: no-repeat;
     background-size: cover;
-  /*  padding: 0.5%;*/
- /*   margin-bottom: 2%;*/
+    /*  padding: 0.5%;*/
+    /*   margin-bottom: 2%;*/
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
     cursor: pointer;
 }
+
 .wg-dashboard:hover {
-    -webkit-transform: scale(1.05);
+    /*-webkit-transform: scale(1.05);
     -ms-transform: scale(1.05);
-    transform: scale(1.05);
-    box-shadow: 0 0 21px rgba(100, 37, 94, 0.5);
+    transform: scale(1.05);*/
+    /*transform: translate(50px, 0);
+    /*box-shadow: -30px 0 0px rgba(100, 100, 100, 0.5);*/
+    padding-left: 50px;
 }
+
 .wg-dashboard-disabled {
     background: grey;
- /*   padding: 0.5%;*/
- /*   margin-bottom: 2%;*/
+    /*   padding: 0.5%;*/
+    /*   margin-bottom: 2%;*/
     width: 100%;
     cursor: not-allowed;
 }
+
 .wg-dashboard p, .wg-dashboard-disabled p {
-  /*  margin-top: 10px;*/
+    /*  margin-top: 10px;*/
     font-size: 20px !important;
 }
-.inner-wg-title {
-   /* border: solid;
-    border-color: white;*/
 
-   /* padding: 5px;*/
+.inner-wg-title {
+    /* border: solid;
+     border-color: white;*/
+
+    /* padding: 5px;*/
     border-width: thin;
     color: #64255e;
 }
 
-
 .inner-wg-content {
     color: black;
     font-size: 15px;
+    padding-left: 50px;
 }
 
 @-webkit-keyframes shine {
-  from {
-    opacity: 0;
-    left: 0%;
-  }
-  50% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    left: 100%;
-  }
+    from {
+        opacity: 0;
+        left: 0%;
+    }
+    50% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        left: 100%;
+    }
 }
+
 @-moz-keyframes shine {
-  from {
-    opacity: 0;
-    left: 0%;
-  }
-  50% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    left: 100%;
-  }
+    from {
+        opacity: 0;
+        left: 0%;
+    }
+    50% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        left: 100%;
+    }
 }
+
 @keyframes shine {
-  from {
-    opacity: 0;
-    left: 0%;
-  }
-  50% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    left: 100%;
-  }
+    from {
+        opacity: 0;
+        left: 0%;
+    }
+    50% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        left: 100%;
+    }
 }
 
 .panel {
-     background: transparent;
+    background: transparent;
     border: none;
     box-shadow: none !important;
 }
