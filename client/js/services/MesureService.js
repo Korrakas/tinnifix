@@ -3,7 +3,7 @@ var mainApp = angular.module('mainApp');
 mainApp.factory('MesureService', function ($http, $cookies, $q) {
     var Service = {};
     var mesures = {};
-    var last_mesure;
+    var last_mesure = {};
 
 
     Service.sendPendingData = function () {
@@ -18,10 +18,11 @@ mainApp.factory('MesureService', function ($http, $cookies, $q) {
 
 
     Service.sendMesure = function (mesure) {
+        console.log(mesure);
         return $http({
             method: 'POST',
             url: '/data-api/mesure/',
-            data: {'mesure': mesure},
+            data: mesure,
             contentType: 'application/json'
         }).then(function (response) {
             console.log('Mesure envoyée au serveur avec succès.');
@@ -39,7 +40,9 @@ mainApp.factory('MesureService', function ($http, $cookies, $q) {
             console.log('Mesures récupérées avec succès du serveur.');
             console.log(response);
             mesures = response.data;
-            last_mesure = response.data[0].mesure;
+            last_mesure = response.data[0];
+            console.log('last_mesure freq : ');
+            console.log(last_mesure);
         }, function (response) {
             console.log("Erreur lors de la récupération des mesures sur le serveur.");
             console.log(response);

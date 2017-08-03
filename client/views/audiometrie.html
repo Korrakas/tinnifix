@@ -3,18 +3,19 @@
         <h1 id="title-sc" style="font-size: 24px;">Acouphenometrie : </h1>
 
         <div>
-           <p>Valeur de mesure : {{mesure}}</p>
+           <p>Valeur de la dernière mesure : {{last_mesure.frequency}}, {{last_mesure.volume}}, {{last_mesure.side}}, {{last_mesure.result}}</p>
 
         </div>
 
-          <input ng-model="username" type="email" placeholder="Votre Email" class="form-control log-area" rows="1"
-                   name="email"/>
-            <input ng-keyup="$event.keyCode == 13 && submitFormLogin()" ng-model="password" type="password"
-                   placeholder="Votre Mot de passe" class="form-control log-area" rows="1" name="password"/>
 
+        <div class="form-group">
+            <input ng-model="mesure_data.frequency" type="email" placeholder="Frequence" class="form-control log-area" rows="1"
+                   name="email"/>
+
+        </div>
 
         <a ui-sref="register" class="btn btn-sm animated-button generic-main-btn-three"
-                   ng-click="validateMesure(choice_obj)">Mesure</a>
+                   ng-click="validateMesure(mesure_data)">Mesure</a>
 
     </div>
 </div>

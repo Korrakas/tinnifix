@@ -181,9 +181,10 @@ class MesureView(APIView):
 
     def post(self, request):
         print("Coucou POST : ")
-        print(request)
+        print(request.data)
         mesure_entry = MesureEntry.objects.create(user=request.user)
         formatted_data = transforme(request.data)
+        print(formatted_data)
         mesure_seri = serializers.MesureEntrySerializer(mesure_entry, data=formatted_data)
         if mesure_seri.is_valid():
             mesure_seri.save()
@@ -211,7 +212,7 @@ translation_dict = {
         0: 'oui',
         1: 'non'
     },
-    'resultat': {
+    'result': {
         0: 'heard',
         1: 'not heard'
     }
