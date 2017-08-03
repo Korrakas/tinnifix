@@ -37,6 +37,16 @@ class TinnitusEvaluation(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+class Session(models.Model):
+    user = models.ForeignKey(User)
+
+    origin = models.IntegerField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.origin)
+
 class ScoreEntry(models.Model):
     user = models.ForeignKey(User)
 

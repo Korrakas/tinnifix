@@ -139,6 +139,26 @@ class TinnitusEvaluationView(APIView):
             print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
 
+class SessionView(APIView):
+    def get(self, request):
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            session_entries = Session.objects.filter(user=request.user).order_by('-created_at')
+            eval_sessions = serializers.SessionSerializer(session_entries, many=True)
+            return Response(eval_sessions.data)
+
+    def post(self, request):
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            session_entry = Session.objects.create(user=request.user)
+            session_seri = serializers.SessionSerializer(session_entry, data=request.data)
+            if session_seri.is_valid():
+                session_seri.save()
+                return Response(session_seri.data)
+            else:
+                return Response(status=status.HTTP_400_BAD_REQUEST)
 
 class ScoreView(APIView):
     def get(self, request):

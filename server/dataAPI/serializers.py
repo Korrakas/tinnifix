@@ -15,6 +15,10 @@ class ScoreEntrySerializer(serializers.ModelSerializer):
         model = ScoreEntry
         fields = ('score', 'created_at')
 
+class SessionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Session
+        fields = ('origin', 'created_at')
 
 class ObjectiveEntrySerializer(serializers.ModelSerializer):
     class Meta:
