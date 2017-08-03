@@ -155,6 +155,7 @@ class SessionView(APIView):
             session_entry = Session.objects.create(user=request.user)
             session_seri = serializers.SessionSerializer(session_entry, data=request.data)
             if session_seri.is_valid():
+                print("Session Valide !!")
                 session_seri.save()
                 return Response(session_seri.data)
             else:
