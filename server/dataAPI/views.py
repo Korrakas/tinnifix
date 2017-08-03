@@ -205,8 +205,6 @@ class ObjectiveView(APIView):
 
 class MesureView(APIView):
     def get(self, request):
-        print("Coucou  GET : ")
-        print(request)
         if request.user.is_anonymous():
             return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
@@ -215,8 +213,6 @@ class MesureView(APIView):
             return Response(mesure_seri.data)
 
     def post(self, request):
-        print("Coucou POST : ")
-        print(request.data)
         if request.user.is_anonymous():
             return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:

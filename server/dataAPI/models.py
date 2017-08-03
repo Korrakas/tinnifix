@@ -40,7 +40,7 @@ class TinnitusEvaluation(models.Model):
 class Session(models.Model):
     user = models.ForeignKey(User)
 
-    origin = models.IntegerField(blank=True, null=True)
+    origin = models.CharField(max_length=20, blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
