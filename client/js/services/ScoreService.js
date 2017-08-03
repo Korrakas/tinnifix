@@ -54,7 +54,7 @@ mainApp.factory('ScoreService', function ($http, $cookies, $q) {
         }, function (response) {
             switch(response.status) {
                 case 401:
-                    console.log('Erreur lors du reload des données utlisateurs.');
+                    console.log('Utilisateur non authentifié.');
                     break;
                 default:
                     console.log("Erreur lors de la récupération des scores sur le serveur.");
