@@ -142,55 +142,73 @@ class TinnitusEvaluationView(APIView):
 
 class ScoreView(APIView):
     def get(self, request):
-        score_entries = ScoreEntry.objects.filter(user=request.user).order_by('-created_at')
-        eval_scores = serializers.ScoreEntrySerializer(score_entries, many=True)
-        return Response(eval_scores.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            score_entries = ScoreEntry.objects.filter(user=request.user).order_by('-created_at')
+            eval_scores = serializers.ScoreEntrySerializer(score_entries, many=True)
+            return Response(eval_scores.data)
 
     def post(self, request):
-        score_entry = ScoreEntry.objects.create(user=request.user)
-        score_seri = serializers.ScoreEntrySerializer(score_entry, data=request.data)
-        if score_seri.is_valid():
-            score_seri.save()
-            return Response(score_seri.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
-            return Response(status=status.HTTP_400_BAD_REQUEST)
+            score_entry = ScoreEntry.objects.create(user=request.user)
+            score_seri = serializers.ScoreEntrySerializer(score_entry, data=request.data)
+            if score_seri.is_valid():
+                score_seri.save()
+                return Response(score_seri.data)
+            else:
+                return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
 class ObjectiveView(APIView):
     def get(self, request):
-        objective_entries = ObjectiveEntry.objects.filter(user=request.user).order_by('-created_at')
-        objective_seri = serializers.ObjectiveEntrySerializer(objective_entries, many=True)
-        return Response(objective_seri.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            objective_entries = ObjectiveEntry.objects.filter(user=request.user).order_by('-created_at')
+            objective_seri = serializers.ObjectiveEntrySerializer(objective_entries, many=True)
+            return Response(objective_seri.data)
 
     def post(self, request):
-        obj_entry = ObjectiveEntry.objects.create(user=request.user)
-        obj_seri = serializers.ObjectiveEntrySerializer(obj_entry, data=request.data)
-        if obj_seri.is_valid():
-            obj_seri.save()
-            return Response(obj_seri.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
-            return Response(status=status.HTTP_400_BAD_REQUEST)
+            obj_entry = ObjectiveEntry.objects.create(user=request.user)
+            obj_seri = serializers.ObjectiveEntrySerializer(obj_entry, data=request.data)
+            if obj_seri.is_valid():
+                obj_seri.save()
+                return Response(obj_seri.data)
+            else:
+                return Response(status=status.HTTP_400_BAD_REQUEST)
 
 class MesureView(APIView):
     def get(self, request):
         print("Coucou  GET : ")
         print(request)
-        mesure_entries = MesureEntry.objects.filter(user=request.user).order_by('-created_at')
-        mesure_seri = serializers.MesureEntrySerializer(mesure_entries, many=True)
-        return Response(mesure_seri.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            mesure_entries = MesureEntry.objects.filter(user=request.user).order_by('-created_at')
+            mesure_seri = serializers.MesureEntrySerializer(mesure_entries, many=True)
+            return Response(mesure_seri.data)
 
     def post(self, request):
         print("Coucou POST : ")
         print(request.data)
-        mesure_entry = MesureEntry.objects.create(user=request.user)
-        formatted_data = transforme(request.data)
-        print(formatted_data)
-        mesure_seri = serializers.MesureEntrySerializer(mesure_entry, data=formatted_data)
-        if mesure_seri.is_valid():
-            mesure_seri.save()
-            return Response(mesure_seri.data)
+        if request.user.is_anonymous():
+            return Response(status=status.HTTP_401_UNAUTHORIZED)
         else:
-            return Response(status=status.HTTP_400_BAD_REQUEST)
+            mesure_entry = MesureEntry.objects.create(user=request.user)
+            formatted_data = transforme(request.data)
+            print(formatted_data)
+            mesure_seri = serializers.MesureEntrySerializer(mesure_entry, data=formatted_data)
+            if mesure_seri.is_valid():
+                mesure_seri.save()
+                return Response(mesure_seri.data)
+            else:
+                return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
 translation_dict = {
