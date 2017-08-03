@@ -52,8 +52,15 @@ mainApp.factory('ScoreService', function ($http, $cookies, $q) {
             scores = response.data;
             last_score = response.data[0].score;
         }, function (response) {
-            console.log("Erreur lors de la récupération des scores sur le serveur.");
-            console.log(response);
+            switch(response.status) {
+                case 401:
+                    console.log('Erreur lors du reload des données utlisateurs.');
+                    break;
+                default:
+                    console.log("Erreur lors de la récupération des scores sur le serveur.");
+                    console.log(response);
+            }
+            return $q.reject();
         });
     };
 

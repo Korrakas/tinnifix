@@ -102,8 +102,14 @@ mainApp.factory('AccountService', function ($http, $q, $state, ScoreService) {
             console.log('Reload des données utilisateurs réussi.');
             user = response.data;
         }, function (response) {
-            console.log('Erreur lors du reload des données utlisateurs.');
-            console.log(response);
+            switch(response.status){
+                case 401:
+                    console.log("Utilisateur non authentifié.");
+                    break;
+                default:
+                    console.log('Erreur lors du reload des données utlisateurs.');
+                    console.log(response);
+            }
             return $q.reject();
         });
 
