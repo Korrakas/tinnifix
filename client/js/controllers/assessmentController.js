@@ -6,11 +6,15 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     $scope.showOther = false;
     $scope.curr_page = 0;
 
+    var freq_defaultvalue = 1000;
+    var vol_defaultvalue = 5;
+    var noise_defaultvalue = 1;
+
     $scope.initValues = function () {
         $scope.assessment_data = {};
-        $scope.assessment_data.frequence = 1001;
-        $scope.assessment_data.volume = 20;
-        $scope.assessment_data.noise = 2;
+        $scope.assessment_data.frequence = freq_defaultvalue;
+        $scope.assessment_data.volume = vol_defaultvalue;
+        $scope.assessment_data.noise = noise_defaultvalue;
     };
 
     $scope.initValues();
@@ -73,7 +77,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.slfreq = {
-        value: 1000,
+        value: freq_defaultvalue,
         options: {
             floor: 1000,
             logScale: true,
@@ -85,7 +89,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         }
     };
     $scope.slnoise = {
-        value: 1,
+        value: noise_defaultvalue,
         options: {
             floor: 1,
             ceil: 2000,
@@ -105,7 +109,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         }
     };
     $scope.slvol = {
-        value: 5,
+        value: vol_defaultvalue,
         options: {
             floor: 0,
             ceil: 20,
