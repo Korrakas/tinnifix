@@ -9,20 +9,24 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
     };
     $scope.logout = function () {
         //if (confirm("Êtes vous sûr de vouloir vous déconnecter ?")) {
-            AccountService.logout();
-            $state.go('home');
+        AccountService.logout();
+        $state.go('home');
         //}
     };
 
     $scope.navtoggle = true;
 
-    $scope.openNav = function() {
+    $scope.openNav = function () {
         document.getElementById("mySidenav").style.width = "320px";
+        document.getElementById("menuToggle").style.opacity = 0;
+        document.getElementById("menuToggle").style.transition = '1s';
         $scope.navtoggle = false;
     };
 
-    $scope.closeNav = function() {
+    $scope.closeNav = function () {
         document.getElementById("mySidenav").style.width = "0";
+        document.getElementById("menuToggle").style.opacity = 1;
+        document.getElementById("menuToggle").style.transition = '5s';
         $scope.navtoggle = true;
     };
 
