@@ -8,7 +8,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
 
     var freq_defaultvalue = 1000;
     var vol_defaultvalue = 5;
-    var noise_defaultvalue = 1;
+    var noise_defaultvalue = 1/2;
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
@@ -100,18 +100,18 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     $scope.slnoise = {
         value: $scope.assessment_data.noise,
         options: {
-            floor: 1,
-            ceil: 2000,
+            floor: (1000/Math.pow(2,1/4)),
+            ceil: 4000,
             translate: function (value) {
-                if (value === 1)
+                if (value === 500)
                     return 'Très bruité';
-                else if (value === 2000)
+                else if (value === 4000)
                     return 'Peu bruité';
                 else
                     return ' ';
             },
             onChange: function () {
-                $scope.assessment_data.noise = $scope.slnoise.value;
+                $scope.assessment_data.noise = Math.pow($scope.slnoise.value/1000,4);
                 SoundGeneratorService.setQBand($scope.assessment_data.noise);
             }
         }
