@@ -28,11 +28,11 @@ def save_user_profile(sender, instance, **kwargs):
 class TinnitusEvaluation(models.Model):
     user = models.ForeignKey(User)
 
-    type = models.CharField(max_length=20, default='undefined')
     side = models.CharField(max_length=20, blank=True, null=True)
     temp = models.CharField(max_length=20, blank=True, null=True)
     hypac = models.CharField(max_length=20, blank=True, null=True)
     frequence = models.IntegerField(blank=True, null=True)
+    noise = models.IntegerField(blank=True, null=True)
     volume = models.IntegerField(blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)

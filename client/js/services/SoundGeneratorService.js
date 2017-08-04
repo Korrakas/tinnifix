@@ -9,7 +9,7 @@ mainApp.factory('SoundGeneratorService', function () {
 
     var audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
-    var oscillatorNode;
+ //   var oscillatorNode;
 
     var bufferSize;
     var whiteNoiseNode;
@@ -18,7 +18,7 @@ mainApp.factory('SoundGeneratorService', function () {
     var gain_correction = 1;
     var gainNode;
 
-    var isUsed = '';
+  //  var isUsed = '';
 
     Service.initChaineAudio = function (gain_defaut) {
         gainNode = audioContext.createGain();
@@ -27,14 +27,14 @@ mainApp.factory('SoundGeneratorService', function () {
 
         console.log('init ok');
     };
-
+/*
     Service.utiliseOscillateurSource = function () {
         oscillatorNode = audioContext.createOscillator();
         oscillatorNode.start();
         //oscillatorNode.connect(gainNode);
         isUsed = 'oscillator';
     };
-
+*/
     Service.utiliseBandeSource = function () {
         bufferSize = 4096;
         whiteNoiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
@@ -53,16 +53,16 @@ mainApp.factory('SoundGeneratorService', function () {
         whiteNoiseNode.connect(biquadFilterNode);
         //biquadFilterNode.connect(gainNode);
 
-        isUsed = 'bande';
+       // isUsed = 'bande';
     };
 
     Service.playSound = function () {
-        if (isUsed === 'oscillator') {
+     /*   if (isUsed === 'oscillator') {
             oscillatorNode.connect(gainNode);
         }
-        else {
+        else {*/
             biquadFilterNode.connect(gainNode);
-        }
+       // }
     };
 
     Service.setQBand = function (qvalue) {
@@ -72,12 +72,12 @@ mainApp.factory('SoundGeneratorService', function () {
     };
 
     Service.setCentralFrequency = function (frequency) {
-        if (isUsed === 'oscillator') {
+     /*   if (isUsed === 'oscillator') {
             oscillatorNode.frequency.value = frequency;
         }
-        else {
+        else {*/
             biquadFilterNode.frequency.value = frequency;
-        }
+       // }
     };
 
     Service.setGain = function (gain) {
@@ -85,12 +85,12 @@ mainApp.factory('SoundGeneratorService', function () {
     };
 
     Service.stopItAll = function () {
-        try {
+      /*  try {
             oscillatorNode.disconnect();
         }
         catch (e) {
             console.log(e.message);
-        }
+        }/*/
         try {
             biquadFilterNode.disconnect();
         }

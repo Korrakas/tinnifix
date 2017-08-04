@@ -4,24 +4,21 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     AccountService.mustBeConnected();
 
     $scope.showOther = false;
-    $scope.showBand = false;
     $scope.curr_page = 0;
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
         $scope.assessment_data.frequence = 1001;
-        $scope.assessment_data.evalVol = 5;
-        $scope.assessment_data.evalImpact = 5;
         $scope.assessment_data.volume = 20;
-        $scope.assessment_data.cons = 0;
-        $scope.assessment_data.gene = 0;
+        $scope.assessment_data.noise = 2;
     };
 
     $scope.initValues();
 
     // Gestion du son
     SoundGeneratorService.initChaineAudio(gain_defaut = 0.25);
-    SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
+    SoundGeneratorService.utiliseBandeSource();
+   /* SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
     $scope.toggleSource = function (v) {
         SoundGeneratorService.stopItAll();
         if (v === 0) {
@@ -30,8 +27,8 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else {
             SoundGeneratorService.utiliseBandeSource();
         }
-    };
-    
+    };*/
+    /*
     $scope.selectChoice = function (choice) {
       if (choice == 1) {
           $scope.selected1 = true;
@@ -48,7 +45,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
           $scope.selected2 = false;
           $scope.selected3 = true;
       }
-    };
+    };*/
 
     $scope.nextPage = function () {
         $scope.curr_page += 1;
@@ -101,6 +98,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
                     return ' ';
             },
             onChange: function () {
+                $scope.assessment_data.noise = $scope.slnoise.value;
                 SoundGeneratorService.setQBand($scope.slnoise.value);
                 SoundGeneratorService.setGain($scope.slvol.value / 20);
             }
@@ -112,11 +110,12 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             floor: 0,
             ceil: 20,
             onChange: function () {
+                $scope.assessment_data.volume = $scope.slvol.value;
                 SoundGeneratorService.setGain($scope.slvol.value / 20);
             }
         }
     };
-    $scope.slTC = {
+  /*  $scope.slTC = {
         value: 0,
         options: {
             floor: 0,
@@ -159,7 +158,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
                 $scope.assessment_data.evalImpact = $scope.slEV.value;
             }
         }
-    };
+    };*/
 
     $scope.isplaying = false;
     $scope.save = $scope.assessment_data.frequence;
@@ -168,7 +167,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         SoundGeneratorService.playSound();
     };
     $scope.stopSound = function () {
-        $scope.isplaying = false;
+            $scope.isplaying = false;
         SoundGeneratorService.stopItAll();
     };
     $scope.toggleSound = function () {
@@ -177,11 +176,13 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else
             $scope.playSound();
     };
+
+
     $scope.playSoundModified = function (value) {
-        if ($scope.showBand == true) {
+       /* if ($scope.showBand == true) {
             SoundGeneratorService.setQBand($scope.slnoise.value);
             SoundGeneratorService.setGain($scope.slvol.value / 20);
-        }
+        }*/
         switch (value) {
             case 1:
                 SoundGeneratorService.setCentralFrequency($scope.save / 2);
