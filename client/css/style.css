@@ -362,7 +362,7 @@ ul.progress_bar li:before {
     display: initial;
 }
 
-#learn-view, #game-view {
+#game-view {
     border: solid;
     margin-top: 30px;
     height: 500px;
@@ -390,16 +390,17 @@ ul.progress_bar li:before {
 }
 
 #learn-navbar {
+    //border: 1px solid black;
     font-size: 18px;
-    margin-top: 50px;
+    padding-top: 50px;
+    height: 10000px;
+    -webkit-box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45) ;
+    box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45);
+
 }
 
 #learn-navbar > div {
-    /*  background-image: url("../images/blurrywallpaper.jpg");*/
-    background-repeat: no-repeat;
-    background-size: cover;
-    /*  padding: 0.5%;*/
-    /*   margin-bottom: 2%;*/
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
@@ -408,5 +409,36 @@ ul.progress_bar li:before {
 }
 
 #learn-navbar > div:hover {
-    padding-left: 10px;
+    padding-left: 15px;
+}
+
+#learn-navbar > div.backward {
+    margin-left: -15px;
+    padding-left: 0;
+}
+#learn-navbar > div.backward:hover {
+    margin-left: -30px;
+    padding-left: 0;
+}
+#learn-view {
+    margin-top: 50px;
+    font-size: 14pt;
+    margin-left: 20px;
+    text-align: justify;
+}
+
+#learn-view > .btn {
+    width: 25%;
+    margin-right: 0;
+}
+
+.video-placeholder {
+    margin: auto;
+    width: 400px;
+    height: 300px;
+    color: gray;
+    text-align: center;
+    font-size: 2em;
+    line-height: 300px;
+    border: 1px dotted gray;
 }
