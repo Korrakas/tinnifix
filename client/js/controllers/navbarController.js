@@ -23,7 +23,6 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
 
     $scope.closeNav = function() {
         document.getElementById("mySidenav").style.width = "0";
-        document.getE
         $scope.navtoggle = true;
     };
 
