@@ -29,11 +29,12 @@
     <div id="outer-dashboard" class="col-xs-12 col-sm-offset-1 col-sm-5 col-md-6">
         <div id="accordion">
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1">
+                <div class="wg-dashboard">
+                    <!--data-toggle="collapse" data-parent="#accordion" data-target="#collapse1"-->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Mon score de bien-être auditif
+                            <a ui-sref="scoring.scoring1">Mon score de bien-être auditif</a>
                         </p>
                     </div>
                 </div>
@@ -60,11 +61,13 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1i">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse1i" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Statistiques sur les acouphènes
+                            <a ui-sref="infoGen">Statistiques sur les acouphènes</a>
+
                         </p>
                     </div>
                 </div>
@@ -79,11 +82,13 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse1m">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse1m" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Des musiques relaxantes
+                            <a ui-sref="relaxSounds">Des musiques relaxantes</a>
+
                         </p>
                     </div>
                 </div>
@@ -100,11 +105,12 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse2">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse2" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Mon acouphène
+                            <a ui-sref="assessment.eval0">Mon acouphène</a>
                         </p>
                     </div>
                 </div>
@@ -136,11 +142,12 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse3">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse3" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            L'oreille et son fonctionnement
+                            <a ui-sref="learn">L'oreille et son fonctionnement</a>
                         </p>
                         <!-- Ci dessous : timer commenté pour éviter d'afficher le "0/0/0/0" -->
                         <!-- <p>Disponible dans : <timer end-time="1500372000000">{{days}} jours, {{hours}} heures, {{minutes}} minutes, {{seconds}} secondes.</timer></p> -->
@@ -164,11 +171,12 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse2m">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse2m" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Mon premier son thérapeutique personnalisé
+                            <a ui-sref="soundpage">Mon premier son thérapeutique eprsonnalisé</a>
                         </p>
                     </div>
                 </div>
@@ -185,11 +193,12 @@
 
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse4">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse4" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Mon audition
+                            <a ui-sref="audiometrie">Mon audition</a>
                         </p>
 
                     </div>
@@ -217,16 +226,17 @@
                         Your browser does not support the video tag.
                     </video>
 
-                     <a ui-sref="audiometrie" class="btn btn-sm animated-button generic-main-btn-four">Lest's go !</a>
+                    <a ui-sref="audiometrie" class="btn btn-sm animated-button generic-main-btn-four">Lest's go !</a>
                 </div>
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse5">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse5" -->
                     <div class="inner-wg-title  ">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Mon accompagnement personnalisé
+                            <a ui-sref="infoTherapy">Mon accompagnement personnalisé</a>
                         </p>
                     </div>
                 </div>
@@ -239,11 +249,12 @@
             </div>
 
             <div class="panel">
-                <div class="wg-dashboard" data-toggle="collapse" data-parent="#accordion" data-target="#collapse6">
+                <div class="wg-dashboard">
+                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse6" -->
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            Les activités personnalisées
+                            <a ui-sref="">Les activités personnalisés</a>
                         </p>
                     </div>
                 </div>

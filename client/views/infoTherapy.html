@@ -1,19 +1,43 @@
 <div>
-    <div class="col-sm-2 col-sm-offset-0 col-xs-10 col-xs-offset-1" id="learn-navbar">
-        <a ui-sref="infoTherapy" class="btn btn-sm animated-button generic-main-btn-four">Introduction</a>
-        <a ui-sref="infoTherapy.info1" class="btn btn-sm animated-button generic-main-btn-four">Page 1</a>
-        <a ui-sref="infoTherapy.info2" class="btn btn-sm animated-button generic-main-btn-four">Page 2</a>
+    <div class="col-sm-2 col-sm-offset-1 col-xs-10 col-xs-offset-1" id="learn-navbar">
+        <div class="backward">
+            <a ui-sref="dashboard">
+                <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                Retour
+            </a>
+        </div>
+        <div>
+            <a ui-sref="infoTherapy" class="">
+                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                Introduction
+            </a>
+        </div>
+        <div>
+            <a ui-sref="infoTherapy.info1" class="">
+                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                Page 1
+            </a>
+        </div>
+
+        <div>
+            <a ui-sref="infoTherapy.info2" class="">
+                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                Page 2
+            </a>
+        </div>
+
     </div>
-    <div ui-view class="col-sm-9 col-xs-10" id="learn-view">
+    <div ui-view class="col-sm-offset-3 col-sm-6 col-xs-10" id="learn-view">
 
 
-     <h1> La thérapie sonore</h1>
-      <p>Cette rubrique va vous expliquer quels sont les mécanismes mis en oeuvre dans le cadre de la thérapie sonore.</p>
+        <h1> La thérapie sonore</h1>
+        <p>Cette rubrique va vous expliquer quels sont les mécanismes mis en oeuvre dans le cadre de la thérapie
+            sonore.</p>
         <video width="320" height="240" controls>
-          <source src="Audiometrie.mp4" type="video/mp4">
-          Your browser does not support the video tag.
+            <source src="Audiometrie.mp4" type="video/mp4">
+            Your browser does not support the video tag.
         </video>
 
-         <a ui-sref="infoTherapy.info1" class="btn btn-sm animated-button generic-main-btn-four">Suite</a>
+        <a ui-sref="infoTherapy.info1" class="btn btn-sm animated-button generic-main-btn-four">Suite</a>
     </div>
 </div>
