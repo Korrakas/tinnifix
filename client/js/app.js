@@ -230,23 +230,23 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 }
             }
         })
-         .state('infoGen.info1', {
+        .state('infoGen.info1', {
             url: '/page1',
             templateUrl: prefixURL + 'infoGen1.html'
         })
-         .state('infoGen.info2', {
+        .state('infoGen.info2', {
             url: '/page2',
             templateUrl: prefixURL + 'infoGen2.html'
         })
-           .state('infoGen.info3', {
+        .state('infoGen.info3', {
             url: '/page3',
             templateUrl: prefixURL + 'infoGen3.html'
         })
-           .state('infoGen.info4', {
+        .state('infoGen.info4', {
             url: '/page4',
             templateUrl: prefixURL + 'infoGen4.html'
         })
-           .state('infoGen.info5', {
+        .state('infoGen.info5', {
             url: '/page5',
             templateUrl: prefixURL + 'infoGen5.html'
         })
@@ -354,6 +354,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
                 'content': {
                     templateUrl: prefixURL + 'soundpage.html',
                     controller: 'SoundpageController'
+                },
+                'navbar': {
+                    templateUrl: prefixURL + 'navbar.html',
+                    controller: 'NavbarController'
+                }
+            }
+        })
+        .state('comingsoon', {
+            url: '/comingsoon',
+            views: {
+                'content': {
+                    templateUrl: prefixURL + 'comingsoon.html',
+                    controller: ''
                 },
                 'navbar': {
                     templateUrl: prefixURL + 'navbar.html',
