@@ -17,16 +17,18 @@ mainApp.controller('NavbarController', function ($scope, $http, $state, AccountS
     $scope.navtoggle = true;
 
     $scope.openNav = function () {
+        document.getElementById("menuToggle").style.transition = '0.3s';
+        document.getElementById("menuToggle").style.transitionDelay = '0s';
         document.getElementById("mySidenav").style.width = "320px";
         document.getElementById("menuToggle").style.opacity = 0;
-        document.getElementById("menuToggle").style.transition = '1s';
         $scope.navtoggle = false;
     };
 
     $scope.closeNav = function () {
+        document.getElementById("menuToggle").style.transition = '1s';
+        document.getElementById("menuToggle").style.transitionDelay = '0.3s';
         document.getElementById("mySidenav").style.width = "0";
         document.getElementById("menuToggle").style.opacity = 1;
-        document.getElementById("menuToggle").style.transition = '5s';
         $scope.navtoggle = true;
     };
 

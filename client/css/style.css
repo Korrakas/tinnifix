@@ -391,12 +391,14 @@ ul.progress_bar li:before {
 
 #learn-navbar {
     //border: 1px solid black;
+    position: fixed;
     font-size: 18px;
     padding-top: 50px;
-    height: 10000px;
-    -webkit-box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45);
-    -moz-box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45) ;
-    box-shadow: 10px 0px 27px -6px rgba(0, 0, 0, 0.45);
+    height: 100vh;
+    //overflow: hidden;
+    -webkit-box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45) ;
+    box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45);
 
 }
 
@@ -406,6 +408,9 @@ ul.progress_bar li:before {
     transition: all .2s ease-in-out;
     cursor: pointer;
     padding-bottom: 10px;
+    -webkit-box-shadow: inset hoff voff blur color;
+    -moz-box-shadow: inset hoff voff blur color;
+    box-shadow: inset hoff voff blur color;
 }
 
 #learn-navbar > div:hover {
@@ -421,9 +426,9 @@ ul.progress_bar li:before {
     padding-left: 0;
 }
 #learn-view {
-    margin-top: 50px;
+    margin-top: 30px;
+    margin-bottom:30px;
     font-size: 12pt;
-    margin-left: 20px;
     text-align: justify;
 }
 
@@ -435,10 +440,10 @@ ul.progress_bar li:before {
 .video-placeholder {
     margin: auto;
     width: 400px;
-    height: 300px;
+    height: 250px;
     color: gray;
     text-align: center;
     font-size: 2em;
-    line-height: 300px;
+    line-height: 250px;
     border: 1px dotted gray;
 }

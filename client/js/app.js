@@ -235,19 +235,19 @@ mainApp.config(function ($stateProvider, $urlRouterProvider) {
             templateUrl: prefixURL + 'infoGen1.html'
         })
          .state('infoGen.info2', {
-            url: '/page1',
+            url: '/page2',
             templateUrl: prefixURL + 'infoGen2.html'
         })
            .state('infoGen.info3', {
-            url: '/page1',
+            url: '/page3',
             templateUrl: prefixURL + 'infoGen3.html'
         })
            .state('infoGen.info4', {
-            url: '/page1',
+            url: '/page4',
             templateUrl: prefixURL + 'infoGen4.html'
         })
            .state('infoGen.info5', {
-            url: '/page1',
+            url: '/page5',
             templateUrl: prefixURL + 'infoGen5.html'
         })
         .state('learn', {
