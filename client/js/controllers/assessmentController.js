@@ -7,7 +7,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     $scope.curr_page = 0;
 
     var freq_defaultvalue = 1000;
-    var vol_defaultvalue = 5;
+    var vol_defaultvalue = 0;
     var noise_defaultvalue = 1/2;
 
     $scope.initValues = function () {
