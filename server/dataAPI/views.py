@@ -114,9 +114,10 @@ class AuthView(APIView):
             print(request.user)
             login(request, request.user)
             try:
+                print('auth')
                 print(request.META['HTTP_COOKIE'])
             except:
-                print('error')
+                print('error - auth')
             print(request.session.session_key)
             retour = serializers.UserSerializer(request.user).data.copy()
             retour.update(
@@ -134,6 +135,7 @@ class AuthView(APIView):
 class TinnitusEvaluationView(APIView):
     def get(self, request):
         try:
+            print('tinni')
             print(request.META['HTTP_COOKIE'])
         except:
             print('error')
@@ -146,7 +148,7 @@ class TinnitusEvaluationView(APIView):
         try:
             print(request.META['HTTP_COOKIE'])
         except:
-            print('error')
+            print('error - post tinii')
         print(request.user)
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         formatted_data = transforme(request.data)
