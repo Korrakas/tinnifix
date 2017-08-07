@@ -143,6 +143,11 @@ class TinnitusEvaluationView(APIView):
         return Response(eval_seri.data)
 
     def post(self, request):
+        try:
+            print(request.META['HTTP_COOKIE'])
+        except:
+            print('error')
+        print(request.user)
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         formatted_data = transforme(request.data)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=formatted_data)
