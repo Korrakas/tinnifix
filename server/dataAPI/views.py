@@ -112,7 +112,7 @@ class AuthView(APIView):
         if not request.user.is_anonymous():
             print(request.user)
             login(request, request.user)
-            print(request.META)
+            print(request.META['HTTP_COOKIE'])
             print(request.session.session_key)
             return Response(serializers.UserSerializer(request.user).data)
         else:
