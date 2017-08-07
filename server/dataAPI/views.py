@@ -115,7 +115,7 @@ class AuthView(APIView):
             try:
                 print(request.META['HTTP_COOKIE'])
             except:
-                pass
+                print('error')
             print(request.session.session_key)
             retour = serializers.UserSerializer(request.user).data.copy()
             retour.update({'sessionid': request.session.session_key})
