@@ -112,9 +112,14 @@ class AuthView(APIView):
         if not request.user.is_anonymous():
             print(request.user)
             login(request, request.user)
-            print(request.META['HTTP_COOKIE'])
+            try:
+                print(request.META['HTTP_COOKIE'])
+            except:
+                pass
             print(request.session.session_key)
-            return Response(serializers.UserSerializer(request.user).data)
+            retour = serializers.UserSerializer(request.user).data.copy()
+            retour.update({'sessionid': request.session.session_key})
+            return Response(retour)
         else:
             print(request.user)
             Response(status=status.HTTP_401_UNAUTHORIZED)

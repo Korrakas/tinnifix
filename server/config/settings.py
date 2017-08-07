@@ -148,6 +148,7 @@ REST_FRAMEWORK = {
     ),
 }
 
+SESSION_COOKIE_AGE = 315360000
 
 #SSL
 ##if not DEBUG:
