@@ -121,7 +121,7 @@ class AuthView(APIView):
             print(request.session.session_key)
             retour = serializers.UserSerializer(request.user).data.copy()
             retour.update(
-                {'sessionid': request.session.session_key})
+                {'sessionid': request.session.session_key, 'csrf-token': csrf.get_token(request)})
             return Response(retour)
         else:
             print(request.user)
