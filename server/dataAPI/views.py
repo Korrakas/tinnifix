@@ -132,6 +132,10 @@ class AuthView(APIView):
 class TinnitusEvaluationView(APIView):
     authentication_classes = (SessionAuthentication,)
     def get(self, request):
+        try:
+            print(request.META['HTTP_COOKIE'])
+        except:
+            print('error')
         evaluation = TinnitusEvaluation.objects.filter(user=request.user)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
