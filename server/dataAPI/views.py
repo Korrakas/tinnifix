@@ -130,7 +130,7 @@ class AuthView(APIView):
 
 
 class TinnitusEvaluationView(APIView):
-    authentication_classes = (SessionAuthentication,)
+    #authentication_classes = (SessionAuthentication,)
     def get(self, request):
         try:
             print(request.META['HTTP_COOKIE'])
