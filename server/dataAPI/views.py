@@ -136,6 +136,7 @@ class TinnitusEvaluationView(APIView):
             print(request.META['HTTP_COOKIE'])
         except:
             print('error')
+        print(request.user)
         evaluation = TinnitusEvaluation.objects.filter(user=request.user)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
