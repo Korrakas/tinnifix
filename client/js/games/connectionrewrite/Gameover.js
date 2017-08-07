@@ -3,7 +3,7 @@
  */
 // Create our 'main' state that will contain the game
 var overState = {
-    init: function(){
+    init: function () {
         this.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL;
         this.scale.pageAlignHorizontally = true;
         this.scale.pageAlignVertically = true;
@@ -17,9 +17,9 @@ var overState = {
     },
 
     create: function () {
-        this.stage.backgroundColor="#ffffff";
-        var congsprite=game.add.sprite(game.world.centerX, game.world.centerY, 'cong');
-        congsprite.anchor.setTo(0.5,0.5);
+        this.stage.backgroundColor = "#ffffff";
+        var congsprite = game.add.sprite(game.world.centerX, game.world.centerY, 'cong');
+        congsprite.anchor.setTo(0.5, 0.5);
 
     }
 
