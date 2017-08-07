@@ -130,6 +130,7 @@ class AuthView(APIView):
 
 
 class TinnitusEvaluationView(APIView):
+    authentication_classes = (SessionAuthentication,)
     def get(self, request):
         evaluation = TinnitusEvaluation.objects.filter(user=request.user)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
