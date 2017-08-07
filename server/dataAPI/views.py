@@ -130,7 +130,8 @@ class AuthView(APIView):
         logout(request)
         return Response()
 
-
+from django.views.decorators.csrf import csrf_exempt
+@csrf_exempt
 class TinnitusEvaluationView(APIView):
     #authentication_classes = (SessionAuthentication,)
     def get(self, request):
