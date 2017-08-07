@@ -114,9 +114,9 @@ mainApp.controller('ScoringController', function ($scope, $http, ScoreService, A
             step: 1,
             translate: function (value) {
                 if (value === 0)
-                    return 'Sommeil agité';
+                    return 'Très mal dormi';
                 else if (value === 10)
-                    return 'Sommeil relaxant';
+                    return 'Très bien dormi';
                 else
                     return value;
             },

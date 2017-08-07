@@ -6,29 +6,6 @@
 
     <hr>
 
-    <p class="question-name">Comment décririez-vous au mieux votre acouphène ?</p>
-    <div style="display: grid">
-        <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" id="q1" ng-value="0" ng-click="showOther=false; showBand=false; toggleSource(0); playSound()">
-            <label for="q1" class="label-qcm">J'entends un sifflement.</label>
-        </div>
-
-        <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" id="q2" ng-value="1" ng-click="showOther=false; showBand=true; toggleSource(1); playSound()">
-            <label for="q2" class="label-qcm">J'entends un bruit comme un chuintement.</label>
-        </div>
-
-        <div class="table-qcm table-eval">
-            <input type='radio' ng-model="assessment_data.type" id="q3" ng-value="2" ng-click="showOther=true; showBand=true; stopSound()">
-            <label for="q3" class="label-qcm">Autre.</label>
-        </div>
-
-    <div class="form-group" ng-show="showOther" ng-model="showOther" style="padding: 10px">
-        <input type="text" placeholder="Précisez..." class="form-control" rows="1" ng-model="assessment_data.typeOther"/>
-    </div>
-
-    <hr>
-
     <div class="row">
         <p class="question-name col-xs-10"> Vous pouvez couper et relancer le son pour le régler au plus proche de votre acouphène : </p>
         <label class="switch">
@@ -36,7 +13,7 @@
             <div class="slider"></div>
         </label>
     </div>
-    <hr>
+
 
     <p class="question-name">Fréquence :</p>
     <div class="slider-container">
@@ -44,8 +21,8 @@
          rz-slider-model="slfreq.value"
          rz-slider-options="slfreq.options"></rzslider>
     </div>
-    <p class="question-name" ng-show="showBand">Niveau de bruit :</p>
-    <div class="slider-container" ng-show="showBand">
+    <p class="question-name" >Niveau de bruit :</p>
+    <div class="slider-container">
     <rzslider
          rz-slider-model="slnoise.value"
          rz-slider-options="slnoise.options"></rzslider>

@@ -229,11 +229,6 @@ class MesureView(APIView):
 
 
 translation_dict = {
-    'type': {
-        0: 'sifflement',
-        1: 'bruit',
-        2: 'autre'
-    },
     'side': {
         0: 'gauche',
         1: 'droite',

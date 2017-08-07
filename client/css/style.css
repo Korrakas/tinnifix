@@ -249,7 +249,9 @@ input[type="text"], input[type="email"], input[type="password"] {
 }
 
 input[type="text"]:focus,
-input[type="text"].focus, input[type="email"]:focus, input[type="password"]:focus {
+input[type="text"].focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
     border-bottom: solid 2px #969696;
     outline: 0 !important;
     box-shadow: none !important;
@@ -362,7 +364,7 @@ ul.progress_bar li:before {
     display: initial;
 }
 
-#learn-view, #game-view {
+#game-view {
     border: solid;
     margin-top: 30px;
     height: 500px;
@@ -390,23 +392,60 @@ ul.progress_bar li:before {
 }
 
 #learn-navbar {
+    //border: 1px solid black;
+    position: fixed;
     font-size: 18px;
-    margin-top: 50px;
+    padding-top: 50px;
+    height: 100vh;
+    //overflow: hidden;
+    -webkit-box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45);
+    -moz-box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45) ;
+    box-shadow: 10px 0px 25px -7px rgba(0, 0, 0, 0.45);
+
 }
 
 #learn-navbar > div {
-    /*  background-image: url("../images/blurrywallpaper.jpg");*/
-    background-repeat: no-repeat;
-    background-size: cover;
-    /*  padding: 0.5%;*/
-    /*   margin-bottom: 2%;*/
     width: 100%;
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
     cursor: pointer;
     padding-bottom: 10px;
+    -webkit-box-shadow: inset hoff voff blur color;
+    -moz-box-shadow: inset hoff voff blur color;
+    box-shadow: inset hoff voff blur color;
 }
 
 #learn-navbar > div:hover {
-    padding-left: 10px;
+    padding-left: 15px;
+}
+
+#learn-navbar > div.backward {
+    margin-left: -15px;
+    padding-left: 0;
+}
+#learn-navbar > div.backward:hover {
+    margin-left: -30px;
+    padding-left: 0;
+}
+#learn-view {
+    margin-top: 30px;
+    margin-bottom:30px;
+    font-size: 12pt;
+    text-align: justify;
+}
+
+#learn-view > .btn {
+    width: 25%;
+    margin-right: 0;
+}
+
+.video-placeholder {
+    margin: auto;
+    width: 400px;
+    height: 250px;
+    color: gray;
+    text-align: center;
+    font-size: 2em;
+    line-height: 250px;
+    border: 1px dotted gray;
 }

@@ -4,24 +4,32 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     AccountService.mustBeConnected();
 
     $scope.showOther = false;
-    $scope.showBand = false;
     $scope.curr_page = 0;
+
+    var freq_defaultvalue = 1000;
+    var vol_defaultvalue = 0;
+    var noise_defaultvalue = 1/2;
 
     $scope.initValues = function () {
         $scope.assessment_data = {};
-        $scope.assessment_data.frequence = 1001;
-        $scope.assessment_data.evalVol = 5;
-        $scope.assessment_data.evalImpact = 5;
-        $scope.assessment_data.volume = 20;
-        $scope.assessment_data.cons = 0;
-        $scope.assessment_data.gene = 0;
+        $scope.assessment_data.frequence = freq_defaultvalue;
+        $scope.assessment_data.volume = vol_defaultvalue;
+        $scope.assessment_data.noise = noise_defaultvalue;
+        $scope.savefreq = freq_defaultvalue;
     };
 
     $scope.initValues();
 
     // Gestion du son
-    SoundGeneratorService.initChaineAudio(gain_defaut = 0.25);
-    SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
+    SoundGeneratorService.initChaineAudio($scope.assessment_data.volume / 20);
+    SoundGeneratorService.utiliseBandeSource();
+
+    // Init du son par defaut
+    SoundGeneratorService.setQBand($scope.assessment_data.noise);
+    SoundGeneratorService.setGain($scope.assessment_data.volume / 20);
+    SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence);
+
+   /* SoundGeneratorService.utiliseOscillateurSource(); // Par défaut, si l'utilisateur n'a pas fait son choix !
     $scope.toggleSource = function (v) {
         SoundGeneratorService.stopItAll();
         if (v === 0) {
@@ -30,8 +38,9 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else {
             SoundGeneratorService.utiliseBandeSource();
         }
-    };
-    
+    };*/
+
+   // Utilisé pour l'affichage du choix de l'utilisateur
     $scope.selectChoice = function (choice) {
       if (choice == 1) {
           $scope.selected1 = true;
@@ -76,47 +85,49 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
     };
 
     $scope.slfreq = {
-        value: 1000,
+        value: $scope.assessment_data.frequence,
         options: {
             floor: 1000,
             logScale: true,
             ceil: 18000,
             onChange: function () {
+                $scope.savefreq = $scope.slfreq.value;
                 $scope.assessment_data.frequence = $scope.slfreq.value;
                 SoundGeneratorService.setCentralFrequency($scope.assessment_data.frequence);
             }
         }
     };
     $scope.slnoise = {
-        value: 1,
+        value: $scope.assessment_data.noise,
         options: {
-            floor: 1,
-            ceil: 2000,
+            floor: (1000/Math.pow(2,1/4)),
+            ceil: 4000,
             translate: function (value) {
-                if (value === 1)
+                if (value === 500)
                     return 'Très bruité';
-                else if (value === 2000)
+                else if (value === 4000)
                     return 'Peu bruité';
                 else
                     return ' ';
             },
             onChange: function () {
-                SoundGeneratorService.setQBand($scope.slnoise.value);
-                SoundGeneratorService.setGain($scope.slvol.value / 20);
+                $scope.assessment_data.noise = Math.pow($scope.slnoise.value/1000,4);
+                SoundGeneratorService.setQBand($scope.assessment_data.noise);
             }
         }
     };
     $scope.slvol = {
-        value: 5,
+        value: $scope.assessment_data.volume,
         options: {
             floor: 0,
             ceil: 20,
             onChange: function () {
-                SoundGeneratorService.setGain($scope.slvol.value / 20);
+                $scope.assessment_data.volume = $scope.slvol.value;
+                SoundGeneratorService.setGain($scope.assessment_data.volume / 20);
             }
         }
     };
-    $scope.slTC = {
+  /*  $scope.slTC = {
         value: 0,
         options: {
             floor: 0,
@@ -159,10 +170,10 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
                 $scope.assessment_data.evalImpact = $scope.slEV.value;
             }
         }
-    };
+    };*/
 
     $scope.isplaying = false;
-    $scope.save = $scope.assessment_data.frequence;
+
     $scope.playSound = function () {
         $scope.isplaying = true;
         SoundGeneratorService.playSound();
@@ -177,29 +188,34 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         else
             $scope.playSound();
     };
+
+
     $scope.playSoundModified = function (value) {
-        if ($scope.showBand == true) {
-            SoundGeneratorService.setQBand($scope.slnoise.value);
-            SoundGeneratorService.setGain($scope.slvol.value / 20);
-        }
+
+       /* if ($scope.showBand == true) {*/
+            SoundGeneratorService.setQBand($scope.assessment_data.noise);
+            SoundGeneratorService.setGain($scope.assessment_data.volume / 20);
+        //}*/
         switch (value) {
             case 1:
-                SoundGeneratorService.setCentralFrequency($scope.save / 2);
-                $scope.assessment_data.frequence = $scope.save / 2;
+                var temp = Math.max($scope.savefreq / 2, 1000);
+                SoundGeneratorService.setCentralFrequency(temp);
+                $scope.assessment_data.frequence = temp;
                 $scope.playSound();
                 break;
             case 2:
-                SoundGeneratorService.setCentralFrequency($scope.save);
-                $scope.assessment_data.frequence = $scope.save;
+                SoundGeneratorService.setCentralFrequency($scope.savefreq);
+                $scope.assessment_data.frequence = $scope.savefreq;
                 $scope.playSound();
                 break;
             case 3:
-                SoundGeneratorService.setCentralFrequency($scope.save * 2);
-                $scope.assessment_data.frequence = $scope.save * 2;
+                var temp = Math.min(18000, $scope.savefreq * 2);
+                SoundGeneratorService.setCentralFrequency(temp);
+                $scope.assessment_data.frequence = temp;
                 $scope.playSound();
                 break;
             default:
-                SoundGeneratorService.setCentralFrequency($scope.save);
+                SoundGeneratorService.setCentralFrequency($scope.savefreq);
                 $scope.playSound();
         }
     }

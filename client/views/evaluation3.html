@@ -2,9 +2,10 @@
     <p class="title-assessment-page">
         Cette page est là pour vous aider à affiner votre résultat et vous assurer que le son est au plus proche de votre acouphène.
         <br><br>
-        Cliquez sur les boutons pour tester les variations de fréquence, et selectionnez celle qui vous convient avant de terminer.
+        Choisissez le son qui correspont le mieux parmi les trois propositions ci-dessous
+        puis valider votre choix en appuyant sur terminer.
         <br>
-        Celle du centre correspond à celle que vous avez choisi aux étapes précédentes.
+
     </p>
 
     <hr>
@@ -12,17 +13,17 @@
     <div class="row">
         <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(1)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected1 == true}" ng-click="selectChoice(1)">
-                <p class="question-name"> Fréquence plus basse <br> (Freq / 2)</p>
+                <p class="question-name"> Son 1 </p>
             </div>
         </a>
         <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(2)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected2 == true}"  ng-click="selectChoice(2)">
-                <p class="question-name">Fréquence choisie <br> (Freq)</p>
+                <p class="question-name">Son 2 </p>
             </div>
         </a>
         <a href="" class="col-xs-12 col-sm-4" ng-click="playSoundModified(3)">
             <div class="deconf-choice" ng-class="{'deconf-selected': selected3 == true}"  ng-click="selectChoice(3)">
-                <p class="question-name"> Fréquence plus haute <br> (Freq x 2)</p>
+                <p class="question-name"> Son 3 </p>
             </div>
         </a>
     </div>
