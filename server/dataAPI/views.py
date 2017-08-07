@@ -1,9 +1,9 @@
 import hashlib
 import json
 
-from django.middleware import csrf
 import requests
 from django.contrib.auth import login, logout
+from django.middleware import csrf
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
@@ -90,14 +90,14 @@ class UserView(APIView):
                 profil_seri.save()
                 user_seri.save()
                 r = requests.patch('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members/' + hex_mailchimp,
-                                 auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
-                                 data=json.dumps({'email_address': user.username,
-                                                  'status': 'subscribed',
-                                                  'merge_fields':
-                                                      {'LNAME': user.last_name,
-                                                       'FNAME': user.first_name}
-                                                  })
-                                 )
+                                   auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                                   data=json.dumps({'email_address': user.username,
+                                                    'status': 'subscribed',
+                                                    'merge_fields':
+                                                        {'LNAME': user.last_name,
+                                                         'FNAME': user.first_name}
+                                                    })
+                                   )
                 return Response()
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
@@ -130,10 +130,12 @@ class AuthView(APIView):
         logout(request)
         return Response()
 
+
 from django.views.decorators.csrf import csrf_exempt
-@csrf_exempt
+
+
 class TinnitusEvaluationView(APIView):
-    #authentication_classes = (SessionAuthentication,)
+    # authentication_classes = (SessionAuthentication,)
     def get(self, request):
         try:
             print(request.META['HTTP_COOKIE'])
@@ -144,6 +146,7 @@ class TinnitusEvaluationView(APIView):
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
 
+    @csrf_exempt
     def post(self, request):
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         formatted_data = transforme(request.data)
@@ -154,6 +157,7 @@ class TinnitusEvaluationView(APIView):
         else:
             print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class SessionView(APIView):
     def get(self, request):
@@ -176,6 +180,7 @@ class SessionView(APIView):
                 return Response(session_seri.data)
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class ScoreView(APIView):
     def get(self, request):
@@ -219,6 +224,7 @@ class ObjectiveView(APIView):
                 return Response(obj_seri.data)
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class MesureView(APIView):
     def get(self, request):
