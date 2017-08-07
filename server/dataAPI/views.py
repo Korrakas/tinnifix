@@ -120,7 +120,7 @@ class AuthView(APIView):
             print(request.session.session_key)
             retour = serializers.UserSerializer(request.user).data.copy()
             retour.update(
-                {'sessionid': request.session.session_key, 'csrf-token': csrf.get_token(request)})
+                {'sessionid': request.session.session_key})
             return Response(retour)
         else:
             print(request.user)
@@ -131,11 +131,7 @@ class AuthView(APIView):
         return Response()
 
 
-from django.views.decorators.csrf import csrf_exempt
-
-
 class TinnitusEvaluationView(APIView):
-    # authentication_classes = (SessionAuthentication,)
     def get(self, request):
         try:
             print(request.META['HTTP_COOKIE'])
@@ -146,7 +142,6 @@ class TinnitusEvaluationView(APIView):
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
 
-    @csrf_exempt
     def post(self, request):
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         formatted_data = transforme(request.data)
