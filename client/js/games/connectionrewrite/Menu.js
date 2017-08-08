@@ -13,8 +13,8 @@ var menuState = {
     preload: function () {
         // This function will be executed at the beginning
         // That's where we load the images and sounds
-        game.load.image('start', 'images/start.png');
-        game.load.image('logo', 'images/Connecting1.png');
+        game.load.image('start', 'static/js/games/connectionrewrite/images/start.png');
+        game.load.image('logo', 'static/js/games/connectionrewrite/images/Connecting1.png');
     },
 
     create: function () {

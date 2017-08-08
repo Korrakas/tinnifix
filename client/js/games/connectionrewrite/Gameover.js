@@ -13,7 +13,7 @@ var overState = {
     preload: function () {
         // This function will be executed at the beginning
         // That's where we load the images and sounds
-        game.load.image('cong', 'images/congratulations.png');
+        game.load.image('cong', 'static/js/games/connectionrewrite/images/congratulations.png');
     },
 
     create: function () {

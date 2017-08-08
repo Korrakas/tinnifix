@@ -14,6 +14,8 @@ var gainNode;
 var oscillator;
 var manim;
 
+var cursors;
+
 mainState = {
 
     init: function () {
@@ -23,23 +25,27 @@ mainState = {
     },
 
     preload: function () {
-        game.load.image('carrot', "images/carrot1.jpg");
-        game.load.image('start', "images/start.png");
-        game.load.image('fish', "images/fish.jpg");
-        game.load.image('monkey', "images/monkey.png");
-        game.load.image('level1', "images/level1.png");
-        game.load.image('level2', "images/level2.png");
-        game.load.image('level3', "images/level3.png");
-        game.load.image('nextlevel', "images/next.png");
-        game.load.image('goodjob', "images/goodjob.png");
-        game.load.audio('right', 'audio/right.wav');
-        game.load.audio('win', 'audio/win.mp3');
+        game.load.image('carrot', "static/js/games/connectionrewrite/images/carrot1.jpg");
+        game.load.image('start', "static/js/games/connectionrewrite/images/start.png");
+        game.load.image('fish', "static/js/games/connectionrewrite/images/fish.jpg");
+        game.load.image('monkey', "static/js/games/connectionrewrite/images/monkey.png");
+        game.load.image('level1', "static/js/games/connectionrewrite/images/level1.png");
+        game.load.image('level2', "static/js/games/connectionrewrite/images/level2.png");
+        game.load.image('level3', "static/js/games/connectionrewrite/images/level3.png");
+        game.load.image('nextlevel', "static/js/games/connectionrewrite/images/next.png");
+        game.load.image('goodjob', "static/js/games/connectionrewrite/images/goodjob.png");
+        game.load.audio('right', 'static/js/games/connectionrewrite/audio/right.wav');
+        game.load.audio('win', 'static/js/games/connectionrewrite/audio/win.mp3');
 
         levelobj = [['level1', 'carrot', 0.8, 3 / 2, 8], ['level2', 'fish', 0.45, 13 / 8, 4], ['level3', 'monkey', 1, 7 / 4, 2]];
         //sound
     },
 
     create: function () {
+        //DEBUG
+        cursors = game.input.keyboard.createCursorKeys();
+
+        //DEBUG
         dist = 1000;
         //Layers
         this.stage.backgroundColor = "#ffffff";
@@ -83,6 +89,12 @@ mainState = {
     },
 
     update: function () {
+        //DEBUG
+        if (cursors.left.isDown) {
+            game.destroy();
+            oscillator.stop();
+        }
+        //DEBUG
         text.setText(imagearray[arrayindex].length - pointindex + " points left");
         //text.setText(" mouseposition " + game.input.x+" "+game.input.y);
         var curarr = imagearray[arrayindex];
@@ -237,7 +249,6 @@ mainState = {
 
     mouseanimation: function (cur, index) {
         manim = new Phaser.Line(cur[index - 1][0], cur[index - 1][1], game.input.x, game.input.y);
-
     }
 
 
