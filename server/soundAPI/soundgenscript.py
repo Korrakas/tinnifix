@@ -1,5 +1,6 @@
-import wave
 import os
+import wave
+
 import numpy as np
 from pydub import AudioSegment
 
@@ -48,16 +49,23 @@ def normalize(liste):
     m = max(abs(min(liste)), abs(max(liste)))
     return np.asarray(liste) / m
 
+
 from config import settings
+import random, string
+
+rand_str = lambda n: ''.join([random.choice(string.hexdigits) for i in range(n)])
+
 
 def launch_script(id, central_frequency):
-    path = settings.BASE_DIR+'/static/audio/'
-    filename_wav = path+'user'+str(id)+'.wav'
-    son = band_limited_noise(7/10*central_frequency, 9/10*central_frequency, nframes, framerate)
+    path = settings.BASE_DIR + '/client/audio/'  # A changer en /static/audio/ sur la prod.
+    key1, key2 = rand_str(5), rand_str(5)
+    filename_wav = path + key1 + str(id) + key2 + '.wav'
+    son = band_limited_noise(7 / 10 * central_frequency, 9 / 10 * central_frequency, nframes, framerate)
     son = normalize(son)
     generer_wav(filename_wav, son)
     song = AudioSegment.from_wav(filename_wav)
-    song.export(path+'user'+str(id)+'.mp3', format='mp3')
+    song.export(path + key1 + str(id) + key2 + '.mp3', format='mp3')
 
     os.remove(filename_wav)
 
+    return (key1 + str(id) + key2 + '.mp3')  # The filename.
