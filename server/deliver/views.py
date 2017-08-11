@@ -33,7 +33,7 @@ def index(request):
     custom_js = ["js/app.js",
                  "js/unsavedChanges.js",
                  "js/raphael-2.1.4.min.js",
-                 "js/justgage.js"
+                 "js/justgage.js",
                  ]
     custom_css = ["css/latofonts.css",
                   "css/style.css",
@@ -48,9 +48,12 @@ def index(request):
                   ]
     import os
     controllers_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'controllers'))
+    games_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'games', 'connectionrewrite'))
     services_js = os.listdir(os.path.join(settings.BASE_DIR, 'client', 'js', 'services'))
     for p in controllers_js:
         custom_js.append(str("js/controllers/" + p))
+    for p in games_js:
+        custom_js.append(str("js/games/connectionrewrite/" + p))
     for p in services_js:
         custom_js.append(str("js/services/" + p))
 

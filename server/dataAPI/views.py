@@ -3,6 +3,7 @@ import json
 
 import requests
 from django.contrib.auth import login, logout
+from django.middleware import csrf
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
@@ -89,14 +90,14 @@ class UserView(APIView):
                 profil_seri.save()
                 user_seri.save()
                 r = requests.patch('https://us14.api.mailchimp.com/3.0/lists/7aaf6dec92/members/' + hex_mailchimp,
-                                 auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
-                                 data=json.dumps({'email_address': user.username,
-                                                  'status': 'subscribed',
-                                                  'merge_fields':
-                                                      {'LNAME': user.last_name,
-                                                       'FNAME': user.first_name}
-                                                  })
-                                 )
+                                   auth=('tinnifix', os.environ.get('MAILCHIMP_API_KEY', '')),
+                                   data=json.dumps({'email_address': user.username,
+                                                    'status': 'subscribed',
+                                                    'merge_fields':
+                                                        {'LNAME': user.last_name,
+                                                         'FNAME': user.first_name}
+                                                    })
+                                   )
                 return Response()
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
@@ -112,7 +113,16 @@ class AuthView(APIView):
         if not request.user.is_anonymous():
             print(request.user)
             login(request, request.user)
-            return Response(serializers.UserSerializer(request.user).data)
+            try:
+                print('auth')
+                print(request.META['HTTP_COOKIE'])
+            except:
+                print('error - auth')
+            print(request.session.session_key)
+            retour = serializers.UserSerializer(request.user).data.copy()
+            retour.update(
+                {'sessionid': request.session.session_key, 'csrf-token': csrf.get_token(request)})
+            return Response(retour)
         else:
             print(request.user)
             Response(status=status.HTTP_401_UNAUTHORIZED)
@@ -124,11 +134,22 @@ class AuthView(APIView):
 
 class TinnitusEvaluationView(APIView):
     def get(self, request):
+        try:
+            print('tinni')
+            print(request.META['HTTP_COOKIE'])
+        except:
+            print('error')
+        print(request.user)
         evaluation = TinnitusEvaluation.objects.filter(user=request.user)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, many=True)
         return Response(eval_seri.data)
 
     def post(self, request):
+        try:
+            print(request.META['HTTP_COOKIE'])
+        except:
+            print('error - post tinii')
+        print(request.user)
         evaluation = TinnitusEvaluation.objects.create(user=request.user)
         formatted_data = transforme(request.data)
         eval_seri = serializers.TinnitusEvaluationSerializer(evaluation, data=formatted_data)
@@ -138,6 +159,7 @@ class TinnitusEvaluationView(APIView):
         else:
             print(eval_seri.errors)
         return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class SessionView(APIView):
     def get(self, request):
@@ -160,6 +182,7 @@ class SessionView(APIView):
                 return Response(session_seri.data)
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class ScoreView(APIView):
     def get(self, request):
@@ -203,6 +226,7 @@ class ObjectiveView(APIView):
                 return Response(obj_seri.data)
             else:
                 return Response(status=status.HTTP_400_BAD_REQUEST)
+
 
 class MesureView(APIView):
     def get(self, request):

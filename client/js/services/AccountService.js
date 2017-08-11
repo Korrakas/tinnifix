@@ -63,6 +63,8 @@ mainApp.factory('AccountService', function ($http, $q, $state, ScoreService, Ses
             console.log('Utilisateur authentifié avec succès.');
             isAuthBool = true;
             user = response.data;
+            console.log("Trouve le cookie là-dedans");
+            console.log(response);
             SessionService.createSession();
             ScoreService.sendPendingData();
         }, function (response) {
