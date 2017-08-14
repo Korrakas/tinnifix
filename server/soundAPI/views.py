@@ -3,7 +3,8 @@ from rest_framework.views import APIView
 from dataAPI.models import TinnitusEvaluation
 from .soundgenscript import launch_script as generate
 from rest_framework import status
-
+from config import settings
+from wsgiref.handlers import FileWrapper
 
 # Create your views here.
 
@@ -18,3 +19,4 @@ class SoundGenerationView(APIView):
             freq = evalu.frequence
             filename = generate(id=id, central_frequency=freq)
             return Response({'filename': filename})
+            #ESSAI

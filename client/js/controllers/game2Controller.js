@@ -1,14 +1,35 @@
-mainApp.controller('Game2Controller', function ($scope) {
+mainApp.controller('Game2Controller', function ($scope, TherapeuticalSoundService) {
     /**
      * Created by Think on 2017/7/31.
      */
 // Create our 'main' state that will contain the game
     var game;
-    var oscillator;
     var audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var source;
 
+    function getData(filename) {
+        source = audioCtx.createBufferSource();
+        var request = new XMLHttpRequest();
+        request.open('GET', '/static/audio/' + filename, true);
+        request.responseType = 'arraybuffer';
+        request.onload = function () {
+            var audioData = request.response;
+            audioCtx.decodeAudioData(audioData, function (buffer) {
+                    source.buffer = buffer;
+                },
+                function (e) {
+                    return "Error with decoding audio data" + e.err;
+                });
+
+        };
+        request.send();
+    }
 
     $scope.$on('$viewContentLoaded', function () {
+        TherapeuticalSoundService.getSoundLocation().then(function(response) {
+            getData(response);
+        });
+
         var menuState = {
             init: function () {
                 this.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL;
@@ -118,18 +139,18 @@ mainApp.controller('Game2Controller', function ($scope) {
                 //sound
                 gainNode = audioCtx.createGain();
                 gainNode.gain.value = 0;
-                oscillator = audioCtx.createOscillator();
-                oscillator.frequency.value = freq; // value in hertz
-                oscillator.connect(gainNode);
+
+                source.connect(gainNode);
                 gainNode.connect(audioCtx.destination);
-                oscillator.start();
+
+                source.start();
             },
 
             update: function () {
                 //DEBUG
                 if (cursors.left.isDown) {
                     game.destroy();
-                    oscillator.stop();
+                    source.stop();
                 }
                 //DEBUG
                 text.setText(imagearray[arrayindex].length - pointindex + " points left");
@@ -149,6 +170,7 @@ mainApp.controller('Game2Controller', function ($scope) {
                 //detect area for the next point
                 if (poly.contains(game.input.x, game.input.y)) {
                     gainNode.gain.value = (dist > 1) ? (8.0 / dist) * (8.0 / dist) : 64;
+                    console.log(gainNode.gain.value)
                     //gainNode.gain.value=2*Math.exp(10-dist);
                 } else {
                     gainNode.gain.value = 0;
@@ -183,7 +205,7 @@ mainApp.controller('Game2Controller', function ($scope) {
                         console.log("pointindex==length-1");
                         this.drawfind(curarr, pointindex - 1);
                         //stop oscilaator
-                        oscillator.stop();
+                        source.stop();
                         //show the real image
                         var backimage = BackLayer.create(game.world.centerX, game.world.centerY, levelobj[arrayindex][1]);
                         backimage.anchor.setTo(0.5, 0.5);

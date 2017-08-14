@@ -13,6 +13,7 @@ mainApp.factory('TherapeuticalSoundService', function ($http, $q) {
             url: '/sound-api/gen/',
             contentType: 'application/json'
         }).then(function (response) {
+            console.log(response);
             return response.data.filename;
         }, function(response){
             console.log("Erreur");

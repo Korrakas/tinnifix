@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title> Connection Dots </title>
+    <script type="text/javascript" src="phaser.min.js"></script>
+    <script type="text/javascript" src="main.js"></script>
+</head>
+
+<body>
+<script>
+    // Initialize Phaser
+    var game = new Phaser.Game(800, 600, Phaser.AUTO, '', null);
+    //    var graphics = game.add.graphics(0, 0);
+    var imagearray = [];
+    imagearray[0] = [[52, 290], [206, 223], [345, 189], [469, 188], [530, 268],
+        [620, 186], [662, 191], [699, 256], [712, 325], [686, 378], [631, 407],
+        [587, 398], [525, 335], [482, 403], [321, 397], [176, 361], [52, 290]];
+    imagearray[1] = [[201, 333], [167, 281], [205, 275], [250, 206], [289, 184], [339, 31], [351, 66],
+        [420, 87], [395, 135], [462, 164], [447, 220], [474, 304], [618, 142], [578, 232], [610, 291],
+        [557, 360], [558, 551], [497, 342], [436, 387], [407, 407], [429, 443], [377, 495], [364, 423],
+        [320, 430], [229, 384], [188, 382], [201, 333]];
+    imagearray[2] = [[311, 482], [263, 425], [202, 356], [304, 175], [308, 108], [376, 115],
+        [442, 97], [454, 52], [470, 97], [530, 120], [596, 104], [597, 178], [701, 360], [634, 430], [599, 481]
+        , [585, 536], [488, 540], [483, 510], [415, 509], [418, 537], [312, 539], [311, 482],
+        [542, 260], [573, 315], [456, 390], [330, 314], [361, 258], [414, 132], [451, 142], [492, 132], [542, 260],
+        [226, 382], [161, 394], [129, 343], [174, 260], [102, 362], [157, 428], [263, 425]];
+    var arrayindex = 0;
+    // Add the 'mainState' and call it 'main'
+    game.state.add('main', mainState);
+    game.state.add('menu', menuState);
+    game.state.add('over', overState);
+    // Start the state to actually start the game
+    game.state.start('menu');
+
+</script>
+</body>
+</html>
