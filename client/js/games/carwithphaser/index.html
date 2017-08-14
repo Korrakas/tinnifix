@@ -6,7 +6,7 @@
     <script type="text/javascript" src="phaser.min.js"></script>
     <script type="text/javascript" src="main.js"></script>
     <script type="text/javascript" src="menu.js"></script>
-    <script type="text/javascript" src="gameover.js"></script>
+
 
 </head>
 
@@ -16,7 +16,6 @@
     var game = new Phaser.Game(750, 600,Phaser.AUTO,'',null);
     game.state.add('main', mainState);
     game.state.add('menu',menuState);
-    game.state.add('over',overState);
     game.state.start('menu');
 
 

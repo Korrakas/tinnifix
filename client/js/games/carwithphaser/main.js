@@ -95,7 +95,7 @@ var mainState={
     },
 //add the coins and dirts for practice, after practice, we call addGroups()
     addPreGroups: function(){
-        console.log("addPreGroups");
+        //console.log("addPreGroups");
         if(this.indexarr<this.arrexample.length){
             var side=this.arrexample[this.indexarr][1];
             if(side===0) {this.adddirt(600);}
@@ -104,7 +104,7 @@ var mainState={
             this.addcoin(1);
             this.crsound(this.indexarr,this.arrexample);
             this.indexarr+=1;
-            console.log(this.indexarr);
+            //console.log(this.indexarr);
         }else{
             this.time.events.remove(this.timerexa);
             this.tunnelsprite=this.add.sprite(this.world.centerX,this.world.centerY,'tunnel');
@@ -115,8 +115,8 @@ var mainState={
             this.indexarr=0;
             this.timer=this.time.events.loop(3000,this.addGroups, this);
         }
-        console.log("this.coins");
-        console.log(this.coins);
+        //console.log("this.coins");
+        //console.log(this.coins);
     },
 // add the coins and dirts automatically
     addGroups: function(){
@@ -125,8 +125,8 @@ var mainState={
             this.addcoin(1);
             this.crsound(this.indexarr,this.arr);
             this.indexarr+=1;
-            console.log("this.coins");
-            console.log(this.coins);
+            //console.log("this.coins");
+            //console.log(this.coins);
         }else{
             this.shutdown();
         }
@@ -180,7 +180,7 @@ var mainState={
             this.arr.unshift([tin-i*0.33,1,0.01,false]);
             this.arr.push([tin-i*0.33,1,0.1,false]);
         }
-        console.log(this.arr);
+        //console.log(this.arr);
         var temp;
         var t;
         for( i=2*n*(N+2)-1; i>0; i--) {
@@ -236,19 +236,19 @@ var mainState={
         this.time.events.remove(this.timer);
         this.oscillator.stop();
         var i=0;
-        console.log("indexsave ");
-        console.log(this.indexsave);
+        //console.log("indexsave ");
+        //console.log(this.indexsave);
         for(;i<this.indexsave.length;i++){
         this.arrsave[this.indexsave[i]][3]=true;
         }
         this.coins.destroy();
         this.dirt.destroy();
-        console.log(this.dirt);
+        //console.log(this.dirt);
         var gjbsprite=this.add.sprite(this.world.centerX,this.world.centerY-20,'goodjob');
         gjbsprite.scale.setTo(0.9);
         gjbsprite.anchor.setTo(0.5);
-        console.log("arrsave ");
-        console.log(this.arrsave);
+        //console.log("arrsave ");
+        //console.log(this.arrsave);
     }
 
 };
