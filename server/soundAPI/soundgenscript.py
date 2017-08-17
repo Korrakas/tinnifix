@@ -57,7 +57,7 @@ rand_str = lambda n: ''.join([random.choice(string.hexdigits) for i in range(n)]
 
 
 def launch_script(id, central_frequency):
-    path = settings.BASE_DIR + '/client/audio/'  # A changer en /static/audio/ sur la prod.
+    path = settings.BASE_DIR + '/static/audio/'  # A changer en /static/audio/ sur la prod.
     key1, key2 = rand_str(5), rand_str(5)
     filename_wav = path + key1 + str(id) + key2 + '.wav'
     son = band_limited_noise(7 / 10 * central_frequency, 9 / 10 * central_frequency, nframes, framerate)

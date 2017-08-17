@@ -24,7 +24,7 @@ LOCAL_APPS_DIR = os.path.join(PROJECT_ROOT, 'apps')
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['korrakas.pythonanywhere.com',
                  'localhost',
@@ -58,8 +58,6 @@ MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
 ]
-
-CORS_ORIGIN_ALLOW_ALL = True
 
 ROOT_URLCONF = 'urls'
 
@@ -152,5 +150,5 @@ REST_FRAMEWORK = {
 SESSION_COOKIE_AGE = 315360000
 
 # SSL
-##if not DEBUG:
-##    SECURE_SSL_REDIRECT = False
+if not DEBUG:
+    SECURE_SSL_REDIRECT = False
