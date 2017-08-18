@@ -32,7 +32,7 @@ class TinnitusEvaluation(models.Model):
     temp = models.CharField(max_length=20, blank=True, null=True)
     hypac = models.CharField(max_length=20, blank=True, null=True)
     frequence = models.IntegerField(blank=True, null=True)
-    noise = models.IntegerField(blank=True, null=True)
+    noise = models.FloatField(blank=True, null=True)
     volume = models.IntegerField(blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
