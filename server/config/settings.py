@@ -26,12 +26,8 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['korrakas.pythonanywhere.com',
-                 'localhost',
-                 'tinnifix.immersivetherapy.fr',
-                 '127.0.0.1',
-                 'preprod.immersivetherapy.fr',
-                 '147.135.192.82']
+ALLOWED_HOSTS = ['localhost',
+                 'cdw.immersivetherapy.fr']
 
 # Application definition
 
