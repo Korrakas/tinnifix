@@ -15,11 +15,21 @@
                     Passez le test
                     </a>
                 </div>
-                <div class="col-sm-12 col-xs-12">
+                  <div class="col-sm-12 col-xs-12">
+                    <a ui-sref="login" ng-if="!isConnected()" class="btn btn-sm animated-button generic-main-btn-four">
+                    Connexion
+                    </a>
+                </div>
+                  <div class="col-sm-12 col-xs-12">
+                    <a ui-sref="register" ng-if="!isConnected()" class="btn btn-sm animated-button generic-main-btn-four">
+                    Inscription
+                    </a>
+                </div>
+                <!--div class="col-sm-12 col-xs-12">
                     <a ui-sref="about" class="btn btn-sm animated-button generic-main-btn-four">
                         En savoir plus
                     </a>
-                </div>
+                </div-->
             </div>
         </div>
     </div>
