@@ -127,52 +127,10 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             }
         }
     };
-  /*  $scope.slTC = {
-        value: 0,
-        options: {
-            floor: 0,
-            ceil: 100,
-            step: 5,
-            onChange: function () {
-                $scope.assessment_data.cons = $scope.slTC.value;
-            }
-        }
-    };
-    $scope.slTG = {
-        value: 0,
-        options: {
-            floor: 0,
-            ceil: 100,
-            step: 5,
-            onChange: function () {
-                $scope.assessment_data.gene = $scope.slTG.value;
-            }
-        }
-    };
-    $scope.slEG = {
-        value: 0,
-        options: {
-            floor: 0,
-            ceil: 10,
-            step: 1,
-            onChange: function () {
-                $scope.assessment_data.evalVol = $scope.slEG.value;
-            }
-        }
-    };
-    $scope.slEV = {
-        value: 0,
-        options: {
-            floor: 0,
-            ceil: 10,
-            step: 1,
-            onChange: function () {
-                $scope.assessment_data.evalImpact = $scope.slEV.value;
-            }
-        }
-    };*/
 
-    $scope.isplaying = false;
+    $scope.isplaying = true;
+    SoundGeneratorService.playSound();
+
 
     $scope.playSound = function () {
         $scope.isplaying = true;
@@ -183,7 +141,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         SoundGeneratorService.stopItAll();
     };
     $scope.toggleSound = function () {
-        if ($scope.isplaying == true)
+        if ($scope.isplaying)
             $scope.stopSound();
         else
             $scope.playSound();
@@ -218,7 +176,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
                 SoundGeneratorService.setCentralFrequency($scope.savefreq);
                 $scope.playSound();
         }
-    }
+    };
 
     $scope.$on('$stateChangeStart', function (event, next, current) {
         $scope.stopSound();
