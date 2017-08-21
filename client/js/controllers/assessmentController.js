@@ -128,11 +128,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         }
     };
 
-    $scope.isplaying = true;
-    SoundGeneratorService.playSound();
-
-
-    $scope.playSound = function () {
+    $scope.playSoundHere = function () {
         $scope.isplaying = true;
         SoundGeneratorService.playSound();
     };
@@ -140,12 +136,13 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         $scope.isplaying = false;
         SoundGeneratorService.stopItAll();
     };
+    /*
     $scope.toggleSound = function () {
         if ($scope.isplaying)
             $scope.stopSound();
         else
             $scope.playSound();
-    };
+    };*/
 
 
     $scope.playSoundModified = function (value) {
@@ -159,26 +156,27 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
                 var temp = Math.max($scope.savefreq / 2, 1000);
                 SoundGeneratorService.setCentralFrequency(temp);
                 $scope.assessment_data.frequence = temp;
-                $scope.playSound();
+                $scope.playSoundHere();
                 break;
             case 2:
                 SoundGeneratorService.setCentralFrequency($scope.savefreq);
                 $scope.assessment_data.frequence = $scope.savefreq;
-                $scope.playSound();
+                $scope.playSoundHere();
                 break;
             case 3:
                 var temp = Math.min(18000, $scope.savefreq * 2);
                 SoundGeneratorService.setCentralFrequency(temp);
                 $scope.assessment_data.frequence = temp;
-                $scope.playSound();
+                $scope.playSoundHere();
                 break;
             default:
                 SoundGeneratorService.setCentralFrequency($scope.savefreq);
-                $scope.playSound();
+                $scope.playSoundHere();
         }
     };
 
     $scope.$on('$stateChangeStart', function (event, next, current) {
-        $scope.stopSound();
+        SoundGeneratorService.stopItAll();
+        console.log("stateChangeStopSound");
     });
 });
