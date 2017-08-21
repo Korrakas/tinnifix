@@ -96,6 +96,7 @@ mainApp.factory('SoundGeneratorService', function () {
          */
         try {
             biquadFilterNode.disconnect();
+            console.log('disconnected');
         }
         catch (e) {
             console.log(e.message);
