@@ -65,12 +65,9 @@ mainApp.factory('SoundGeneratorService', function () {
     Service.utiliseOscillateurSource = function () {
 
         if (isUsed !== 'oscillator') {
-
             whiteNoiseNode.gain.setTargetAtTime(0, audioContext.currentTime, 0.015);
             oscillatorNode.gain.setTargetAtTime(0.22, audioContext.currentTime, 0.015); // coeff de gain final tatonné
-            //oscillatorNode.gain.value = 1;
             isUsed = 'oscillator';
-            console.log(audioContext);
         }
     };
 
@@ -96,7 +93,6 @@ mainApp.factory('SoundGeneratorService', function () {
         gain_correction = Math.sqrt(1 / 2 + qvalue); // pas de correction sur l'oscillateur pur
 
         whiteNoiseNode.gain.setTargetAtTime((isUsed==='bande') ? gain_correction : 0, audioContext.currentTime, 0.015);
-        console.log(oscillatorNode.gain.value);
     };
 
     Service.setCentralFrequency = function (frequency) {
