@@ -12,34 +12,37 @@ mainApp.factory('SoundGeneratorService', function () {
     //   var oscillatorNode;
 
     var bufferSize;
-    var whiteNoiseNode;
+    var rawOscillatorNode, rawWhiteNoiseNode;
+    var whiteNoiseNode, oscillatorNode;
     var biquadFilterNode;
 
     var gain_correction = 1;
     var gain_vise = 1;
     var gainNode;
-
-    //  var isUsed = '';
+    var isUsed = null;
 
     Service.initChaineAudio = function (gain_defaut) {
         gainNode = audioContext.createGain();
-        gainNode.gain.value = gain_defaut * gain_correction;
+        gainNode.gain.value = gain_defaut;
         gainNode.connect(audioContext.destination);
 
-        console.log('init ok');
+        initOscillateurSource();
+        initBandeSource();
     };
-    /*
-     Service.utiliseOscillateurSource = function () {
-     oscillatorNode = audioContext.createOscillator();
-     oscillatorNode.start();
-     //oscillatorNode.connect(gainNode);
-     isUsed = 'oscillator';
-     };
-     */
-    Service.utiliseBandeSource = function () {
+
+    var initOscillateurSource = function () {
+
+        rawOscillatorNode = audioContext.createOscillator();
+        oscillatorNode = audioContext.createGain();
+        rawOscillatorNode.connect(oscillatorNode);
+        rawOscillatorNode.start();
+        oscillatorNode.connect(gainNode);
+    };
+
+    var initBandeSource = function () {
         bufferSize = 4096;
-        whiteNoiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
-        whiteNoiseNode.onaudioprocess = function (e) {
+        rawWhiteNoiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
+        rawWhiteNoiseNode.onaudioprocess = function (e) {
             var output = e.outputBuffer.getChannelData(0);
             for (var i = 0; i < bufferSize; i++) {
                 output[i] = Math.random() * 2 - 1;
@@ -50,53 +53,71 @@ mainApp.factory('SoundGeneratorService', function () {
         biquadFilterNode.type = "bandpass";
         biquadFilterNode.frequency.value = 440;
         biquadFilterNode.Q.value = 20;
+        rawWhiteNoiseNode.connect(biquadFilterNode);
 
-        whiteNoiseNode.connect(biquadFilterNode);
-        //biquadFilterNode.connect(gainNode);
+        whiteNoiseNode = audioContext.createGain();
+        biquadFilterNode.connect(whiteNoiseNode);
+        whiteNoiseNode.connect(gainNode);
 
-        // isUsed = 'bande';
+
+    };
+
+    Service.utiliseOscillateurSource = function () {
+
+        if (isUsed !== 'oscillator') {
+
+            whiteNoiseNode.gain.setTargetAtTime(0, audioContext.currentTime, 0.015);
+            oscillatorNode.gain.setTargetAtTime(0.22, audioContext.currentTime, 0.015); // coeff de gain final tatonné
+            //oscillatorNode.gain.value = 1;
+            isUsed = 'oscillator';
+            console.log(audioContext);
+        }
+    };
+
+    Service.utiliseBandeSource = function () {
+        if (isUsed !== 'bande') {
+            oscillatorNode.gain.setTargetAtTime(0, audioContext.currentTime, 0.015); // fonctionne
+            whiteNoiseNode.gain.setTargetAtTime(gain_correction, audioContext.currentTime, 0.015);
+            isUsed = 'bande';
+        }
     };
 
     Service.playSound = function () {
-        /*   if (isUsed === 'oscillator') {
-         oscillatorNode.connect(gainNode);
-         }
-         else {*/
-        biquadFilterNode.connect(gainNode);
-        // }
+        if (isUsed === 'oscillator') {
+            oscillatorNode.connect(gainNode);
+        }
+        else {
+            whiteNoiseNode.connect(gainNode);
+        }
     };
 
     Service.setQBand = function (qvalue) {
         biquadFilterNode.Q.value = qvalue;
-        gain_correction = Math.sqrt(1/2+qvalue);
-        gainNode.gain.value = gain_vise * gain_correction;
+        gain_correction = Math.sqrt(1 / 2 + qvalue); // pas de correction sur l'oscillateur pur
+
+        whiteNoiseNode.gain.setTargetAtTime((isUsed==='bande') ? gain_correction : 0, audioContext.currentTime, 0.015);
+        console.log(oscillatorNode.gain.value);
     };
 
     Service.setCentralFrequency = function (frequency) {
-        /*   if (isUsed === 'oscillator') {
-         oscillatorNode.frequency.value = frequency;
-         }
-         else {*/
+        rawOscillatorNode.frequency.value = frequency;
         biquadFilterNode.frequency.value = frequency;
-        // }
     };
 
     Service.setGain = function (gain_input) {
         gain_vise = gain_input;
-        gainNode.gain.value = gain_vise * gain_correction;
+        gainNode.gain.value = gain_vise;
     };
 
     Service.stopItAll = function () {
-        /*  try {
-         oscillatorNode.disconnect();
-         }
-         catch (e) {
-         console.log(e.message);
-         }
-         */
         try {
-            biquadFilterNode.disconnect();
-            console.log('disconnected');
+            oscillatorNode.disconnect();
+        }
+        catch (e) {
+            console.log(e.message);
+        }
+        try {
+            whiteNoiseNode.disconnect();
         }
         catch (e) {
             console.log(e.message);
