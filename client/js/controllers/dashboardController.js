@@ -3,7 +3,7 @@
 mainApp.controller('DashboardController', function ($scope, $http, AccountService, SoundGeneratorService, ScoreService, $state, $sce, TinnitusEvaluationService) {
     AccountService.mustBeConnected();
 
-    $scope.my_score = $scope.my_objective = '<img src="static/images/ring.svg" width="45px" />';
+    $scope.my_score = $scope.my_objective = "À définir."//'<img src="static/images/ring.svg" width="45px" />';
     $scope.my_score_two = $scope.my_objective_two = '<img src="static/images/ring_purple.svg" width="45px" />';
 
     $scope.initStats = function () {
@@ -97,7 +97,7 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
     ScoreService.loadScores().then(function () {
         $scope.scores = ScoreService.getLocalScores();
         $scope.my_score = ScoreService.getLocalLastScore();
-        $scope.score = ScoreService.getLocalLastScore();
+        //$scope.score = ScoreService.getLocalLastScore();
         $scope.last_date = $scope.convertDate($scope.scores[0].created_at);
         $scope.labels = $.map($scope.scores, function(value, index) {
             return $scope.convertDate(value.created_at);
@@ -113,8 +113,9 @@ mainApp.controller('DashboardController', function ($scope, $http, AccountServic
 
     ScoreService.loadObjectives().then(function () {
         $scope.objectives = ScoreService.getLocalObjectives();
-        $scope.my_objective = ScoreService.getLocalLastObjective();
+        $scope.my_objective = ScoreService.getLocalLastObjective() || $scope.my_objective;
         $scope.obj = ScoreService.getLocalLastObjective();
+        console.log($scope.obj);
     });
 
     $scope.endTime = 1451628000000;

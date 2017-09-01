@@ -9,6 +9,7 @@ mainApp.controller('Game2Controller', function ($scope, TherapeuticalSoundServic
 
     function getData(filename) {
         source = audioCtx.createBufferSource();
+        source.loop = true; //lire le fichier chargé en boucle
         var request = new XMLHttpRequest();
         request.open('GET', '/static/audio/' + filename, true);
         request.responseType = 'arraybuffer';

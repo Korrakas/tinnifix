@@ -365,7 +365,7 @@ ul.progress_bar li:before {
 }
 
 #game-view {
-    border: solid;
+    //border: solid;
     margin-top: 30px;
     height: 500px;
 }
