@@ -14,7 +14,7 @@
                     <p class="profil-undertitle col-xs-12"> Votre score </p>
                     <p class="profil-title col-xs-12" style="font-size: medium">{{my_score}}
                     <p class="profil-undertitle col-xs-12"> Votre objectif </p>
-                    <p class="profil-title col-xs-12"  style="font-size: medium">{{my_objective}}
+                    <p class="profil-title col-xs-12" style="font-size: medium">{{my_objective}}
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="scoring.scoring1">Mon score de bien-être auditif</a>
+                            <a ui-sref="scoring.scoring1">Votre score de bien-être auditif</a>
                         </p>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="infoGen">Statistiques sur les acouphènes</a>
+                            <a ui-sref="infoGen">Infos sur les acouphènes</a>
 
                         </p>
                     </div>
@@ -58,7 +58,7 @@
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="relaxSounds">Des musiques relaxantes</a>
+                            <a ui-sref="relaxSounds">Relaxation</a>
 
                         </p>
                     </div>
@@ -72,68 +72,13 @@
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="assessment.eval0">Mon acouphène</a>
+                            <a ui-sref="assessment.eval0">Acouphénométrie</a>
                         </p>
                     </div>
                 </div>
 
             </div>
 
-            <div class="panel">
-                <div class="wg-dashboard">
-                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse3" -->
-                    <div class="inner-wg-title">
-                        <p>
-                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="comingsoon">L'oreille et son fonctionnement</a> <!-- Normalement, ui-sref="learn" -->
-                        </p>
-                        <!-- Ci dessous : timer commenté pour éviter d'afficher le "0/0/0/0" -->
-                        <!-- <p>Disponible dans : <timer end-time="1500372000000">{{days}} jours, {{hours}} heures, {{minutes}} minutes, {{seconds}} secondes.</timer></p> -->
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="panel">
-                <div class="wg-dashboard">
-                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse2m" -->
-                    <div class="inner-wg-title">
-                        <p>
-                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="comingsoon">Mon premier son thérapeutique personnalisé</a><!-- Normalement, ui-sref="soundpage" -->
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="panel">
-                <div class="wg-dashboard">
-                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse4" -->
-                    <div class="inner-wg-title">
-                        <p>
-                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="comingsoon">Mon audition</a> <!-- Normalement, ui-sref="audiometrie" -->
-                        </p>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="panel">
-                <div class="wg-dashboard">
-                    <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse5" -->
-                    <div class="inner-wg-title  ">
-                        <p>
-                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="comingsoon">Mon accompagnement personnalisé</a><!-- Normalement, ui-sref="infoTherapy" -->
-                        </p>
-                    </div>
-                </div>
-
-            </div>
 
             <div class="panel">
                 <div class="wg-dashboard">
@@ -141,11 +86,72 @@
                     <div class="inner-wg-title">
                         <p>
                             <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                            <a ui-sref="games.game2">Les activités personnalisés</a> <!-- Normalement, ui-sref="???" -->
+                            <a ui-sref="games.game2">Votre jeu thérapeutique</a> <!-- Normalement, ui-sref="???" -->
                         </p>
                     </div>
                 </div>
 
             </div>
+            <div style="display: none;">
+                <div class="panel">
+                    <div class="wg-dashboard">
+                        <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse3" -->
+                        <div class="inner-wg-title">
+                            <p>
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                <a ui-sref="FFFcomingsoon">L'oreille et son fonctionnement</a>
+                                <!-- Normalement, ui-sref="learn" -->
+                            </p>
+                            <!-- Ci dessous : timer commenté pour éviter d'afficher le "0/0/0/0" -->
+                            <!-- <p>Disponible dans : <timer end-time="1500372000000">{{days}} jours, {{hours}} heures, {{minutes}} minutes, {{seconds}} secondes.</timer></p> -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <div class="wg-dashboard">
+                        <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse2m" -->
+                        <div class="inner-wg-title">
+                            <p>
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                <a ui-sref="FFFcomingsoon">Mon premier son thérapeutique personnalisé</a>
+                                <!-- Normalement, ui-sref="soundpage" -->
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+                    <div class="wg-dashboard">
+                        <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse4" -->
+                        <div class="inner-wg-title">
+                            <p>
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                <a ui-sref="FFFcomingsoon">Mon audition</a> <!-- Normalement, ui-sref="audiometrie" -->
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <div class="wg-dashboard">
+                        <!--  data-toggle="collapse" data-parent="#accordion" data-target="#collapse5" -->
+                        <div class="inner-wg-title  ">
+                            <p>
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                <a ui-sref="FFFcomingsoon">Mon accompagnement personnalisé</a>
+                                <!-- Normalement, ui-sref="infoTherapy" -->
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </div>
