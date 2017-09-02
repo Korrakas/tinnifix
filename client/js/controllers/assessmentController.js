@@ -105,9 +105,9 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             ceil: 4000,
             translate: function (value) {
                 if (value === (1000 / Math.pow(2, 1 / 4)))
-                    return 'Très bruité';
+                    return 'chhhh';
                 else if (value === 4000)
-                    return 'Peu bruité';
+                    return 'iiiii';
                 else
                     return ' ';
             },
