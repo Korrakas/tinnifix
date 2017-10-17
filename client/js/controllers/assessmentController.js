@@ -144,13 +144,13 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         $scope.isplaying = false;
         SoundGeneratorService.stopItAll();
     };
-    /*
+
      $scope.toggleSound = function () {
      if ($scope.isplaying)
      $scope.stopSound();
      else
      $scope.playSound();
-     };*/
+     };
 
 
     $scope.playSoundModified = function (value) {
