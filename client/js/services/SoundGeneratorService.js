@@ -118,6 +118,7 @@ mainApp.factory('SoundGeneratorService', function () {
         catch (e) {
             console.log(e.message);
         }
+        console.log("deco");
     };
 
     return Service;

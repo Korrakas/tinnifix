@@ -16,6 +16,7 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
         $scope.assessment_data.volume = vol_defaultvalue;
         $scope.assessment_data.noise = noise_defaultvalue;
         $scope.savefreq = freq_defaultvalue;
+        $scope.volmod = 1;
     };
 
     $scope.initValues();
@@ -131,33 +132,34 @@ mainApp.controller('AssessmentController', function ($scope, $http, AccountServi
             ceil: 20,
             onChange: function () {
                 $scope.assessment_data.volume = $scope.slvol.value;
-                SoundGeneratorService.setGain($scope.assessment_data.volume / 20);
+                SoundGeneratorService.setGain($scope.volmod * $scope.assessment_data.volume / 20);
             }
         }
     };
 
     $scope.playSoundHere = function () {
-        $scope.isplaying = true;
+        $scope.isPlaying = true;
         SoundGeneratorService.playSound();
     };
     $scope.stopSound = function () {
-        $scope.isplaying = false;
+        $scope.isPlaying = false;
+        console.log($scope.isPlaying);
+
         SoundGeneratorService.stopItAll();
     };
 
-     $scope.toggleSound = function () {
-     if ($scope.isplaying)
-     $scope.stopSound();
-     else
-     $scope.playSound();
-     };
+    $scope.toggleSound = function () {
+        $scope.volmod = ($scope.volmod + 1) % 2;
+        SoundGeneratorService.setGain($scope.volmod * $scope.assessment_data.volume / 20);
+
+    };
 
 
     $scope.playSoundModified = function (value) {
 
         /* if ($scope.showBand == true) {*/
         SoundGeneratorService.setQBand($scope.assessment_data.noise);
-        SoundGeneratorService.setGain($scope.assessment_data.volume / 20);
+        SoundGeneratorService.setGain($scope.volmod * $scope.assessment_data.volume / 20);
         //}*/
         switch (value) {
             case 1:
