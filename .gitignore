@@ -202,8 +202,14 @@ Temporary Items
 .apdisk
 
 /bower_components/
+/node_modules/
 *.sqlite3
 **/migrations/
+
+# Generated or user-specific audio
+/client/audio/User*.mp3
+/client/js/games/**/audio/User*.mp3
+/server/soundAPI/data/*
 
 /static/
 !/client/js/controllers.js
